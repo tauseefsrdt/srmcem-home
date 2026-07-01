@@ -1,4 +1,4 @@
-import { eyebrow, glassSheen } from "../utils/tw";
+import { eyebrow, glassSheen, sectionDesc } from "../utils/tw";
 import { avatar } from "../utils/placeholder";
 
 const stats = [
@@ -48,7 +48,7 @@ const toppers = [
   {
     position: "1st",
     rank: 1,
-    label: "1st · University",
+    label: "1st · Toppers",
     name: "Anjali Raj",
     branch: "B.Tech (EE)",
     avatarId: 47,
@@ -57,7 +57,7 @@ const toppers = [
   {
     position: "2nd",
     rank: 2,
-    label: "2nd · University",
+    label: "2nd · Toppers",
     name: "Nimish",
     branch: "B.Tech (CE)",
     avatarId: 11,
@@ -66,7 +66,7 @@ const toppers = [
   {
     position: "2nd",
     rank: 2,
-    label: "2nd · University",
+    label: "2nd · Toppers",
     name: "Sakshi Singh",
     branch: "B.Tech (IT)",
     avatarId: 26,
@@ -75,7 +75,7 @@ const toppers = [
   {
     position: "3rd",
     rank: 3,
-    label: "3rd · University",
+    label: "3rd · Toppers",
     name: "Akshat Rastogi",
     branch: "B.Tech (ME)",
     avatarId: 3,
@@ -137,6 +137,9 @@ const AcademicExcellence = () => (
             Our Pride
           </span>
         </h2>
+        <p className={`${sectionDesc}`}>
+          At SRMCEM, academic excellence is celebrated with pride. As one of the top AKTU engineering colleges in Lucknow, our students consistently secure University Gold, Silver and Bronze Medals along with top merit positions in AKTU examinations. Following the AKTU syllabus & semester pattern with strong faculty mentoring, industry-focused learning and continuous academic support, students achieve outstanding university rankings year after year. Their success reflects our commitment to providing quality education for students seeking AKTU BTech admission and building successful engineering careers.
+        </p>
       </div>
 
       {/* ── Stats row — horizontal cards ── */}

@@ -53,7 +53,7 @@ const AcademicPrograms: React.FC = () => {
     <section className={`${section} bg-[linear-gradient(180deg,#FFFFFF_0%,#E0F1FF_100%)]`}>
       <div className="w-full">
               <div className="mb-14 reveal" >
-                        <div className={`${eyebrow} text-navy-mid`}>Courses</div>
+                        {/* <div className={`${eyebrow} text-navy-mid`}>Courses</div> */}
                         <h2 className={`${sectionTitle} text-ink`}>Our <span className="text-[#ffb703]">Courses</span> </h2>
                      
               </div>

@@ -9,8 +9,8 @@ const minis = [
 ];
 
 const rows = [
-  { num: '100%',  title: 'Placement — CS & IT',        sub: 'Computer Science and Information Technology branches', gold: true },
-  { num: '100%',  title: 'Placement — Management',     sub: 'MBA placement with top BFSI and consulting firms',    gold: true },
+  { num: '100%',  title: 'Placement — CS & IT',        sub: 'Build future-ready skills through coding, AI, live projects and industry-focused learning. As a leading AKTU CSE College and AKTU BTech CSE College in Lucknow, SRMCEM prepares students for top tech careers.', gold: true },
+  { num: '100%',  title: 'Placement — Management',     sub: 'Gain industry exposure through internships, live projects and corporate mentoring. Our career-focused training helps management graduates secure roles in leading companies across diverse sectors. ',    gold: true },
   { num: '50+',   title: 'Core Engineering Companies', sub: 'Daikin, Torrent Power, Prism Johnson & more',        gold: false },
   { num: '8119+', title: 'Alumni Network',             sub: 'Placed across TCS, HCL, Wipro, Paytm & beyond',     gold: false },
 ];
@@ -41,8 +41,7 @@ const Placements = () => {
           2500+ Job Offers.<span className="text-[#ffb703]"> Every Year.</span>
         </h2>
         <p className={`${sectionDesc} !text-white/65 !mx-0`}>
-          100%+ Placement Score in CS &amp; IT, Management, Computer Applications, and Polytechnic.
-          Our dedicated T&amp;P Cell works with 250+ companies — from CMM Level 5 giants to core engineering firms.
+         SRMCEM has built a strong reputation as an AKTU placement college by preparing students with technical expertise, industry certifications, internships and dedicated placement training. Our Corporate Resource Centre connects students with leading recruiters across IT, Core Engineering, Management and emerging technology sectors, helping graduates secure multiple job offers and rewarding career opportunities. For students looking for an Affordable engineering college in Lucknow with excellent placement support, SRMCEM offers the perfect blend of academics and industry exposure.
         </p>
       </div>
 

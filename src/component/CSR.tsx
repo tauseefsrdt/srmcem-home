@@ -1,5 +1,5 @@
 import React from 'react';
-import { section, eyebrow, sectionTitle } from '../utils/tw';
+import { section, eyebrow, sectionTitle, sectionDesc } from '../utils/tw';
 import Icon, { IconName } from './Icon';
 
 const csrData: { icon: IconName; title: string; desc: string }[] = [
@@ -15,6 +15,8 @@ const CSR = () => {
       <div className="mb-14 reveal">
         <div className={eyebrow}>Social Responsibility</div>
         <h2 className={sectionTitle}>CSR Initiatives<span className="text-[#ffb703]"> Giving Back to Society</span></h2>
+        <p className={`${sectionDesc}`}>
+Education at SRMCEM extends beyond classrooms. Through blood donation drives, National Cadet Corps (NCC), environmental campaigns, rural outreach programmes and social awareness initiatives, students develop leadership, responsibility and compassion. These experiences help shape socially responsible engineers and professionals who contribute positively to society while building successful careers.        </p>
       </div>
 
       <div className="grid grid-cols-4 gap-[18px] max-[900px]:grid-cols-2 max-[560px]:grid-cols-1 reveal">

@@ -140,15 +140,14 @@ const Hero = () => {
               <span className="w-1.5 h-1.5 mr-2.5 rounded-full bg-gold shadow-[0_0_8px_rgba(242,184,75,0.9)] animate-softPulse"></span>
               Admissions 2025–26 Now Open
             </div>
-            <h1 className="animate-fadeUp [animation-delay:0.15s] font-serif font-black text-[clamp(30px,4.1vw,54px)] leading-[1.12] text-white mb-3">
-              Shri Ramswaroop
-              <br />
-              Memorial College
-              <span className="block mt-2 font-bold text-[clamp(16px,2vw,22px)] text-white/80">
-                Engineering &amp; Management · Lucknow
-              </span>
+            <h1 className="animate-fadeUp [animation-delay:0.15s] font-serif font-black text-[clamp(24px,2.5vw,38px)] leading-[1.12] text-white mb-3">
+           Shape Your Future at the <span className="text-[#FFC107]"> Best AKTU College for BTech </span> in Lucknow
+              
             </h1>
-            <div className="mt-6">
+            <h2 className="animate-fadeUp [animation-delay:0.25s] text-[16px] leading-[1.5] text-white/85">
+              Admissions Open 2026-27 for AICTE Approved & AKTU Affiliated Engineering and Management Programs.
+            </h2>
+            <div className="mt-4">
               <h2 className="hidden md:inline-block text-sm text-[#FFC107] font-semibold mb-3">
                 Recognitions & Accreditation
               </h2>
@@ -176,7 +175,7 @@ const Hero = () => {
            
 
             <div
-              className="animate-fadeUp [animation-delay:0.38s] flex gap-10 items-center mt-9 pt-7 border-t border-white/10 text-white/85 max-[640px]:gap-[18px] max-[640px]:flex-wrap max-lg:justify-center"
+              className="animate-fadeUp [animation-delay:0.38s] flex gap-10 items-center mt-5 pt-7 border-t border-white/10 text-white/85 max-[640px]:gap-[18px] max-[640px]:flex-wrap max-lg:justify-center"
               ref={statsRef}
             >
               {heroStats.map((s) => (

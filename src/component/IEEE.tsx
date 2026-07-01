@@ -3,6 +3,7 @@ import {
   section,
   eyebrow,
   sectionTitle,
+  sectionDesc,
 } from "../utils/tw";
 import Icon, { IconName } from "./Icon";
 
@@ -18,17 +19,14 @@ const IEEE = () => {
   return (
     <section className={`${section} bg-[#0F4A85]`}>
       <div className="mb-14 reveal">
-        <div className={`${eyebrow} !text-white/80`}>Memberships &amp; Associations</div>
+        {/* <div className={`${eyebrow} !text-white/80`}>Memberships &amp; Associations</div> */}
 
         <h2 className={`${sectionTitle} text-white`}>
           IEEE Student Branch &amp; <span className="text-[#ffb703]">Global Chapters</span>
         </h2>
 
-        <p className="mt-[18px] text-base leading-[1.85] text-white/70 max-w-[820px]">
-          At SRMCEM, IEEE membership opens the door to innovation, global networking, and professional
-          excellence. Our vibrant IEEE Student Branch actively organises workshops, seminars and technical
-          events to empower students with the latest in technology and leadership skills. A proud milestone
-          — hosting the <strong>IEEE International Conference</strong> under the U.P. Section in November 2024.
+        <p className={`${sectionDesc} text-white`}>
+          Innovation thrives through collaboration at SRMCEM. Our active IEEE Student Branch provides students with opportunities to participate in international conferences, technical workshops, coding competitions and research activities. As an Engineering college under AKTU, we complement the AKTU syllabus & semester with global exposure that strengthens technical knowledge, leadership and professional networking for aspiring engineers.
         </p>
       </div>
 

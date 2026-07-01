@@ -5,6 +5,7 @@ import {
   glassCard,
   btnGold,
   btnOutline,
+  sectionDesc,
 } from "../utils/tw";
 
 import faclties from "../assets/facelties.png";
@@ -123,9 +124,8 @@ const CampusInfrastructure = () => {
             World-Class <span className="text-[#ffb703]">Facilities</span>
           </h2>
 
-          <p className="mt-[18px]  text-base leading-[1.85] text-white/80">
-            A vibrant campus designed to support learning, research, sports and
-            holistic student wellbeing — all under one roof.
+          <p className={`${sectionDesc} text-white`}>
+           SRMCEM offers a modern learning environment designed to support academic excellence and holistic development. From AI-enabled laboratories, Robotics & IoT Labs, advanced engineering workshops and smart classrooms to digital libraries, Wi-Fi campus, hostels, sports complexes and innovation centres, every facility enhances practical learning. Students seeking an Affordable engineering college in Lucknow experience world-class infrastructure without compromising on quality, making SRMCEM one of the Best AKTU colleges for BTech.
           </p>
         </div>
 

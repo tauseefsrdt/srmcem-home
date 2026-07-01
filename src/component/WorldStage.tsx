@@ -1,73 +1,77 @@
-import React from 'react';
+import { useState } from 'react';
 import { section, eyebrow, sectionTitle, sectionDesc, glassCard, pillGhost } from '../utils/tw';
-import { unsplash } from '../utils/placeholder';
 
-const cards: { img: string; title: string; desc: string; tag: string }[] = [
+import roboticsChampionsVid from '../assets/champions/Robotics Champions.mp4';
+import roboticsLabsVid from '../assets/champions/Robotics, AI & IoT Labs.mp4';
+import catcVid from '../assets/champions/Combined Annual Training Camp (CATC-218).mp4';
+import placementStory from '../assets/champions/Placement Story.mp4';
+
+
+const cards: { video: string; title: string; desc: string; tag: string }[] = [
   {
-    img: '1535378917042-10a22c95931a',
+    video: roboticsChampionsVid,
     title: 'Global Robotics Champions',
     desc: 'Grobot team competes and wins at international robotics championships — placing Lucknow on the global map of technical excellence.',
     tag: 'INTERNATIONAL WIN',
   },
   {
-    img: '1540575467063-178a50c2df87',
+    video: catcVid,
     title: 'IEEE International Conference',
     desc: 'Hosting the prestigious IEEE International Conference under U.P. Section in November 2024 — a global academic milestone for SRMCEM.',
     tag: 'IEEE · U.P. SECTION',
   },
   {
-    img: '1581091226825-a6a2a5aee158',
+    video: roboticsLabsVid,
     title: 'Robotics, AI & IoT Labs',
     desc: 'State-of-the-art innovation labs powering next-gen engineers with real-world project, research, and prototype experience.',
     tag: 'INDUSTRY-GRADE LABS',
   },
   {
-    img: '1507003211169-0a1dd7228f2d',
-    title: 'AKTU Distinguished Alumni',
-    desc: 'Abhay Singh (B.Tech ME 2005) — IFS, Gujarat Cadre; Distinguished Alumni Award from AKTU. Our legacy of excellence personified.',
-    tag: 'AKTU AWARD',
-  },
-  {
-    img: '1529107386315-e1a2ed48a620',
-    title: 'IAS, IPS & IRS Officers',
-    desc: 'Disha Srivastava (IAS), Vaibhav Chaudhary (IAS), Sakshi Singh (IPS Bihar Cadre), Akshat Jain (IRS) — our civil service legacy.',
-    tag: 'CIVIL SERVICES',
-  },
-  {
-    img: '1457364887197-9150188c107b',
-    title: 'ISRO Scientist & Global Engineers',
-    desc: 'Abhilash Ojha — Scientist, ISRO. Dharmaveer Gupta — Engineer at Gates Corporation. Vijayeta Suryawanshi — PayPal, Santa Clara.',
-    tag: 'WORLD-CLASS ALUMNI',
+    video: placementStory,
+    title: 'SRMCEM Placement Success Stories',
+    desc: 'Discover how SRMCEM students transformed their careers through quality education, industry exposure, and successful placements at leading national and global organizations.',
+    tag: 'SRMCEM PLACEMENTS',
   },
 ];
 
+type Card = typeof cards[number];
+
 const WorldStage = () => {
+  const [active, setActive] = useState<Card | null>(null);
+
   return (
     <section className={`${section} bg-white`} id="achievements">
       {/* Heading */}
       <div className="mb-12 reveal">
         <div className={eyebrow}>Global Recognition</div>
         <h2 className={sectionTitle}>
-          Champions on the <span className="text-[#ffb703]">World Stage</span>  
+          Champions on the <span className="text-[#ffb703]">World Stage</span>
         </h2>
-        <p className={`${sectionDesc} !mx-0 max-w-2xl`}>
-          SRMCEM's Grobot robotics team has won national and international competitions.<br />
-          Our alumni serve in ISRO, IAS, IPS, Defence, and at global corporations.
+        <p className={`${sectionDesc} text-justify`}>
+          At SRMCEM, students don't just excel in academics they compete and win on national and global platforms. As a Top AKTU engineering college in Lucknow, we encourage innovation through robotics competitions, international conferences, research projects and technical events. Students pursuing AKTU BTech admission benefit from an ecosystem that nurtures innovation beyond the AKTU syllabus & semester, helping them achieve recognition in global competitions, higher education and prestigious careers across industry and public service.
         </p>
       </div>
 
       {/* Cards grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
         {cards.map((c, i) => (
           <article key={i} className={`${glassCard} flex flex-col`}>
-            {/* Image */}
-            <div className="relative aspect-[16/9] overflow-hidden rounded-t-lg bg-navy-light">
-              <img
-                src={unsplash(c.img, 600, 340)}
-                alt={c.title}
-                loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            {/* Video with tag overlay */}
+            <div className="relative overflow-hidden rounded-t-lg bg-navy-light">
+              <video
+                src={c.video}
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full h-full object-cover"
               />
+              {/* Tag overlaid at video bottom */}
+              <div className="absolute bottom-0 left-0 right-0 px-3 py-2 bg-gradient-to-t from-black/70 to-transparent">
+                <span className={`${pillGhost} text-[10px] tracking-[1.5px] bg-white/20 border-white/40 text-white backdrop-blur-sm`}>
+                  {c.tag}
+                </span>
+              </div>
             </div>
 
             {/* Body */}
@@ -75,16 +79,67 @@ const WorldStage = () => {
               <h3 className="font-serif font-bold text-[17px] leading-[1.35] text-ink mb-2.5">
                 {c.title}
               </h3>
-              <p className="text-[13px] leading-[1.7] text-brand-gray flex-1 mb-5">
+              {/* One-line truncated description */}
+              <p className="text-[13px] leading-[1.7] text-brand-gray flex-1 mb-2 line-clamp-1">
                 {c.desc}
               </p>
-              <div>
-                <span className={`${pillGhost} text-[10px] tracking-[1.5px]`}>{c.tag}</span>
-              </div>
+              <button
+                onClick={() => setActive(c)}
+                className="self-start text-[12px] font-semibold text-[#ffb703] hover:underline focus:outline-none"
+              >
+                Read more
+              </button>
             </div>
           </article>
         ))}
       </div>
+
+      {/* Modal */}
+      {active && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+          onClick={() => setActive(null)}
+        >
+          <div
+            className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden"
+            onClick={e => e.stopPropagation()}
+          >
+            {/* Modal video */}
+            <div className="relative bg-black">
+              <video
+                src={active.video}
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                className="w-full max-h-[50vh] object-contain"
+              />
+              {/* Tag on modal video */}
+              <div className="absolute bottom-0 left-0 right-0 px-4 py-3 bg-gradient-to-t from-black/70 to-transparent">
+                <span className={`${pillGhost} text-[10px] tracking-[1.5px] bg-white/20 border-white/40 text-white backdrop-blur-sm`}>
+                  {active.tag}
+                </span>
+              </div>
+            </div>
+            {/* Modal body */}
+            <div className="p-6">
+              <h3 className="font-serif font-bold text-[20px] leading-[1.35] text-ink mb-3">
+                {active.title}
+              </h3>
+              <p className="text-[14px] leading-[1.75] text-brand-gray">
+                {active.desc}
+              </p>
+              <button
+                onClick={() => setActive(null)}
+                className="mt-5 px-5 py-2 rounded-full bg-[#ffb703] text-white text-[13px] font-semibold hover:bg-[#f0a500] transition-colors"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
