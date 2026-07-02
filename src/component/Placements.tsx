@@ -40,7 +40,7 @@ const Placements = () => {
         <h2 className={`${sectionTitle} text-white`}>
           2500+ Job Offers.<span className="text-[#ffb703]"> Every Year.</span>
         </h2>
-        <p className={`${sectionDesc} !text-white/65 !mx-0`}>
+        <p className={`${sectionDesc} !text-white !mx-0`}>
          SRMCEM has built a strong reputation as an AKTU placement college by preparing students with technical expertise, industry certifications, internships and dedicated placement training. Our Corporate Resource Centre connects students with leading recruiters across IT, Core Engineering, Management and emerging technology sectors, helping graduates secure multiple job offers and rewarding career opportunities. For students looking for an Affordable engineering college in Lucknow with excellent placement support, SRMCEM offers the perfect blend of academics and industry exposure.
         </p>
       </div>
@@ -68,7 +68,7 @@ const Placements = () => {
                 src={bestPackages}
                 alt="SRMCEM campus topper Aman Verma placed at 47 LPA"
                 loading="lazy"
-                className="w-full h-[clamp(360px,42vw,520px)] object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                className="w-full h-[clamp(360px,42vw,560px)] object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
               />
               <span
                 className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,22,43,0.02)_0%,transparent_35%,rgba(7,22,43,0.88)_100%)]"
@@ -80,7 +80,7 @@ const Placements = () => {
                 <div className="font-display text-[clamp(40px,5vw,58px)] leading-[0.85] text-white">
                   47<span className="text-[0.32em] text-gold-dark ml-1.5 align-baseline">LPA</span>
                 </div>
-                <div className="mt-1 text-[10px] tracking-[2px] uppercase text-white/70 font-bold">
+                <div className="mt-1 text-[10px] tracking-[2px] uppercase text-white font-bold">
                   Highest Package Achieved
                 </div>
               </div>
@@ -93,7 +93,7 @@ const Placements = () => {
                 <div className="font-serif text-[22px] font-extrabold leading-tight text-white">
                   Aman Verma
                 </div>
-                <div className="mt-0.5 text-[13px] text-white/70">
+                <div className="mt-0.5 text-[13px] text-white">
                   B.Tech CSE · Placed at a global tech leader
                 </div>
               </div>
@@ -107,7 +107,7 @@ const Placements = () => {
         {/* RIGHT — Mini stats + row stats + CTA */}
         <div>
           {/* Mini stat cards */}
-          <div className="grid grid-cols-3 gap-3 mb-7">
+          <div className="grid grid-cols-3 gap-3 mb-3">
             {minis.map((m, i) => (
               <div
                 key={i}
@@ -120,7 +120,7 @@ const Placements = () => {
                 <div className="font-display text-[26px] text-gold leading-none mb-1.5">
                   {m.num}
                 </div>
-                <div className="text-[9px] tracking-[1.5px] uppercase text-white/45 font-bold leading-[1.5]">
+                <div className="text-[9px] tracking-[1.5px] uppercase text-white font-bold leading-[1.5]">
                   {m.label}
                 </div>
               </div>
@@ -132,7 +132,7 @@ const Placements = () => {
             {rows.map((r, i) => (
               <div
                 key={i}
-                className="group relative flex items-center gap-5 py-5 px-6 rounded-xl bg-white/[0.07] border border-white/[0.10] backdrop-blur-sm transition-all duration-300 hover:bg-white/[0.12] hover:border-white/20 hover:-translate-y-0.5 overflow-hidden"
+                className="group relative flex items-center gap-5 py-3 px-4 rounded-xl bg-white/[0.07] border border-white/[0.10] backdrop-blur-sm transition-all duration-300 hover:bg-white/[0.12] hover:border-white/20 hover:-translate-y-0.5 overflow-hidden"
               >
                 {/* Left accent bar */}
                 <div
@@ -147,7 +147,7 @@ const Placements = () => {
                   <div className="font-bold text-[12px] text-white uppercase tracking-[1px] mb-0.5">
                     {r.title}
                   </div>
-                  <div className="text-[12px] text-white/45 leading-[1.5]">{r.sub}</div>
+                  <div className="text-[12px] text-white leading-[1.5]">{r.sub}</div>
                 </div>
                 <svg
                   className="flex-shrink-0 text-white/20 group-hover:text-gold/50 transition-colors duration-300"

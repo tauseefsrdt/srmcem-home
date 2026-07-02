@@ -5,7 +5,7 @@ import roboticsChampionsVid from '../assets/champions/Robotics Champions.mp4';
 import roboticsLabsVid from '../assets/champions/Robotics, AI & IoT Labs.mp4';
 import catcVid from '../assets/champions/Combined Annual Training Camp (CATC-218).mp4';
 import placementStory from '../assets/champions/Placement Story.mp4';
-
+import womenCoder from "../assets/reels/best women coder award.mp4"
 
 const cards: { video: string; title: string; desc: string; tag: string }[] = [
   {
@@ -16,14 +16,14 @@ const cards: { video: string; title: string; desc: string; tag: string }[] = [
   },
   {
     video: catcVid,
-    title: 'IEEE International Conference',
-    desc: 'Hosting the prestigious IEEE International Conference under U.P. Section in November 2024 — a global academic milestone for SRMCEM.',
+    title: 'Combined Annual Training Camp (CATC-218)',
+    desc: 'Discipline, leadership, and teamwork came alive as NCC cadets showcased their dedication through rigorous training, drills, and unforgettable camp experiences. Together, they embodied the spirit of service, resilience, and patriotism.',
     tag: 'IEEE · U.P. SECTION',
   },
   {
-    video: roboticsLabsVid,
-    title: 'Robotics, AI & IoT Labs',
-    desc: 'State-of-the-art innovation labs powering next-gen engineers with real-world project, research, and prototype experience.',
+    video: womenCoder,
+    title: 'Best Women Coder Award',
+    desc: 'Celebrating excellence in technology as our talented student earns the Best Women Coder Award.A proud milestone that reflects innovation, dedication, and the spirit of women in tech.',
     tag: 'INDUSTRY-GRADE LABS',
   },
   {
