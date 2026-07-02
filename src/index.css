@@ -147,6 +147,40 @@ html {
   opacity: 0;
   transform: translateY(30px);
 }
+.image-shadow{
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* CSR carousel: slanted interlocking panels — the cut is set per-panel via the
+   --csr-clip custom property. Widths are compensated (+21px = the 3 x 28px
+   negative-margin overlap spread across the 4 panels) so the row still spans
+   100% and its top edge lines up with the plain, non-overlapping label strip
+   underneath. On mobile each panel is a full-width single slide, so the slant
+   and overlap (nothing to interlock into) are dropped. */
+.csr-panel {
+  clip-path: var(--csr-clip);
+  width: calc(25% + 21px);
+}
+@media (max-width: 900px) {
+  .csr-panel {
+    width: calc(50% + 21px);
+  }
+}
+@media (max-width: 560px) {
+  .csr-panel {
+    width: 100%;
+    clip-path: none !important;
+    margin-left: 0 !important;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,
