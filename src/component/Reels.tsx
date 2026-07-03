@@ -15,6 +15,7 @@ import {
 } from "../utils/tw";
 
 import Icon, { IconName } from "./Icon";
+import LazyVideo from "./LazyVideo";
 
 const chapters: {
   icon: IconName;
@@ -130,7 +131,7 @@ const Reels = () => {
               className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
               <div className="relative aspect-[9/16] overflow-hidden">
-                <video
+                <LazyVideo
                   src={chapter.video}
                   autoPlay
                   muted
@@ -141,9 +142,9 @@ const Reels = () => {
               </div>
 
               <div className="flex flex-col gap-2 p-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-navy-mid">
+                {/* <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-navy-mid">
                   <Icon name={chapter.icon} className="h-5 w-5" />
-                </div>
+                </div> */}
                 <h3 className="text-sm font-semibold text-navy-dark">{chapter.title}</h3>
                 <h4 className="text-[9px] text-[#C11E24] font-semibold uppercase">{chapter.subtitle}</h4>
               </div>

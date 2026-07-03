@@ -1,6 +1,6 @@
 import React from 'react';
 import { section, eyebrow, sectionTitle, sectionDesc } from '../utils/tw';
-import bestPackages from '../assets/best-packages1.png';
+import bestPackages from '../assets/best-packages1.webp';
 import Icon from './Icon';
 
 const minis = [

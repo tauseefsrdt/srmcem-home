@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { section, eyebrow, sectionTitle, sectionDesc, glassCard, pillGhost } from '../utils/tw';
+import LazyVideo from './LazyVideo';
 
 import roboticsChampionsVid from '../assets/champions/Robotics Champions.mp4';
 import roboticsLabsVid from '../assets/champions/Robotics, AI & IoT Labs.mp4';
@@ -58,7 +59,7 @@ const WorldStage = () => {
           <article key={i} className={`${glassCard} flex flex-col`}>
             {/* Video with tag overlay */}
             <div className="relative overflow-hidden rounded-t-lg bg-navy-light">
-              <video
+              <LazyVideo
                 src={c.video}
                 autoPlay
                 muted
