@@ -1,9 +1,9 @@
 import { useRef } from 'react';
 import { section, eyebrow, sectionTitle, sectionDesc } from '../utils/tw';
-import donation1 from "../assets/donation/A.png";
-import donation2 from "../assets/donation/B.png";
-import donation3 from "../assets/donation/C.png";
-import donation4 from "../assets/donation/D.png";
+import donation1 from "../assets/donation/A.webp";
+import donation2 from "../assets/donation/B.webp";
+import donation3 from "../assets/donation/C.webp";
+import donation4 from "../assets/donation/D.webp";
 
 const csrData: { img: string; title: string; desc: string; pos?: string }[] = [
   { img: donation3, title: 'Blood Donation Camp', desc: 'Regular blood donation drives with hundreds of student volunteers saving lives in the community' },

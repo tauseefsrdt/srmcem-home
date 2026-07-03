@@ -8,7 +8,7 @@ import {
   sectionDesc,
 } from "../utils/tw";
 
-import faclties from "../assets/facelties.png";
+import faclties from "../assets/facelties.webp";
 
 const facilities = [
   {

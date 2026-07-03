@@ -1,6 +1,6 @@
 import React from "react";
 
-import innovation1 from "../assets/innovations/innovation1.png";
+import innovation1 from "../assets/innovations/innovation1.webp";
 import innovation2 from "../assets/innovations/innovation2.jpg";
 import innovation3 from "../assets/innovations/innovation3.jpg";
 

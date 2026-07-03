@@ -1,6 +1,6 @@
 import React from "react";
-import img17 from "../../assets/course/image17.png";
-import img18 from "../../assets/course/image18.png";
+import img17 from "../../assets/course/image17.webp";
+import img18 from "../../assets/course/image18.webp";
 import ProgramGrid, { Course } from "./ProgramCard";
 
 const courses: Course[] = [

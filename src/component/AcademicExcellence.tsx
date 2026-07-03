@@ -1,9 +1,9 @@
 import { eyebrow, glassSheen, sectionDesc } from "../utils/tw";
 import { avatar } from "../utils/placeholder";
-import upsc1 from "../assets/upsc/01.png";
-import upsc2 from "../assets/upsc/02.png";
-import upsc3 from "../assets/upsc/03.png";
-import upsc4 from "../assets/upsc/04.png";
+import upsc1 from "../assets/upsc/01.webp";
+import upsc2 from "../assets/upsc/02.webp";
+import upsc3 from "../assets/upsc/03.webp";
+import upsc4 from "../assets/upsc/04.webp";
 
 const stats = [
   {

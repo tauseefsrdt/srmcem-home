@@ -19,9 +19,9 @@ type Company = {
 };
 
 const itCompanies: Company[] = [
-  { name: 'SAP',           logo: '/assets/hiring_network/sap.png' },
-  { name: 'Infosys',       logo: '/assets/hiring_network/infosys.png' },
-  { name: 'Capgemini',     logo: '/assets/hiring_network/Capgemini.png' },
+  { name: 'SAP',           logo: '/assets/hiring_network/sap.webp' },
+  { name: 'Infosys',       logo: '/assets/hiring_network/infosys.webp' },
+  { name: 'Capgemini',     logo: '/assets/hiring_network/Capgemini.webp' },
   { name: 'Informatica',   logo: '/assets/hiring_network/informatica.svg' },
   { name: 'TCS',           logo: '/assets/hiring_network/tcs.svg' },
   { name: 'Wipro',         logo: '/assets/hiring_network/wipro.svg' },
@@ -36,10 +36,10 @@ const itCompanies: Company[] = [
 ];
 
 const coreCompanies: Company[] = [
-  { name: 'Daikin',           logo: '/assets/hiring_network/daikin.png' },
-  { name: 'Adani',            logo: '/assets/hiring_network/adani.png'  },
-  { name: 'L&T',              logo: '/assets/hiring_network/l&t.png'    },
-  { name: 'Tata Steel',       logo: '/assets/hiring_network/tata steel.png' },
+  { name: 'Daikin',           logo: '/assets/hiring_network/daikin.webp' },
+  { name: 'Adani',            logo: '/assets/hiring_network/adani.webp'  },
+  { name: 'L&T',              logo: '/assets/hiring_network/l&t.webp'    },
+  { name: 'Tata Steel',       logo: '/assets/hiring_network/tata steel.webp' },
   { name: 'Torrent Power',    logo: '/assets/hiring_network/torrentpower.svg' },
   { name: 'Prism Johnson',    logo: '/assets/hiring_network/prismjohnson.svg' },
   { name: 'UltraTech Cement', logo: '/assets/hiring_network/ultratechcement.svg' },
@@ -51,9 +51,9 @@ const coreCompanies: Company[] = [
 ];
 
 const bfsiCompanies: Company[] = [
-  { name: 'GSK',             logo: '/assets/hiring_network/gsk.png'    },
-  { name: 'Amazon',          logo: '/assets/hiring_network/amazon.png' },
-  { name: 'Ranbaxy',         logo: '/assets/hiring_network/ranbaxy.png'},
+  { name: 'GSK',             logo: '/assets/hiring_network/gsk.webp'    },
+  { name: 'Amazon',          logo: '/assets/hiring_network/amazon.webp' },
+  { name: 'Ranbaxy',         logo: '/assets/hiring_network/ranbaxy.webp'},
   { name: 'Axis Bank',       logo: '/assets/hiring_network/axisbank.svg' },
   { name: 'IDFC First Bank', logo: '/assets/hiring_network/idfcfirstbank.svg' },
   { name: 'HSBC',            logo: '/assets/hiring_network/hsbc.svg' },

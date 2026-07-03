@@ -1,14 +1,14 @@
 import React from "react";
-import img1 from "../../assets/course/image1.png";
-import img2 from "../../assets/course/image2.png";
-import img3 from "../../assets/course/image3.png";
-import img4 from "../../assets/course/image4.png";
-import img5 from "../../assets/course/image5.png";
-import img6 from "../../assets/course/image6.png";
-import img7 from "../../assets/course/image7.png";
-import img8 from "../../assets/course/image8.png";
-import img9 from "../../assets/course/image9.png";
-import img10 from "../../assets/course/image10.png";
+import img1 from "../../assets/course/image1.webp";
+import img2 from "../../assets/course/image2.webp";
+import img3 from "../../assets/course/image3.webp";
+import img4 from "../../assets/course/image4.webp";
+import img5 from "../../assets/course/image5.webp";
+import img6 from "../../assets/course/image6.webp";
+import img7 from "../../assets/course/image7.webp";
+import img8 from "../../assets/course/image8.webp";
+import img9 from "../../assets/course/image9.webp";
+import img10 from "../../assets/course/image10.webp";
 import ProgramGrid, { Course } from "./ProgramCard";
 
 const courses: Course[] = [

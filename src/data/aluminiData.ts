@@ -1,15 +1,15 @@
 import alumni1 from "../assets/alumni/akshitnegi.jpg";
-import alumni2 from "../assets/alumni/ananyasrivastava (1).png";
-import alumni3 from "../assets/alumni/dhananjay.png";
-import alumni4 from "../assets/alumni/kritirai (1).png";
-import alumni5 from "../assets/alumni/ojaswadeep.png";
-import alumni6 from "../assets/alumni/punitsrivastava.png";
-import alumni7 from "../assets/alumni/shrishtitiwari1.png";
-import alumni8 from "../assets/alumni/1.amanverma.png";
-import alumni9 from "../assets/alumni/2.KHUSHIargwal.png";
-import alumni10 from "../assets/alumni/3rishigupta.png";
-import alumni11 from "../assets/alumni/4.aparnasingh.png";
-import alumni12 from "../assets/alumni/5.asmitsrivastava.png";
+import alumni2 from "../assets/alumni/ananyasrivastava (1).webp";
+import alumni3 from "../assets/alumni/dhananjay.webp";
+import alumni4 from "../assets/alumni/kritirai (1).webp";
+import alumni5 from "../assets/alumni/ojaswadeep.webp";
+import alumni6 from "../assets/alumni/punitsrivastava.webp";
+import alumni7 from "../assets/alumni/shrishtitiwari1.webp";
+import alumni8 from "../assets/alumni/1.amanverma.webp";
+import alumni9 from "../assets/alumni/2.KHUSHIargwal.webp";
+import alumni10 from "../assets/alumni/3rishigupta.webp";
+import alumni11 from "../assets/alumni/4.aparnasingh.webp";
+import alumni12 from "../assets/alumni/5.asmitsrivastava.webp";
 import { Alumni } from "./aluminiDataTypes";
 
 

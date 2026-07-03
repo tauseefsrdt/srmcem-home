@@ -1,16 +1,16 @@
 import React from "react";
 
 export const recruiters = [
-  { name: "Adani", logo: "/assets/hiring_network/adani.png" },
-  { name: "Amazon", logo: "/assets/hiring_network/amazon.png" },
-  { name: "Capgemini", logo: "/assets/hiring_network/Capgemini.png" },
-  { name: "Daikin", logo: "/assets/hiring_network/daikin.png" },
-  { name: "GSK", logo: "/assets/hiring_network/gsk.png" },
-  { name: "Infosys", logo: "/assets/hiring_network/infosys.png" },
-  { name: "L&T", logo: "/assets/hiring_network/l&t.png" },
-  { name: "Ranbaxy", logo: "/assets/hiring_network/ranbaxy.png" },
-  { name: "SAP", logo: "/assets/hiring_network/sap.png" },
-  { name: "Tata Steel", logo: "/assets/hiring_network/tata steel.png" },
+  { name: "Adani", logo: "/assets/hiring_network/adani.webp" },
+  { name: "Amazon", logo: "/assets/hiring_network/amazon.webp" },
+  { name: "Capgemini", logo: "/assets/hiring_network/Capgemini.webp" },
+  { name: "Daikin", logo: "/assets/hiring_network/daikin.webp" },
+  { name: "GSK", logo: "/assets/hiring_network/gsk.webp" },
+  { name: "Infosys", logo: "/assets/hiring_network/infosys.webp" },
+  { name: "L&T", logo: "/assets/hiring_network/l&t.webp" },
+  { name: "Ranbaxy", logo: "/assets/hiring_network/ranbaxy.webp" },
+  { name: "SAP", logo: "/assets/hiring_network/sap.webp" },
+  { name: "Tata Steel", logo: "/assets/hiring_network/tata steel.webp" },
 ];
 
 const HiringNetwork = () => {
