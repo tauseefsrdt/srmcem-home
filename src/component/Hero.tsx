@@ -141,14 +141,14 @@ const Hero = () => {
               Admissions 2025–26 Now Open
             </div>
             <h1 className="animate-fadeUp [animation-delay:0.15s] font-serif font-black text-[clamp(24px,2.5vw,38px)] leading-[1.12] text-white mb-3">
-           Shape Your Future at the <span className="text-[#C11E24]"> Best AKTU College for BTech </span> in Lucknow
+           Shape Your Future at the <span className="text-[#ffc107]"> Best AKTU College for BTech </span> in Lucknow
 
             </h1>
             <h2 className="animate-fadeUp [animation-delay:0.25s] text-[16px] leading-[1.5] text-white/85">
               Admissions Open 2026-27 for AICTE Approved & AKTU Affiliated Engineering and Management Programs.
             </h2>
             <div className="mt-4">
-              <h2 className="hidden md:inline-block text-sm text-[#C11E24] font-semibold mb-3">
+              <h2 className="hidden md:inline-block text-sm text-[#ffc107] font-semibold mb-3">
                 Recognitions & Accreditation
               </h2>
               <div className="flex gap-x-3">
@@ -202,10 +202,10 @@ const Hero = () => {
           >
             <div className="relative rounded-[22px] bg-white shadow-[0_30px_70px_rgba(10,31,61,0.4)] border border-white/70 overflow-hidden">
               <div className="px-6 py-4 b bg-[linear-gradient(175deg,#C11E24_0%,#A8181D_50%,#8F171C_100%)] text-center">
-                <div className="text-[10px] font-bold tracking-[2.5px] uppercase text-[#DBC5C5]">
+                <div className="text-lg font-serif font-bold text-white">
                   Admissions Open For
                 </div>
-                <div className="text-lg font-serif font-bold text-white">
+                <div className=" text-[10px] font-bold tracking-[2.5px] uppercase text-[#DBC5C5]">
                   Session 2026-27
                 </div>
               </div>

@@ -65,7 +65,7 @@ const AcademicPrograms: React.FC = () => {
                 className={` ${item.id === tabs.length - 1
                   ? ""
                   : "sm:after:content-[''] after:absolute after:top-1 after:-right-[10px]  lg:after:-right-6 sm:after:bg-[#1d3d775e] sm:after:w-[2px] sm:after:h-[30px]"
-                  } ${item.id === 0 ? "" : "ml-2"} ${item.id === 1 ? "min-w-[200px]" : "min-w-[130px]"} relative transition-all duration-300  px-3 text-nowrap text-center py-2 text-[12px] text-base cursor-pointer font-semibold border border-[#1B3A6F] rounded-full ${activeTab === item.id ? "text-white bg-[#1B3A6F]" : "text-gray-500"
+                  } ${item.id === 0 ? "" : "ml-2"} ${item.id === 1 ? "min-w-[200px]" : "min-w-[130px]"} relative transition-all duration-300  px-3 text-nowrap text-center py-2 text-[12px] text-base cursor-pointer font-semibold border border-[#C11E24] rounded-full ${activeTab === item.id ? "text-white bg-[#C11E24]" : "text-[#C11E24]"
                   } `}
               >
                 {item.title}

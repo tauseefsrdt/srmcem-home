@@ -22,7 +22,7 @@ interface ArrowProps {
 }
 
 const arrowBase =
-  "absolute top-[calc(50%-20px)] p-2 lg:text-[20px] 2xl:p-3 transform -translate-y-1/2 z-10 cursor-pointer grid place-items-center rounded-full text-navy-mid bg-white border border-navy-mid/30 shadow-card transition-all duration-300 hover:text-white hover:bg-navy hover:border-navy hover:shadow-soft";
+  "absolute top-[calc(50%-20px)] w-9 h-9  transform -translate-y-1/2 z-10 cursor-pointer grid place-items-center rounded-full text-[#C11E24] bg-white border border-navy-mid/30 shadow-card transition-all duration-300 hover:text-white hover:bg-[#C11E24] hover:border-[#C11E24] hover:shadow-soft";
 
 const NextArrow: React.FC<ArrowProps> = ({ onClick }) => (
   <div className={`${arrowBase} -right-2 xl:-right-7`} onClick={onClick}>

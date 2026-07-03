@@ -26,7 +26,7 @@ const AppliedLearning = () => {
       <div className={`${sectionHeadCenter} reveal`}>
         <div className={eyebrowCenter}>Applied Learning</div>
         <h2 className={sectionTitle}>Innovation That Moves Beyond the Classroom</h2>
-        <p className="mt-[18px] text-base leading-[1.85] container mx-auto text-brand-gray">
+        <p className="mt-[18px] text-base leading-[1.85]  text-brand-gray">
           Hands-on projects, technical experimentation and innovation-led problem solving as part of
           the student experience.
         </p>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { section, eyebrow, sectionTitle, sectionDesc } from '../utils/tw';
 import bestPackages from '../assets/best-packages1.png';
+import Icon from './Icon';
 
 const minis = [
   { num: '450+',  label: 'Multiple Offers / Student' },
@@ -161,7 +162,7 @@ const Placements = () => {
           </div>
 
           {/* CTA */}
-          <a
+          {/* <a
             href="#"
             className="mt-6 flex items-center justify-center gap-2.5 w-full py-[15px] rounded-xl bg-[#ffc107] text-white text-sm font-bold tracking-[0.6px] shadow-[0_10px_36px_rgba(193,30,36,0.4)] hover:-translate-y-0.5 hover:shadow-[0_14px_44px_rgba(193,30,36,0.55)] transition-all duration-300"
           >
@@ -169,7 +170,8 @@ const Placements = () => {
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
-          </a>
+          </a> */}
+          <button className="flex w-full mt-4 items-center justify-center gap-2 px-[30px] py-[14px] text-sm font-semibold tracking-[0.4px] rounded-pill whitespace-nowrap transition-all duration-300 bg-white/10 backdrop-blur-sm text-white border border-white/40 hover:bg-white/20 hover:border-white hover:-translate-y-0.5 max-[560px]:flex-1"><Icon name="phone" className="w-4 h-4" />  Explore Placement Records</button>
         </div>
       </div>
     </section>

@@ -1,5 +1,9 @@
 import { eyebrow, glassSheen, sectionDesc } from "../utils/tw";
 import { avatar } from "../utils/placeholder";
+import upsc1 from "../assets/upsc/01.png";
+import upsc2 from "../assets/upsc/02.png";
+import upsc3 from "../assets/upsc/03.png";
+import upsc4 from "../assets/upsc/04.png";
 
 const stats = [
   {
@@ -53,6 +57,7 @@ const toppers = [
     branch: "B.Tech (EE)",
     avatarId: 47,
     year: "2023–24",
+    img:upsc1
   },
   {
     position: "2nd",
@@ -62,6 +67,7 @@ const toppers = [
     branch: "B.Tech (CE)",
     avatarId: 11,
     year: "2023–24",
+    img:upsc2
   },
   {
     position: "2nd",
@@ -71,6 +77,7 @@ const toppers = [
     branch: "B.Tech (IT)",
     avatarId: 26,
     year: "2023–24",
+    img:upsc3
   },
   {
     position: "3rd",
@@ -80,6 +87,7 @@ const toppers = [
     branch: "B.Tech (ME)",
     avatarId: 3,
     year: "2023–24",
+    img:upsc4
   },
 ];
 
@@ -178,46 +186,47 @@ const AcademicExcellence = () => (
         <div className="flex-1 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.3))]" />
         <div className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/80 border border-[rgba(15,47,87,0.10)] shadow-sm">
           <span className="text-[11px]">🏅</span>
-          <span className="text-[10px] font-bold tracking-[2px] uppercase text-[#1B4C7F]">AKTU Toppers</span>
+          <span className="text-[16px] font-bold tracking-[2px] uppercase text-[#1B4C7F]">AKTU Toppers</span>
           <span className="text-[11px]">🏅</span>
         </div>
         <div className="flex-1 h-px bg-[linear-gradient(90deg,rgba(255,255,255,0.3),transparent)]" />
       </div>
 
       {/* ── Toppers row — horizontal cards ── */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-20">
         {toppers.map((t, i) => {
           const rc = rankConfig[t.position];
           const isFirst = t.position === "1st";
           return (
-            <div
-              key={i}
-              className={`group relative flex items-center gap-4 px-4 py-4 rounded-2xl border ${rc.cardBg} ${rc.cardBorder} ${rc.glow} transition-all duration-300 hover:-translate-y-1 overflow-hidden`}
-            >
-              <span className={glassSheen} aria-hidden />
-              {isFirst && (
-                <div aria-hidden className="absolute inset-y-0 left-0 w-1 bg-[linear-gradient(180deg,transparent,#C11E24,transparent)] rounded-l-2xl" />
-              )}
+           <div
+  key={i}
+  className={`group relative overflow-visible flex items-center gap-4 pl-28 pr-4 py-6 rounded-2xl border ${rc.cardBg} ${rc.cardBorder} ${rc.glow} transition-all duration-300 hover:-translate-y-1`}
+>
+  {/* Image */}
+  <img
+    src={t.img}
+    alt={t.name}
+    className="absolute bottom-0 left-1 w-32 h-auto object-contain z-10"
+    loading="lazy"
+  />
 
-              {/* Avatar */}
-              <div className={`relative shrink-0 w-20 h-20 rounded-full overflow-hidden ${rc.ring}`}>
-                <img src={avatar(t.avatarId)} alt={t.name} className="w-full h-full object-cover" loading="lazy" />
-              </div>
+  {/* Info */}
+  <div className="ml-10">
+    <div
+      className={`inline-flex items-center font-bold text-[12px] text-[#C11E24] tracking-[1.5px] uppercase rounded-full mb-1 `}
+    >
+      {t.label}
+    </div>
 
-              {/* Info */}
-              <div className="min-w-0 flex-1">
-                <div className={`inline-flex items-center text-[9px] font-black tracking-[1.5px] uppercase px-2.5 py-[4px] rounded-full mb-1.5 ${rc.badge}`}>
-                  {t.label}
-                </div>
-                <div className="font-semibold text-[14px] leading-tight text-[#0A1F3D] truncate">{t.name}</div>
-                <div className="text-[11px] text-[#4A6080] mt-0.5">{t.branch}</div>
-              </div>
+    <div className="font-semibold text-[14px] leading-tight text-[#0A1F3D]">
+      {t.name}
+    </div>
 
-              {/* Medal corner */}
-              <div className={`absolute top-2.5 right-2.5 w-7 h-7 rounded-xl ${rc.medalBg} flex items-center justify-center shadow-sm`}>
-                <span className="text-[13px] leading-none select-none">{medalEmoji[t.position]}</span>
-              </div>
-            </div>
+    <div className="text-[11px] text-[#4A6080] mt-0.5">
+      {t.branch}
+    </div>
+  </div>
+</div>
           );
         })}
       </div>

@@ -26,7 +26,7 @@ const Facilities = () => {
       <div className={`${sectionHeadCenter} reveal`}>
         <div className={eyebrowCenter}>Campus Infrastructure</div>
         <h2 className={sectionTitle}>World-Class Facilities on 100 Acres</h2>
-        <p className="mt-[18px] text-base leading-[1.85] container mx-auto text-brand-gray">A modern campus designed for learning, research and student life — built to support the holistic growth of every student.</p>
+        <p className="mt-[18px] text-base leading-[1.85] text-brand-gray">A modern campus designed for learning, research and student life — built to support the holistic growth of every student.</p>
       </div>
 
       <div className="grid grid-cols-3 gap-[18px] max-[900px]:grid-cols-2 max-[560px]:grid-cols-1 reveal">

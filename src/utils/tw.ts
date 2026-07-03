@@ -104,4 +104,4 @@ export const pillGold = 'bg-gold/15 border border-gold/40 text-gold-text';
 export const pillGhost = 'bg-navy-mid/[0.08] border border-navy-mid/20 text-navy-mid';
 
 export const linkArrow =
-  'inline-flex items-center gap-1.5 text-[13px] font-bold text-navy-mid transition-all duration-[250ms] hover:gap-2.5 hover:text-navy-dark';
+  'inline-flex items-center gap-1.5 text-[13px] font-bold text-[#C11E24] transition-all duration-[250ms] hover:gap-2.5 hover:text-navy-dark';

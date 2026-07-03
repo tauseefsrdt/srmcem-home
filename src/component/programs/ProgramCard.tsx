@@ -22,7 +22,7 @@ const ProgramCard: React.FC<{ course: Course; image?: string }> = ({ course, ima
         />
       </div>
 
-      <h3 className="mt-4 text-[15px] font-extrabold text-[#1B3A6F] leading-snug">
+      <h3 className="mt-4 text-[15px] font-extrabold text-[#C11E24] leading-snug">
         {course.name}
       </h3>
 
@@ -40,7 +40,7 @@ const ProgramCard: React.FC<{ course: Course; image?: string }> = ({ course, ima
       )}
 
       <div className="mt-auto pt-4">
-        <span className="text-[#1B3A6F] text-[13px] font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-all duration-200">
+        <span className="text-[#C11E24] text-[13px] font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-all duration-200">
           Learn more <span aria-hidden>→</span>
         </span>
       </div>
@@ -74,7 +74,7 @@ const ArrowBtn: React.FC<{ dir: 'prev' | 'next'; disabled: boolean; onClick: () 
       ${dir === 'prev' ? '-left-4' : '-right-4'}
       ${disabled
         ? 'border-gray-200 text-gray-300 cursor-not-allowed'
-        : 'border-gray-300 text-[#1B3A6F] hover:bg-[#1B3A6F] hover:text-white hover:border-[#1B3A6F]'
+        : 'border-gray-300 text-[#C11E24] hover:bg-[#C11E24] hover:text-white hover:border-[#C11E24]'
       }`}
   >
     {dir === 'prev' ? (

@@ -289,7 +289,7 @@ const GovtPlacements = () => {
                 </div>
 
                 {/* ── Others ── */}
-                {others.length > 0 && (
+                {/* {others.length > 0 && (
                   <div className="px-5 pb-5 border-t border-[rgba(27,58,111,0.07)] pt-4 bg-[#fafcff]">
                     <p className="text-[8.5px] font-bold tracking-[1.8px] uppercase text-[#8faabf] mb-3">
                       Also Selected
@@ -319,17 +319,17 @@ const GovtPlacements = () => {
                       ))}
                     </div>
                   </div>
-                )}
+                )} */}
 
                 {/* ── Footer ── */}
-                <div className="mt-auto px-5 py-2.5 bg-[#f4f8ff] border-t border-[rgba(27,58,111,0.07)] flex items-center justify-between">
+                {/* <div className="mt-auto px-5 py-2.5 bg-[#f4f8ff] border-t border-[rgba(27,58,111,0.07)] flex items-center justify-between">
                   <span className="text-[9px] font-bold tracking-[1.4px] uppercase text-[#8faabf]">
                     SRMCEM Alumni
                   </span>
                   <span className="text-[9px] font-black text-[#1B3A6F]/50">
                     {c.people.length} Selected
                   </span>
-                </div>
+                </div> */}
               </article>
             );
           })}
