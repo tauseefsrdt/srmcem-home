@@ -122,7 +122,7 @@ const CompanyLogos = () => (
     >
       <div className="mb-14 reveal">
         {/* <div className={eyebrow}>250+ Recruiters</div> */}
-        <h2 className={sectionTitle}>Companies That Hire <span className="text-[#ffb703]">Our Graduates</span> </h2>
+        <h2 className={sectionTitle}>Companies That Hire <span className="text-[#C11E24]">Our Graduates</span> </h2>
         <p className={`${sectionDesc}`}>
          Leading multinational companies, core engineering firms, consulting organizations and financial institutions recruit from SRMCEM every year. Our dedicated Corporate Resource Centre prepares students through technical training, internships, mock interviews and aptitude development, making SRMCEM a preferred AKTU placement college. Whether you choose Computer Science, Electronics, Mechanical or Civil Engineering, you'll graduate industry-ready from one of the most trusted BTech AKTU colleges in Uttar Pradesh. 
         </p>
@@ -132,7 +132,7 @@ const CompanyLogos = () => (
         {categories.map((cat, i) => (
           <div key={i} className="reveal">
             <div className="mb-5">
-              <span className="inline-block bg-white/70 backdrop-blur-glass border border-[rgba(15,47,87,0.10)] border-l-[3px] border-l-gold px-4 py-1.5 text-[11px] font-bold tracking-[3px] uppercase text-navy-mid">
+              <span className="inline-block bg-white/70 backdrop-blur-glass border border-[rgba(15,47,87,0.10)] border-l-[3px] border-l-[#C11E24] px-4 py-1.5 text-[11px] font-bold tracking-[3px] uppercase text-navy-mid">
                 {cat.label}
               </span>
             </div>

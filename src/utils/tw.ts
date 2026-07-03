@@ -50,7 +50,7 @@ export const titleAccent =
 
 // Section description — muted ink.
 export const sectionDesc =
-  'mt-[18px] text-base leading-[1.85] container mx-auto text-brand-gray text-justify ';
+  'mt-[18px] text-base leading-[1.85] text-brand-gray text-justify ';
 
 /* ------------------------------------ Glass ---------------------------------- *
  * The core surface of the design language. `glass` is the base frosted-white

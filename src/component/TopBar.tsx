@@ -6,7 +6,7 @@ const TopBar = () => {
     'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-[4px] text-[11px] font-semibold tracking-wide uppercase text-white border border-white/20 whitespace-nowrap transition-colors duration-200 hover:bg-white/10';
 
   return (
-    <div className="relative z-[900] bg-[linear-gradient(90deg,#0A1F3D,#0F2F57)] border-b border-white/[0.08] text-xs text-white/75">
+    <div className="relative z-[900] bg-[linear-gradient(175deg,#C11E24_0%,#A8181D_50%,#8F171C_100%)] text-xs text-white/75">
       <div className="max-w-container mx-auto flex items-center justify-between gap-x-3 gap-y-2 px-4 py-2 sm:px-6">
         {/* Left: Login (always) + contact info (md+) + tags (lg+) */}
         <div className="flex items-center min-w-0 gap-2 sm:gap-3 md:gap-4">

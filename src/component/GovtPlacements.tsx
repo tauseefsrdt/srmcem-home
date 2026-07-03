@@ -192,7 +192,7 @@ const GovtPlacements = () => {
   const visible = cells.slice(start, start + VISIBLE);
 
   return (
-    <section className="relative py-16 lg:py-20 px-[max(24px,calc((100%-1220px)/2))] overflow-hidden bg-[linear-gradient(160deg,#f0f6ff_0%,#ffffff_50%,#f5f9ff_100%)]">
+    <section className="relative py-8 lg:py-12 px-[max(24px,calc((100%-1220px)/2))] overflow-hidden bg-[linear-gradient(160deg,#F0F0F1_0%,#ffffff_50%,#E6E6E7_100%)]">
       {/* Subtle background blobs */}
       <div
         aria-hidden
@@ -200,16 +200,16 @@ const GovtPlacements = () => {
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -bottom-16 right-0 w-[400px] h-[400px] rounded-full bg-[radial-gradient(ellipse,rgba(255,183,3,0.07)_0%,transparent_70%)]"
+        className="pointer-events-none absolute -bottom-16 right-0 w-[400px] h-[400px] rounded-full bg-[radial-gradient(ellipse,rgba(193,30,36,0.08)_0%,transparent_70%)]"
       />
 
       {/* ── Heading ── */}
       <div className="mb-14 reveal relative z-10">
-        <div className="inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[4px] uppercase mb-5 text-[#1B3A6F] before:content-[''] before:block before:w-7 before:h-0.5 before:bg-[#ffb703]">
+        <div className="inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[4px] uppercase mb-5 text-[#1B3A6F] before:content-[''] before:block before:w-7 before:h-0.5 before:bg-[#C11E24]">
           Government Sector
         </div>
         <h2 className="font-serif font-black text-[clamp(26px,2.2vw,36px)] leading-[1.1] tracking-[-0.5px] text-[#0A1F3D]">
-          Proudly Serving the <span className="text-[#ffb703]">Nation</span>
+          Proudly Serving the <span className="text-[#C11E24]">Nation</span>
         </h2>
         <p className="mt-4 text-base leading-[1.85] text-[#5a7a99]">
           From IAS to ISRO — SRMCEM alumni serve at the highest levels of
@@ -246,15 +246,15 @@ const GovtPlacements = () => {
                   hover:shadow-[0_16px_48px_rgba(27,58,111,0.14)]
                   hover:border-[rgba(27,58,111,0.18)]"
               >
-                {/* Gold top accent */}
-                <div className="h-[3px] bg-gradient-to-r from-[#ffb703] via-[#f59e0b] to-[#ffb703]/30" />
+                {/* Red top accent */}
+                <div className="h-[3px] bg-gradient-to-r from-[#C11E24] via-[#8F171C] to-[#C11E24]/30" />
 
                 {/* Category header */}
                 <div className="px-5 pt-4 pb-3.5 border-b border-[rgba(27,58,111,0.07)] bg-[#fafcff]">
                   <h3 className="text-[13px] font-bold text-[#0A1F3D] leading-snug">
                     {c.title}
                   </h3>
-                  <p className="text-[9px] font-bold tracking-[1.3px] uppercase text-[#ffb703] mt-0.5">
+                  <p className="text-[9px] font-bold tracking-[1.3px] uppercase text-[#C11E24] mt-0.5">
                     {c.badge}
                   </p>
                 </div>
@@ -262,10 +262,10 @@ const GovtPlacements = () => {
                 {/* ── Featured portrait ── */}
                 <div className="flex flex-col items-center pt-7 pb-5 px-5">
                   <div className="w-full relative">
-                    {/* Soft gold glow behind avatar */}
-                   
+                    {/* Soft accent glow behind avatar */}
+
                     <div className="relative w-full h-[250px] rounded-t-full overflow-hidden">
-                      <div className={`absolute w-full h-full ${i%2==0 ? 'bg-red-500' : 'bg-[#ffb703]'} rounded-t-full`}></div>
+                      <div className={`absolute w-full h-full ${i%2==0 ? 'bg-[#C11E24]' : 'bg-[#8F171C]'} rounded-t-full`}></div>
                       <img
                         src={src(featured)}
                         alt={featured.name}
@@ -283,7 +283,7 @@ const GovtPlacements = () => {
                   <p className="text-[#0A1F3D] font-bold text-[14px] mt-4 text-center leading-tight">
                     {featured.name}
                   </p>
-                  <p className="text-[#c08800] text-[11px] font-semibold text-center mt-1 leading-tight">
+                  <p className="text-[#8F171C] text-[11px] font-semibold text-center mt-1 leading-tight">
                     {featured.role}
                   </p>
                 </div>

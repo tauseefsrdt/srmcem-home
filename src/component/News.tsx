@@ -5,7 +5,6 @@ import {
   eyebrow,
   sectionTitle,
   pill,
-  pillGold,
   linkArrow,
   glassSheen,
 } from '../utils/tw';
@@ -34,17 +33,17 @@ const News = () => {
   const sideItems = newsData.slice(1);
 
   return (
-    <section className={`${section} bg-[linear-gradient(180deg,#FFFFFF_0%,#E0F1FF_100%)]`} id="news">
+    <section className={`${section} bg-[linear-gradient(180deg,#FFFFFF_0%,#DBC5C5_100%)]`} id="news">
       <div className="mb-14 reveal">
-        <div className={`${eyebrow} text-navy-mid`}>Latest Events &amp; News</div>
-        <h2 className={`${sectionTitle} text-ink`}>What's Happening at <span className="text-[#ffb703]">SRMCEM</span></h2>
+        <div className={`${eyebrow} before:!bg-[#C11E24]`}>Latest Events &amp; News</div>
+        <h2 className={`${sectionTitle} text-ink`}>What's Happening at <span className="text-[#C11E24]">SRMCEM</span></h2>
       </div>
 
       <div className="grid grid-cols-1 min-[993px]:grid-cols-[1.2fr_1fr] gap-6 reveal">
         {/* Featured story with slider */}
         <article className="group relative overflow-hidden flex flex-col bg-white/70 backdrop-blur-glass border border-[rgba(15,47,87,0.10)] rounded-lg shadow-card transition-all duration-[400ms] ease-out hover:-translate-y-1.5 hover:bg-white hover:border-navy-mid/30 hover:shadow-hover">
           <span className={glassSheen} aria-hidden />
-          <div className="relative h-[300px] max-[992px]:h-[230px] overflow-hidden bg-navy-mid/10 [&_.slick-dots]:bottom-3 [&_.slick-dots_li_button:before]:text-white [&_.slick-dots_li.slick-active_button:before]:!text-gold-light [&_.slick-slider]:h-full [&_.slick-list]:h-full [&_.slick-track]:h-full [&_.slick-slide>div]:h-full">
+          <div className="relative h-[300px] max-[992px]:h-[230px] overflow-hidden bg-navy-mid/10 [&_.slick-dots]:bottom-3 [&_.slick-dots_li_button:before]:text-white [&_.slick-dots_li.slick-active_button:before]:!text-[#DBC5C5] [&_.slick-slider]:h-full [&_.slick-list]:h-full [&_.slick-track]:h-full [&_.slick-slide>div]:h-full">
             {featured.image.imagePart.length > 1 ? (
               <Slider {...sliderSettings} className="h-full">
                 {featured.image.imagePart.map((src, idx) => (
@@ -70,9 +69,9 @@ const News = () => {
                 <span className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(7,22,43,0.55)_100%)]" aria-hidden />
               </>
             )}
-            <span className={`${pill} ${pillGold} absolute top-4 left-4 z-[2]`}>Featured</span>
+            <span className={`${pill} bg-[#C11E24]/15 border border-[#C11E24]/40 text-[#8F171C] absolute top-4 left-4 z-[2]`}>Featured</span>
             <div className="absolute left-5 bottom-4 z-[2] inline-flex items-center gap-2 text-[12px] font-semibold text-white">
-              <Icon name="calendar" className="w-4 h-4 text-gold-light" /> {featured.date}
+              <Icon name="calendar" className="w-4 h-4 text-[#DBC5C5]" /> {featured.date}
             </div>
           </div>
           <div className="p-8 flex flex-col flex-1">
@@ -99,10 +98,10 @@ const News = () => {
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="font-bold text-[15px] leading-[1.35] text-navy-dark mb-1 transition-colors duration-300 group-hover:text-gold-dark line-clamp-2">{e.title}</div>
+                <div className="font-bold text-[15px] leading-[1.35] text-navy-dark mb-1 transition-colors duration-300 group-hover:text-[#C11E24] line-clamp-2">{e.title}</div>
                 <div className="text-[12px] text-brand-gray">{e.date}</div>
               </div>
-              <Icon name="arrow-right" className="w-4 h-4 shrink-0 text-navy-mid/50 transition-all duration-300 group-hover:translate-x-1 group-hover:text-gold-dark" />
+              <Icon name="arrow-right" className="w-4 h-4 shrink-0 text-navy-mid/50 transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#C11E24]" />
             </a>
           ))}
         </div>

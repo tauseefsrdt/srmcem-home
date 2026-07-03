@@ -17,15 +17,15 @@ const chapters: { icon: IconName; name: string; type: string }[] = [
 
 const IEEE = () => {
   return (
-    <section className={`${section} bg-[#0F4A85]`}>
+    <section className={`${section} bg-[linear-gradient(180deg,#FFFFFF_0%,#E6E6E7_100%)]`}>
       <div className="mb-14 reveal">
-        {/* <div className={`${eyebrow} !text-white/80`}>Memberships &amp; Associations</div> */}
+        {/* <div className={`${eyebrow} text-navy-mid`}>Memberships &amp; Associations</div> */}
 
-        <h2 className={`${sectionTitle} text-white`}>
-          IEEE Student Branch &amp; <span className="text-[#ffb703]">Global Chapters</span>
+        <h2 className={`${sectionTitle} text-ink`}>
+          IEEE Student Branch &amp; <span className="text-[#C11E24]">Global Chapters</span>
         </h2>
 
-        <p className={`${sectionDesc} text-white`}>
+        <p className={`${sectionDesc}`}>
           Innovation thrives through collaboration at SRMCEM. Our active IEEE Student Branch provides students with opportunities to participate in international conferences, technical workshops, coding competitions and research activities. As an Engineering college under AKTU, we complement the AKTU syllabus & semester with global exposure that strengthens technical knowledge, leadership and professional networking for aspiring engineers.
         </p>
       </div>
@@ -37,14 +37,14 @@ const IEEE = () => {
             key={index}
             className="group flex flex-col items-start gap-4 p-6 rounded-xl bg-white/100 backdrop-blur-glass border border-[rgba(15,47,87,0.10)] shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:bg-white hover:border-navy-mid/30 hover:shadow-hover"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-mid/[0.10] border border-navy-mid/20 text-navy-mid transition-all duration-300 group-hover:bg-gold/15 group-hover:border-gold/40 group-hover:text-gold-dark">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-mid/[0.10] border border-navy-mid/20 text-navy-mid transition-all duration-300 group-hover:bg-[#C11E24]/15 group-hover:border-[#C11E24]/40 group-hover:text-[#C11E24]">
               <Icon name={chapter.icon} className="h-6 w-6" />
             </div>
             <div>
               <h3 className="font-bold text-[14px] leading-snug text-navy-dark mb-1">
                 {chapter.name}
               </h3>
-              <p className="text-[11px] font-semibold tracking-[1px] uppercase text-red-600/80">
+              <p className="text-[11px] font-semibold tracking-[1px] uppercase text-[#C11E24]/80">
                 {chapter.type}
               </p>
             </div>
@@ -53,8 +53,8 @@ const IEEE = () => {
       </div>
 
       {/* IEEE Conference highlight */}
-      <div className="mt-8 reveal flex items-start gap-5 rounded-lg bg-[linear-gradient(135deg,#0F2F57,#1B4C7F)] border-l-4 border-gold px-8 py-6">
-        <div className="flex-shrink-0 w-12 h-12 grid place-items-center rounded-xl bg-gold/20 text-gold-light">
+      <div className="mt-8 reveal flex items-start gap-5 rounded-lg bg-[linear-gradient(135deg,#C11E24,#8F171C)] border-l-4 border-[#DBC5C5] px-8 py-6">
+        <div className="flex-shrink-0 w-12 h-12 grid place-items-center rounded-xl bg-[#C11E24]/20 text-[#DBC5C5]">
           <Icon name="globe" className="w-6 h-6" />
         </div>
         <div>

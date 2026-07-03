@@ -8,7 +8,6 @@ import {
   sectionTitle,
   sectionDesc,
   pill,
-  pillGold,
   pillGhost,
 } from '../utils/tw';
 import { unsplash } from '../utils/placeholder';
@@ -40,7 +39,7 @@ const clubs: Club[] = [
 ];
 
 const ClubCard = ({ club }: { club: Club }) => (
-  <article className="group relative overflow-hidden h-full rounded-lg bg-white/70 backdrop-blur-glass border border-[rgba(15,47,87,0.10)] shadow-card transition-all duration-[400ms] ease-out hover:-translate-y-1.5 hover:bg-white hover:border-navy-mid/30 hover:shadow-hover">
+  <article className="group relative overflow-hidden h-full rounded-lg bg-white/95 backdrop-blur-glass border border-[rgba(15,47,87,0.10)] shadow-card transition-all duration-[400ms] ease-out hover:-translate-y-1.5 hover:bg-white hover:border-navy-mid/30 hover:shadow-hover">
     <div className="relative aspect-[4/3] overflow-hidden bg-navy-mid/10">
       <img
         src={unsplash(club.img, 520, 400)}
@@ -49,10 +48,10 @@ const ClubCard = ({ club }: { club: Club }) => (
         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
       <span className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(7,22,43,0.45)_100%)]" aria-hidden />
-      <span className={`${pill} ${club.cat === 'Technical' ? pillGhost : pillGold} absolute top-3 left-3`}>{club.cat}</span>
+      <span className={`${pill} ${club.cat === 'Technical' ? pillGhost : 'bg-[#C11E24]/15 border border-[#C11E24]/40 text-[#8F171C]'} absolute top-3 left-3`}>{club.cat}</span>
     </div>
     <div className="p-5">
-      <h3 className="font-bold text-[15px] leading-tight text-navy-dark transition-colors duration-300 group-hover:text-gold-dark">{club.name}</h3>
+      <h3 className="font-bold text-[15px] leading-tight text-navy-dark transition-colors duration-300 group-hover:text-[#C11E24]">{club.name}</h3>
       <p className="text-[12px] leading-snug text-brand-gray mt-1">{club.vibe}</p>
     </div>
   </article>
@@ -77,14 +76,14 @@ const Clubs = () => {
   };
 
   return (
-    <section className={`${section} bg-[#FFFFFF]`} id="clubs">
-      <div aria-hidden className="pointer-events-none absolute -top-16 right-[-6%] w-[420px] h-[420px] rounded-full bg-gold/[0.10] blur-[120px]" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-20 left-[-8%] w-[440px] h-[440px] rounded-full bg-navy-mid/[0.10] blur-[120px]" />
+    <section className={`${section} bg-[linear-gradient(160deg,#C11E24_0%,#A8181D_100%)]`} id="clubs">
+      <div aria-hidden className="pointer-events-none absolute -top-16 right-[-6%] w-[420px] h-[420px] rounded-full bg-white/[0.10] blur-[120px]" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-20 left-[-8%] w-[440px] h-[440px] rounded-full bg-white/[0.06] blur-[120px]" />
 
       <div className="mb-14 reveal relative z-[1]">
-        <div className={eyebrow}>Student Life</div>
-        <h2 className={sectionTitle}>17+ Clubs &amp; Societies <span className="text-[#ffb703]">Find Your Tribe</span></h2>
-        <p className={`${sectionDesc}`}>
+        <div className={`${eyebrow} !text-white before:!bg-white`}>Student Life</div>
+        <h2 className={`${sectionTitle} !text-white`}>17+ Clubs &amp; Societies <span className="text-[#ffc107]">Find Your Tribe</span></h2>
+        <p className={`${sectionDesc} !text-white/85`}>
           Campus life at SRMCEM is vibrant, inclusive and full of opportunities to explore your interests. With 17+ technical, cultural, sports and professional clubs, students develop leadership, teamwork, creativity and communication skills alongside academics. Whether you're enrolled in BTech CSE (AKTU Affiliated) or another engineering programme, you'll find countless opportunities to participate in hackathons, coding clubs, robotics teams, entrepreneurship cells, music, photography and cultural events.
         </p>
       </div>

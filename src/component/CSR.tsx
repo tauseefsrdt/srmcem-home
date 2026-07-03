@@ -33,10 +33,10 @@ const CSR = () => {
   };
 
   return (
-    <section className={`${section} bg-[#E0F1FF] overflow-hidden`} id="csr">
+    <section className={`${section} bg-gradient-to-r from-white via-[#dcc7c7] to-white overflow-hidden`} id="csr">
       <div className="mb-14 reveal">
-        <div className={eyebrow}>Social Responsibility</div>
-        <h2 className={sectionTitle}>CSR Initiatives<span className="text-[#ffb703]"> Giving Back to Society</span></h2>
+        <div className={`${eyebrow} !text-[#1b4c7f] before:!bg-[#C11E24]`}>Social Responsibility</div>
+        <h2 className={`${sectionTitle}`}>CSR Initiatives<span className="text-[#C11E24]"> Giving Back to Society</span></h2>
         <p className={`${sectionDesc}`}>
 Education at SRMCEM extends beyond classrooms. Through blood donation drives, National Cadet Corps (NCC), environmental campaigns, rural outreach programmes and social awareness initiatives, students develop leadership, responsibility and compassion. These experiences help shape socially responsible engineers and professionals who contribute positively to society while building successful careers.        </p>
       </div>
@@ -84,7 +84,7 @@ Education at SRMCEM extends beyond classrooms. Through blood donation drives, Na
               {csrData.map((item, i) => (
                 <div key={i} className="flex-none w-1/4 max-[900px]:w-1/2 max-[560px]:w-full px-5 py-6 text-center">
                   <div className="font-serif font-bold text-[15px] text-ink">{item.title}</div>
-                  <span className="block w-9 h-[3px] bg-[#ffb703] mx-auto mt-3" aria-hidden />
+                  <span className="block w-9 h-[3px] bg-[#C11E24] mx-auto mt-3" aria-hidden />
                 </div>
               ))}
             </div>

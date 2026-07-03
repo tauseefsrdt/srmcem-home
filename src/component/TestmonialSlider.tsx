@@ -5,7 +5,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
-import { eyebrow, section, sectionGlass, sectionTitle } from "../utils/tw";
+import { eyebrow, section, sectionTitle } from "../utils/tw";
 import { alumniData } from "../data/aluminiData";
 import { Alumni } from "../data/aluminiDataTypes";
 import Icon from "./Icon";
@@ -61,13 +61,13 @@ const TestmonialSlider: React.FC = () => {
 
   return (
     <>
-      <section className={`${section} ${sectionGlass}`}>
+      <section className={`${section} bg-white`}>
         <div className="relative w-full">
-            
+
 
              <div className="mb-14 reveal">
-                    <div className={`${eyebrow} text-navy-mid`}>In Their Words</div>
-                    <h2 className={`${sectionTitle} text-ink`}>Alumni <span className="text-[#ffb703]">Testimonials</span></h2>
+                    <div className={`${eyebrow} before:!bg-[#C11E24]`}>In Their Words</div>
+                    <h2 className={`${sectionTitle} text-ink`}>Alumni <span className="text-[#C11E24]">Testimonials</span></h2>
                     <p className="mt-[18px] text-base leading-[1.85] text-brand-gray ">Hear from our graduates building careers across the globe — and read their full journeys.</p>
                   </div>
 
@@ -84,7 +84,7 @@ const TestmonialSlider: React.FC = () => {
                           <img
                             src={alumnus.image}
                             alt={alumnus.name}
-                            className="w-16 h-16 rounded-[14px] object-cover object-top ring-2 ring-gold/50 shadow-gold"
+                            className="w-16 h-16 rounded-[14px] object-cover object-top ring-2 ring-[#C11E24]/50 shadow-[0_10px_28px_rgba(193,30,36,0.4)]"
                           />
                           <span className="absolute -bottom-1.5 -right-1.5 w-6 h-6 grid place-items-center rounded-full bg-[linear-gradient(135deg,#1B4C7F,#0F2F57)] text-white border-2 border-white shadow-card" title="Verified alumnus">
                             <Icon name="check" className="w-3 h-3" strokeWidth={3} />
@@ -92,18 +92,18 @@ const TestmonialSlider: React.FC = () => {
                         </div>
                         <div className="min-w-0">
                           <div className="font-serif text-[16px] font-bold text-navy-dark leading-tight truncate">{alumnus.name}</div>
-                          <div className="text-gold-dark text-[11px] font-semibold mt-0.5 line-clamp-1">{alumnus.degree}</div>
+                          <div className="text-[#8F171C] text-[11px] font-semibold mt-0.5 line-clamp-1">{alumnus.degree}</div>
                           <Stars className="text-[12px] mt-1" />
                         </div>
                       </div>
 
-                      <span className="font-serif text-[56px] leading-[0.5] text-gold/30 mt-5 select-none" aria-hidden>&ldquo;</span>
+                      <span className="font-serif text-[56px] leading-[0.5] text-[#C11E24]/25 mt-5 select-none" aria-hidden>&ldquo;</span>
                       <p className="text-brand-gray text-[13.5px] leading-[1.8] mt-2 line-clamp-5">{alumnus.content}</p>
 
                       <button
                         type="button"
                         onClick={() => setSelected(alumnus)}
-                        className="mt-5 inline-flex w-fit items-center gap-1.5 text-[13px] font-bold text-navy-mid transition-all duration-300 hover:gap-2.5 hover:text-gold-dark"
+                        className="mt-5 inline-flex w-fit items-center gap-1.5 text-[13px] font-bold text-navy-mid transition-all duration-300 hover:gap-2.5 hover:text-[#C11E24]"
                       >
                         Read More →
                       </button>
@@ -125,7 +125,7 @@ const TestmonialSlider: React.FC = () => {
             onClick={() => setSelected(null)}
           />
           <div className="relative max-w-2xl w-full mx-4 max-h-[calc(100vh-48px)] overflow-hidden bg-white border border-[rgba(15,47,87,0.12)] rounded-2xl shadow-[0_40px_90px_rgba(10,31,61,0.35)]">
-            <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#1B4C7F,#ffb703)]" aria-hidden />
+            <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#1B4C7F,#C11E24)]" aria-hidden />
             <button
               type="button"
               className="absolute top-3 right-3 z-10 grid place-items-center w-9 h-9 bg-navy-light/70 border border-[rgba(15,47,87,0.14)] text-navy-dark rounded-full leading-none text-xl transition-colors duration-200 hover:bg-navy hover:text-white hover:border-navy"
@@ -144,14 +144,14 @@ const TestmonialSlider: React.FC = () => {
                 />
                 <div className="min-w-0">
                   <div className="font-serif text-xl font-bold text-navy-dark leading-tight">{selected.name}</div>
-                  <div className="text-gold-dark text-[12px] font-semibold mt-1">{selected.degree}</div>
+                  <div className="text-[#8F171C] text-[12px] font-semibold mt-1">{selected.degree}</div>
                   {selected.company && <div className="text-brand-gray text-[12px] mt-0.5">{selected.company}</div>}
                   <Stars className="text-[15px] mt-2" />
                 </div>
               </div>
 
               <div className="relative mt-6">
-                <span className="pointer-events-none absolute -top-6 -left-1 font-serif text-[80px] leading-none text-gold/25 select-none" aria-hidden>&ldquo;</span>
+                <span className="pointer-events-none absolute -top-6 -left-1 font-serif text-[80px] leading-none text-[#C11E24]/20 select-none" aria-hidden>&ldquo;</span>
                 <p className="relative text-ink/80 text-[15px] leading-[1.95] text-justify">{selected.content}</p>
               </div>
             </div>

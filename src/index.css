@@ -117,7 +117,7 @@
   font-size: 9px !important;
 }
 .slick-dots li.slick-active button:before {
-  color: #1b4c7f !important;
+  color: #ffc107 !important;
   opacity: 1 !important;
 }
 

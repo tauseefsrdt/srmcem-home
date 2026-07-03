@@ -96,7 +96,7 @@ const NavBar = () => {
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <a
               href="#admissions"
-              className="hidden sm:inline-flex items-center py-2 px-4 lg:px-5 rounded-full bg-[linear-gradient(135deg,#1B4C7F,#0F2F57)] text-white text-[12px] lg:text-[13px] font-bold whitespace-nowrap shadow-[0_6px_18px_rgba(27,76,127,0.3)] hover:shadow-[0_10px_24px_rgba(27,76,127,0.45)] hover:-translate-y-px transition-all duration-200"
+              className="hidden sm:inline-flex items-center py-2 px-4 lg:px-5 rounded-full bg-[linear-gradient(175deg,#C11E24_0%,#A8181D_50%,#8F171C_100%)] text-white text-[12px] lg:text-[13px] font-bold whitespace-nowrap shadow-[0_6px_18px_rgba(27,76,127,0.3)] hover:shadow-[0_10px_24px_rgba(27,76,127,0.45)] hover:-translate-y-px transition-all duration-200"
             >
               Apply 2026–27
             </a>

@@ -3,7 +3,7 @@ import {
   eyebrow,
   sectionTitle,
   glassCard,
-  btnGold,
+  btn,
   btnOutline,
   sectionDesc,
 } from "../utils/tw";
@@ -95,7 +95,7 @@ const CampusInfrastructure = () => {
       className={`${section} relative overflow-hidden border-y border-white/10`}
       style={{
         backgroundImage: `
-          linear-gradient(rgba(15,39,79,0.82), rgba(15,39,79,0.82)),
+          linear-gradient(rgba(143,23,28,0.85), rgba(143,23,28,0.85)),
           url(${faclties})
         `,
         backgroundPosition: "center",
@@ -106,7 +106,7 @@ const CampusInfrastructure = () => {
       {/* Decorative Blobs */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-24 right-[-4%] h-[400px] w-[400px] rounded-full bg-gold/10 blur-[110px]"
+        className="pointer-events-none absolute -top-24 right-[-4%] h-[400px] w-[400px] rounded-full bg-[#C11E24]/15 blur-[110px]"
       />
       <div
         aria-hidden
@@ -116,12 +116,12 @@ const CampusInfrastructure = () => {
       <div className="relative z-10">
         {/* Header */}
         <div className="mb-14 reveal">
-          <div className={`${eyebrow} !text-gold`}>
+          <div className={`${eyebrow} !text-[#fff] before:!bg-[#fff]`}>
             Campus Infrastructure
           </div>
 
           <h2 className={`${sectionTitle} text-white`}>
-            World-Class <span className="text-[#ffb703]">Facilities</span>
+            World-Class <span className="text-[#ffc107]">Facilities</span>
           </h2>
 
           <p className={`${sectionDesc} text-white`}>
@@ -137,7 +137,7 @@ const CampusInfrastructure = () => {
               className={`${glassCard} group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:border-navy hover:bg-navy hover:shadow-md`}
               style={{ animationDelay: `${i * 35}ms` }}
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/20 bg-gold/10 text-2xl transition-all duration-300 group-hover:border-white/20 group-hover:bg-white/10">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#C11E24]/25 bg-[#C11E24]/10 text-2xl transition-all duration-300 group-hover:border-white/20 group-hover:bg-white/10">
                 {f.icon}
               </div>
 
@@ -156,13 +156,16 @@ const CampusInfrastructure = () => {
 
         {/* CTA */}
         <div className="mt-14 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <a href="#admissions" className={btnGold}>
+          <a
+            href="#admissions"
+            className={`${btn} bg-[linear-gradient(135deg,#C11E24,#8F171C)] text-white shadow-[0_10px_28px_rgba(193,30,36,0.4)] hover:-translate-y-0.5 hover:shadow-[0_14px_38px_rgba(193,30,36,0.6)]`}
+          >
             Apply for 2025–26 →
           </a>
 
           <a
             href="#facilities"
-            className={`${btnOutline} border-white/30 text-white hover:border-gold hover:bg-white/10`}
+            className={`${btnOutline} border-white/30 text-white hover:border-[#C11E24] hover:bg-white/10`}
           >
             Virtual Campus Tour
           </a>

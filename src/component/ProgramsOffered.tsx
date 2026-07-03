@@ -23,7 +23,7 @@ const ProgramsOffered = () => {
       <div className={`${sectionHeadCenter} reveal`}>
         <div className={eyebrowCenter}>Programs Offered</div>
         <h2 className={sectionTitle}>Programs Offered</h2>
-        <p className="mt-[18px] text-base leading-[1.85] container mx-auto text-brand-gray">
+        <p className="mt-[18px] text-base leading-[1.85]  text-brand-gray">
           Students can choose from modern technical specialisations as well as management and
           application-oriented programs designed for diverse career pathways.
         </p>

@@ -19,7 +19,7 @@ const IndustryOutcomes = () => {
       <div className={`${sectionHeadCenter} reveal`}>
         <div className={eyebrowCenter}>Career Outcomes</div>
         <h2 className={sectionTitle}>Industry Connect &amp; Career Outcomes</h2>
-        <p className="mt-[18px] text-base leading-[1.85] container mx-auto text-brand-gray">
+        <p className="mt-[18px] text-base leading-[1.85] text-brand-gray">
           Strong corporate partnerships, an active placement cell and an industry-aligned curriculum
           translate into consistent, measurable career outcomes for SRMCEM students.
         </p>

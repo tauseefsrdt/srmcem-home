@@ -40,12 +40,12 @@ const WorldStage = () => {
   const [active, setActive] = useState<Card | null>(null);
 
   return (
-    <section className={`${section} bg-white`} id="achievements">
+    <section className={`${section} bg-[#E6E6E7]`} id="achievements">
       {/* Heading */}
       <div className="mb-12 reveal">
-        <div className={eyebrow}>Global Recognition</div>
+        <div className={`${eyebrow} before:!bg-[#C11E24]`}>Global Recognition</div>
         <h2 className={sectionTitle}>
-          Champions on the <span className="text-[#ffb703]">World Stage</span>
+          Champions on the <span className="text-[#C11E24]">World Stage</span>
         </h2>
         <p className={`${sectionDesc} text-justify`}>
           At SRMCEM, students don't just excel in academics they compete and win on national and global platforms. As a Top AKTU engineering college in Lucknow, we encourage innovation through robotics competitions, international conferences, research projects and technical events. Students pursuing AKTU BTech admission benefit from an ecosystem that nurtures innovation beyond the AKTU syllabus & semester, helping them achieve recognition in global competitions, higher education and prestigious careers across industry and public service.
@@ -85,7 +85,7 @@ const WorldStage = () => {
               </p>
               <button
                 onClick={() => setActive(c)}
-                className="self-start text-[12px] font-semibold text-[#ffb703] hover:underline focus:outline-none"
+                className="self-start text-[12px] font-semibold text-[#C11E24] hover:underline focus:outline-none"
               >
                 Read more
               </button>
@@ -132,7 +132,7 @@ const WorldStage = () => {
               </p>
               <button
                 onClick={() => setActive(null)}
-                className="mt-5 px-5 py-2 rounded-full bg-[#ffb703] text-white text-[13px] font-semibold hover:bg-[#f0a500] transition-colors"
+                className="mt-5 px-5 py-2 rounded-full bg-[#C11E24] text-white text-[13px] font-semibold hover:bg-[#8F171C] transition-colors"
               >
                 Close
               </button>

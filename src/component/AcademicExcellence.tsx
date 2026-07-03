@@ -121,23 +121,23 @@ const medalEmoji: Record<string, string> = { "1st": "🥇", "2nd": "🥈", "3rd"
 
 const AcademicExcellence = () => (
   <section
-    className="relative py-8 lg:py-12 px-[max(24px,calc((100%-1220px)/2))] bg-[linear-gradient(175deg,#EBF3FA_0%,#F4F9FD_50%,#ECF3FA_100%)] overflow-hidden"
+    className="relative py-8 lg:py-12 px-[max(24px,calc((100%-1220px)/2))] bg-gradient-to-r from-white via-[#dcc7c7] to-white overflow-hidden"
     aria-label="Academic excellence"
   >
-    <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 w-[360px] h-[360px] rounded-full bg-[radial-gradient(ellipse,rgba(242,184,75,0.10)_0%,transparent_70%)]" />
-    <div aria-hidden className="pointer-events-none absolute -bottom-16 -left-16 w-[300px] h-[300px] rounded-full bg-[radial-gradient(ellipse,rgba(27,76,127,0.06)_0%,transparent_70%)]" />
+    <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 w-[360px] h-[360px] rounded-full bg-[radial-gradient(ellipse,rgba(255,255,255,0.10)_0%,transparent_70%)]" />
+    <div aria-hidden className="pointer-events-none absolute -bottom-16 -left-16 w-[300px] h-[300px] rounded-full bg-[radial-gradient(ellipse,rgba(255,255,255,0.06)_0%,transparent_70%)]" />
 
     <div className="relative">
       {/* ── Header ── */}
       <div className="mb-7">
-        <div className={`${eyebrow} !text-[#ffb703]`}>AKTU University Rankings</div>
-        <h2 className="font-serif font-black text-[clamp(24px,2.4vw,34px)] leading-[1.1] tracking-[-0.6px] text-[#0A1F3D]">
+        <div className={`${eyebrow} !text-[#C11E24] before:!bg-[#C11E24]`}>AKTU University Rankings</div>
+        <h2 className="font-serif font-black text-[clamp(24px,2.4vw,34px)] leading-[1.1] tracking-[-0.6px] ">
           Our Toppers,{" "}
-          <span className="!text-[#ffb703] text-transparent">
+          <span className="text-[#C11E24]">
             Our Pride
           </span>
         </h2>
-        <p className={`${sectionDesc}`}>
+        <p className={`${sectionDesc} `}>
           At SRMCEM, academic excellence is celebrated with pride. As one of the top AKTU engineering colleges in Lucknow, our students consistently secure University Gold, Silver and Bronze Medals along with top merit positions in AKTU examinations. Following the AKTU syllabus & semester pattern with strong faculty mentoring, industry-focused learning and continuous academic support, students achieve outstanding university rankings year after year. Their success reflects our commitment to providing quality education for students seeking AKTU BTech admission and building successful engineering careers.
         </p>
       </div>
@@ -175,13 +175,13 @@ const AcademicExcellence = () => (
 
       {/* ── Divider ── */}
       <div className="flex items-center gap-3 mb-5">
-        <div className="flex-1 h-px bg-[linear-gradient(90deg,transparent,rgba(27,76,127,0.15))]" />
-        <div className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/80 border border-[rgba(27,76,127,0.10)] shadow-sm">
+        <div className="flex-1 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.3))]" />
+        <div className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/80 border border-[rgba(15,47,87,0.10)] shadow-sm">
           <span className="text-[11px]">🏅</span>
           <span className="text-[10px] font-bold tracking-[2px] uppercase text-[#1B4C7F]">AKTU Toppers</span>
           <span className="text-[11px]">🏅</span>
         </div>
-        <div className="flex-1 h-px bg-[linear-gradient(90deg,rgba(27,76,127,0.15),transparent)]" />
+        <div className="flex-1 h-px bg-[linear-gradient(90deg,rgba(255,255,255,0.3),transparent)]" />
       </div>
 
       {/* ── Toppers row — horizontal cards ── */}
@@ -196,7 +196,7 @@ const AcademicExcellence = () => (
             >
               <span className={glassSheen} aria-hidden />
               {isFirst && (
-                <div aria-hidden className="absolute inset-y-0 left-0 w-1 bg-[linear-gradient(180deg,transparent,#ffb703,transparent)] rounded-l-2xl" />
+                <div aria-hidden className="absolute inset-y-0 left-0 w-1 bg-[linear-gradient(180deg,transparent,#C11E24,transparent)] rounded-l-2xl" />
               )}
 
               {/* Avatar */}
