@@ -4,14 +4,14 @@ import bestPackages from '../assets/Ramswaroop topper.webp';
 import Icon from './Icon';
 
 const minis = [
-  { num: '450+',  label: 'Multiple Offers / Student' },
-  { num: '1000+', label: 'Multi-Million $ Selections' },
-  { num: '90%+',  label: 'CMM Level 5 Companies' },
+  { num: '35% Students',  label: 'Multiple Job Offers' },
+  { num: '4.52 LPA', label: 'Average Package' },
+  { num: '100+ Alumni',  label: '₹1 Cr+ CTC' },
 ];
 
 const rows = [
   { num: '100%',  title: 'Placement — CS & IT',        sub: 'Build future-ready skills through coding, AI, live projects and industry-focused learning. As a leading AKTU CSE College and AKTU BTech CSE College in Lucknow, SRMCEM prepares students for top tech careers.', gold: true },
-  { num: '100%',  title: 'Placement — Management',     sub: 'Gain industry exposure through internships, live projects and corporate mentoring. Our career-focused training helps management graduates secure roles in leading companies across diverse sectors. ',    gold: true },
+  { num: '90%',  title: 'Placement — Management',     sub: 'Gain industry exposure through internships, live projects and corporate mentoring. Our career-focused training helps management graduates secure roles in leading companies across diverse sectors. ',    gold: true },
   { num: '50+',   title: 'Core Engineering Companies', sub: 'Daikin, Torrent Power, Prism Johnson & more',        gold: false },
   { num: '8119+', title: 'Alumni Network',             sub: 'Placed across TCS, HCL, Wipro, Paytm & beyond',     gold: false },
 ];
@@ -118,7 +118,7 @@ const Placements = () => {
                   className="absolute top-0 inset-x-0 h-[2px] bg-[linear-gradient(90deg,transparent,rgba(193,30,36,0.7),transparent)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                   aria-hidden
                 />
-                <div className="font-display text-[26px] text-[#C11E24] leading-none mb-1.5">
+                <div className="font-display font-semibold text-base sm:text-[22px] text-[#C11E24] leading-none mb-1.5">
                   {m.num}
                 </div>
                 <div className="text-[9px]  uppercase text-navy-dark font-bold leading-[1.5]">

@@ -6,15 +6,15 @@ export const approvals = [
     image: "/assets/aicte-approved-Cc5kd9Bh-compressed.webp",
   },
   {
-    title: "NBA Approved",
+    title: "MBA Accredited",
     image: "/assets/nba-accredited-PLq4iGgv-compressed.webp",
   },
   {
-    title: "AKTU Affiliated",
+    title: "Affiliated By AKTU",
     image: "/assets/aktu-affiliated-C4ZSXhhj-compressed.webp",
   },
   {
-    title: "LU Recognised",
+    title: "Affiliated By University Of Lucknow",
     image: "/assets/lu-affiliated-O317SHjQ-compressed.webp",
   },
 ];

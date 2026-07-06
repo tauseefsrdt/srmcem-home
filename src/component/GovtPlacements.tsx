@@ -209,7 +209,7 @@ const GovtPlacements = () => {
           Government Sector
         </div>
         <h2 className="font-serif font-black text-[clamp(26px,2.2vw,36px)] leading-[1.1]  text-[#0A1F3D]">
-          Proudly Serving the <span className="text-[#C11E24]">Nation</span>
+          Proudly Serving The <span className="text-[#C11E24]">Nation</span>
         </h2>
         <p className="mt-4 text-base leading-[1.85] text-[#5a7a99]">
           From IAS to ISRO — SRMCEM alumni serve at the highest levels of

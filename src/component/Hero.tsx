@@ -51,7 +51,7 @@ const heroStats = [
   { label: "Years of Excellence", suffix: "+", idx: 0 },
   { label: "Annual Job Offers", suffix: "+", idx: 1 },
   { label: "Companies on Campus", suffix: "+", idx: 2 },
-  { label: "Placement in CS & IT", suffix: "%", idx: 3 },
+  { label: "Placement In Engineering", suffix: "%", idx: 3 },
 ];
 
 const Hero = () => {

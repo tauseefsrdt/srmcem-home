@@ -37,7 +37,7 @@ export const newsData = [
     }, // Replace with actual image URLs
 
     date: "8 MARCH 2026",
-    title: "A proud moment for the SRMCEM family!",
+    title: "A Proud Moment For The SRMCEM Family!",
     description:
       "Our Co-founder and Additional Executive Director, Er. Pooja Agarwal, was honored by the Hon’ble Governor of Uttar Pradesh on the occasion of International Women’s Day (8 March 2026). This prestigious recognition reflects her inspiring leadership, unwavering dedication to education, and strong commitment to empowering women. Adding to the celebration, she also shared her valuable insights at the panel discussion “Digital Bhagidari aur Bharat ki Nari,” organized by The Times of India, highlighting the growing role of women in India’s digital transformation. Heartiest congratulations to Our Co-founder Er. Pooja Agarwal on this remarkable achievement. Her vision and leadership continue to inspire the entire SRMCEM fraternity.",
     // guest: "Honorable Executive Director Er. Pankaj Agarwal, Honorable Additional Executive Director Er. Pooja Agarwal & Honorable Academic Consultant Ms. Aarushi Agarwal ",
@@ -50,7 +50,7 @@ export const newsData = [
     }, // Replace with actual image URLs
 
     date: " 12 MARCH 2026",
-    title: "SRMCEM Alumnus Mr. Suyash Dwivedi Secures AIR 94 in UPSC Civil Services Examination",
+    title: "SRMCEM Alumnus Mr. Suyash Dwivedi Secures AIR 94 In UPSC Civil Services Examination",
     description:
       "Lucknow: Shri Ramswaroop Memorial College of Engineering and Management (SRMCEM), Lucknow proudly announces that its distinguished alumnus Mr. Suyash Dwivedi (Enrollment No. 14-122-0216) has secured All India Rank (AIR) 94 in the prestigious UPSC Civil Services Examination. Suyash is an alumnus of the Department of Mechanical Engineering Batch 2014–2018. Mr. Suyash started his career in Indian Army and presently he is in CISF posted at Assam. Hon’ble Er. Pankaj Agarwal ji, Founder-SRMCEM expresses his heartiest congratulations to Suyash and shared that Suyash was a brilliant and genius student. The Department of Mechanical Engineering has also expressed immense pride in his outstanding achievement and congratulated him for bringing laurels to the institution. During his academic tenure at SRMCEM, Suyash was known for his dedication, sincerity, and strong academic performance. He graduated with honors and consistently demonstrated a keen interest in innovation and problem-solving. According to his faculty mentors Er. Shivendra Srivastava and Er. Vivek Agnihotri, who guided him during his academic projects, Suyash was a highly committed and talented student with exceptional determination. In his B. Tech final year, he worked on a project titled “Android-Based All-Purpose Agriculture Machine” under the guidance of Er. Shivendra Srivastava. The project reflected his technical aptitude, leadership qualities, and strong teamwork skills. The entire SRMCEM fraternity congratulates Suyash Dwivedi on this remarkable accomplishment and wishes him great success in his future role in public service and nation-building.",
     // guest: "Honorable Executive Director Er. Pankaj Agarwal, Honorable Additional Executive Director Er. Pooja Agarwal & Honorable Academic Consultant Ms. Aarushi Agarwal ",
@@ -63,7 +63,7 @@ export const newsData = [
     }, // Replace with actual image URLs
 
     date: " 16 JAN - 18 JAN 2026",
-    title: "SRMCEM Robotics Club Triumphs at IIT Jodhpur ",
+    title: "SRMCEM Robotics Club Triumphs At IIT Jodhpur ",
     description:
       "The Robotics Club of SRMCEM, Lucknow, showcased exceptional technical brilliance and a strong competitive spirit by securing First Position in the Robowars (30 Kg category) at PROMETEO 2026, a prestigious national-level robotics event organized by IIT Jodhpur and held from January 16 to January 18, 2026, which attracted elite teams from across India. The winning team comprised Gyanendra Verma, Saarthak Pandey, Satyarth Singh, Shashwat Maurya, and Shashwat Singh Rathour, all final-year students of the Computer Science & Engineering department, who demonstrated outstanding innovation, strategic planning, and engineering excellence. In the highly competitive Robowars – 30 Kg category, the team dominated the arena by defeating multiple strong opponents and clinching the Gold position, reflecting their superior robot design, technical expertise, and teamwork. This achievement marks a significant milestone for the SRMCEM Robotics Club, as it highlights not only competitive success but also the institution’s emphasis on hands-on learning, disciplined engineering practices, strategic program planning, and a strong mentorship culture. SRMCEM’s performance at PROMETEO 2026 further strengthens India’s growing presence in the field of robotics and technological innovation, while inspiring future students to pursue excellence and reinforcing the institution’s reputation as a hub of STEM education and innovation.",
     // guest: "Honorable Executive Director Er. Pankaj Agarwal, Honorable Additional Executive Director Er. Pooja Agarwal & Honorable Academic Consultant Ms. Aarushi Agarwal ",

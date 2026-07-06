@@ -11,48 +11,68 @@ import {
   pillGhost,
 } from '../utils/tw';
 import { unsplash } from '../utils/placeholder';
+import women_1090 from "../assets/clubs/1090 Women.webp";
+import artsy_crafty_club from "../assets/clubs/Artsy Crafty Club.webp";
+import choreography_club from "../assets/clubs/Choreography Club.webp";
+import cultural_club from "../assets/clubs/Cultural Club.webp";
+import d_coders_club from "../assets/clubs/D' Coders Club.webp";
+import dramatics from "../assets/clubs/Dramatics.webp";
+import environmental from "../assets/clubs/Environmental.webp";
+import fashion_show_club from "../assets/clubs/Fashion Show Club.webp";
+import grobot from "../assets/clubs/Grobot.webp";
+import literary_club from "../assets/clubs/Literary Club.webp";
+import media_club from "../assets/clubs/Media Club.webp";
+import music_club from "../assets/clubs/Music Club.webp";
+import photography_club from "../assets/clubs/Photography Club.webp";
+import power_line from "../assets/clubs/Power Line.webp";
+import social_activists_club from "../assets/clubs/Social Activists Club.webp";
+import spiritual from "../assets/clubs/Spiritual.webp";
+import sports from "../assets/clubs/Sports.webp";
+import technical_club from "../assets/clubs/Technical Club.webp";
+import wiwa_club from "../assets/clubs/WIWA Club (Women Empowerment).webp";
 
 const Slider =
   (SlickSlider as unknown as { default?: typeof SlickSlider }).default ?? SlickSlider;
 
-type Club = { name: string; vibe: string; img: string; cat: 'Cultural' | 'Technical' };
+type Club = { name: string; img: string; };
 
 const clubs: Club[] = [
-  { name: 'WIWA Club', vibe: 'Welfare & arts', img: '1573164713988-8665fc963095', cat: 'Cultural' },
-  { name: 'Choreography Club', vibe: 'Dance & movement', img: '1508700115892-45ecd05ae2ad', cat: 'Cultural' },
-  { name: 'Dramatics Club', vibe: 'Theatre & stage', img: '1503095396549-807759245b35', cat: 'Cultural' },
-  { name: 'Music Club', vibe: 'Bands & vocals', img: '1511671782779-c97d3d27a1d4', cat: 'Cultural' },
-  { name: 'Photography Club', vibe: 'Frames & stories', img: '1452780212940-6f5c0d14d848', cat: 'Cultural' },
-  { name: 'Fashion Show Club', vibe: 'Runway & style', img: '1469334031218-e382a71b716b', cat: 'Cultural' },
-  { name: 'Artsy Crafty Club', vibe: 'Art & craft', img: '1513364776144-60967b0f800f', cat: 'Cultural' },
-  { name: 'Media Club', vibe: 'Content & coverage', img: '1504711434969-e33886168f5c', cat: 'Cultural' },
-  { name: '1090 Women Power Line', vibe: 'Safety & support', img: '1521791136064-7986c2920216', cat: 'Cultural' },
-  { name: 'Spiritual Club', vibe: 'Mindful living', img: '1506126613408-eca07ce68773', cat: 'Cultural' },
-  { name: 'Grobot (Robotics)', vibe: 'Bots & automation', img: '1485827404703-89b55fcc595e', cat: 'Technical' },
-  { name: 'Technical Club', vibe: 'Build & innovate', img: '1518770660439-4636190af475', cat: 'Technical' },
-  { name: "D'Coders Club", vibe: 'Code & compete', img: '1461749280684-dccba630e2f6', cat: 'Technical' },
-  { name: 'Literary Club', vibe: 'Words & debate', img: '1481627834876-b7833e8f5570', cat: 'Technical' },
-  { name: 'Environmental Club', vibe: 'Green campus', img: '1441974231531-c6227db76b6e', cat: 'Technical' },
-  { name: 'Social Activists Club', vibe: 'Causes & impact', img: '1559027615-cd4628902d4a', cat: 'Technical' },
-  { name: 'Sports Club', vibe: 'Play & compete', img: '1517649763962-0c623066013b', cat: 'Technical' },
-  { name: 'NCC Unit', vibe: 'Discipline & service', img: '1541872703-74c5e44368f9', cat: 'Technical' },
+  { name: "1090 Women", img: women_1090 },
+  { name: "Artsy Crafty Club", img: artsy_crafty_club },
+  { name: "Choreography Club", img: choreography_club },
+  { name: "Cultural Club", img: cultural_club },
+  { name: "D' Coders Club", img: d_coders_club },
+  { name: "Dramatics", img: dramatics },
+  { name: "Environmental", img: environmental },
+  { name: "Fashion Show Club", img: fashion_show_club },
+  { name: "Grobot", img: grobot },
+  { name: "Literary Club", img: literary_club },
+  { name: "Media Club", img: media_club },
+  { name: "Music Club", img: music_club },
+  { name: "Photography Club", img: photography_club },
+  { name: "Power Line", img: power_line },
+  { name: "Social Activists Club", img: social_activists_club },
+  { name: "Spiritual", img: spiritual },
+  { name: "Sports", img: sports },
+  { name: "Technical Club", img: technical_club },
+  { name: "WIWA Club (Women Empowerment)", img: wiwa_club },
 ];
 
 const ClubCard = ({ club }: { club: Club }) => (
   <article className="group relative overflow-hidden h-full rounded-lg bg-white/95 backdrop-blur-glass border border-[rgba(15,47,87,0.10)] shadow-card transition-all duration-[400ms] ease-out hover:-translate-y-1.5 hover:bg-white hover:border-navy-mid/30 hover:shadow-hover">
     <div className="relative aspect-[4/3] overflow-hidden bg-navy-mid/10">
       <img
-        src={unsplash(club.img, 520, 400)}
+        src={club.img}
         alt={club.name}
         loading="lazy"
         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
       <span className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(7,22,43,0.45)_100%)]" aria-hidden />
-      <span className={`${pill} ${club.cat === 'Technical' ? pillGhost : 'bg-[#C11E24]/15 border border-[#C11E24]/40 text-[#8F171C]'} absolute top-3 left-3`}>{club.cat}</span>
+      {/* <span className={`${pill} ${club.cat === 'Technical' ? pillGhost : 'bg-[#C11E24]/15 border border-[#C11E24]/40 text-[#8F171C]'} absolute top-3 left-3`}>{club.cat}</span> */}
     </div>
-    <div className="p-5">
-      <h3 className="font-bold text-[15px] leading-tight text-navy-dark transition-colors duration-300 group-hover:text-[#C11E24]">{club.name}</h3>
-      <p className="text-[12px] leading-snug text-brand-gray mt-1">{club.vibe}</p>
+    <div className="pl-3 py-2">
+      <h3 className="font-bold text-[14px] leading-tight text-navy-dark transition-colors duration-300 group-hover:text-[#C11E24]">{club.name}</h3>
+  
     </div>
   </article>
 );

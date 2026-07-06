@@ -36,7 +36,7 @@ const News = () => {
     <section className={`${section} bg-[linear-gradient(180deg,#FFFFFF_0%,#DBC5C5_100%)]`} id="news">
       <div className="mb-14 reveal">
         <div className={`${eyebrow} before:!bg-[#C11E24]`}>Latest Events &amp; News</div>
-        <h2 className={`${sectionTitle} text-ink`}>What's Happening at <span className="text-[#C11E24]">SRMCEM</span></h2>
+        <h2 className={`${sectionTitle} text-ink`}>What's Happening At <span className="text-[#C11E24]">SRMCEM</span></h2>
       </div>
 
       <div className="grid grid-cols-1 min-[993px]:grid-cols-[1.2fr_1fr] gap-6 reveal">
@@ -99,7 +99,10 @@ const News = () => {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="font-bold text-[15px] leading-[1.35] text-navy-dark mb-1 transition-colors duration-300 group-hover:text-[#C11E24] line-clamp-2">{e.title}</div>
-                <div className="text-[12px] text-brand-gray">{e.date}</div>
+                {/* <div className="text-[12px] text-brand-gray">{e.date}</div> */}
+                 <div className=" inline-flex items-center gap-2 text-[12px] font-semibol">
+              <Icon name="calendar" className="w-4 h-4 text-[#C11E24]" /> {e.date}
+            </div>
               </div>
               <Icon name="arrow-right" className="w-4 h-4 shrink-0 text-navy-mid/50 transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#C11E24]" />
             </a>

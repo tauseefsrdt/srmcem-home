@@ -4,8 +4,11 @@ import upsc1 from "../assets/upsc/01.webp";
 import upsc2 from "../assets/upsc/02.webp";
 import upsc3 from "../assets/upsc/03.webp";
 import upsc4 from "../assets/upsc/04.webp";
-
+import upsc11 from "../assets/upsc/04.webp";
+import upsc22 from "../assets/upsc/04.webp";
 const stats = [
+
+  
   {
     num: "18",
     label: "Gold Medalists",
@@ -49,10 +52,34 @@ const stats = [
 ];
 
 const toppers = [
+{
+    position: "1st",
+    rank: 1,
+    label: "1st · Position",
+    name: "Anjali Raj",
+    branch: "B.Tech (EE)",
+    avatarId: 47,
+    year: "2023–24",
+    img:upsc11
+  },
   {
     position: "1st",
     rank: 1,
-    label: "1st · Toppers",
+    label: "1st · Position",
+    name: "Anjali Raj",
+    branch: "B.Tech (EE)",
+    avatarId: 47,
+    year: "2023–24",
+    img:upsc22
+  },
+
+
+
+
+  {
+    position: "1st",
+    rank: 1,
+    label: "1st · Position",
     name: "Anjali Raj",
     branch: "B.Tech (EE)",
     avatarId: 47,
@@ -62,7 +89,7 @@ const toppers = [
   {
     position: "2nd",
     rank: 2,
-    label: "2nd · Toppers",
+    label: "2nd · Position",
     name: "Nimish",
     branch: "B.Tech (CE)",
     avatarId: 11,
@@ -72,7 +99,7 @@ const toppers = [
   {
     position: "2nd",
     rank: 2,
-    label: "2nd · Toppers",
+    label: "2nd · Position",
     name: "Sakshi Singh",
     branch: "B.Tech (IT)",
     avatarId: 26,
@@ -82,7 +109,7 @@ const toppers = [
   {
     position: "3rd",
     rank: 3,
-    label: "3rd · Toppers",
+    label: "3rd · Position",
     name: "Akshat Rastogi",
     branch: "B.Tech (ME)",
     avatarId: 3,

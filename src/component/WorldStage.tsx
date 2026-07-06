@@ -46,7 +46,7 @@ const WorldStage = () => {
       <div className="mb-12 reveal">
         <div className={`${eyebrow} before:!bg-[#C11E24]`}>Global Recognition</div>
         <h2 className={sectionTitle}>
-          Champions on the <span className="text-[#C11E24]">World Stage</span>
+          Champions On The <span className="text-[#C11E24]">World Stage</span>
         </h2>
         <p className={`${sectionDesc} text-justify`}>
           At SRMCEM, students don't just excel in academics they compete and win on national and global platforms. As a Top AKTU engineering college in Lucknow, we encourage innovation through robotics competitions, international conferences, research projects and technical events. Students pursuing AKTU BTech admission benefit from an ecosystem that nurtures innovation beyond the AKTU syllabus & semester, helping them achieve recognition in global competitions, higher education and prestigious careers across industry and public service.
