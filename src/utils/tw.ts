@@ -37,13 +37,13 @@ export const sectionHeadWide = 'max-w-[820px] mb-14';
 
 // Eyebrow label — blue text with a leading gold tick. Override by appending a color.
 export const eyebrow =
-  "inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[4px] uppercase mb-[18px] text-navy-mid before:content-[''] before:w-[30px] before:h-0.5 before:bg-gold";
+  "inline-flex items-center gap-2.5 text-[11px] font-bold  uppercase mb-[18px] text-navy-mid before:content-[''] before:w-[30px] before:h-0.5 before:bg-gold";
 export const eyebrowCenter =
-  "inline-flex justify-center items-center gap-2.5 text-[11px] font-bold tracking-[4px] uppercase mb-[18px] text-navy-mid before:content-[''] before:w-[30px] before:h-0.5 before:bg-gold after:content-[''] after:w-[30px] after:h-0.5 after:bg-gold";
+  "inline-flex justify-center items-center gap-2.5 text-[11px] font-bold  uppercase mb-[18px] text-navy-mid before:content-[''] before:w-[30px] before:h-0.5 before:bg-gold after:content-[''] after:w-[30px] after:h-0.5 after:bg-gold";
 
 // Section title — dark ink on the light backdrop. Append a color to override.
 export const sectionTitle =
-  'font-serif font-black text-[clamp(24px,2vw,32px)] leading-[1.12] tracking-[-0.5px] text-ink';
+  'font-serif font-black text-[clamp(24px,2vw,32px)] leading-[1.12]  text-ink';
 // Blue-gradient text accent for emphasis words inside a title.
 export const titleAccent =
   'bg-[linear-gradient(120deg,#1B4C7F,#0F2F57)] bg-clip-text text-transparent';
@@ -85,7 +85,7 @@ export const iconTile =
 /* ----------------------------------- Buttons ---------------------------------- */
 // Base size/shape. Color variants below already include it.
 export const btn =
-  'inline-flex items-center justify-center gap-2 px-[30px] py-[14px] text-sm font-bold tracking-[0.4px] rounded-pill whitespace-nowrap transition-all duration-300 active:translate-y-0';
+  'inline-flex items-center justify-center gap-2 px-[30px] py-[14px] text-sm font-bold  rounded-pill whitespace-nowrap transition-all duration-300 active:translate-y-0';
 // Primary = blue.
 export const btnPrimary = `${btn} bg-[linear-gradient(135deg,#1B4C7F,#0F2F57)] text-white shadow-[0_8px_24px_rgba(27,76,127,0.32)] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(27,76,127,0.45)]`;
 // Secondary = gold.
@@ -95,11 +95,11 @@ export const btnLight = `${btn} bg-white text-navy-dark shadow-card hover:shadow
 export const btnNavy = `${btn} bg-navy text-white shadow-[0_8px_24px_rgba(27,76,127,0.32)] hover:bg-navy-dark hover:-translate-y-0.5`;
 // Small size: compose color classes onto this instead of the default btn padding.
 export const btnSm =
-  'inline-flex items-center justify-center gap-2 px-[22px] py-2.5 text-[13px] font-bold tracking-[0.4px] rounded-pill whitespace-nowrap transition-all duration-300 active:translate-y-0';
+  'inline-flex items-center justify-center gap-2 px-[22px] py-2.5 text-[13px] font-bold  rounded-pill whitespace-nowrap transition-all duration-300 active:translate-y-0';
 
 /* ------------------------------- Pills & links -------------------------------- */
 export const pill =
-  'inline-flex items-center gap-1.5 px-3.5 py-[5px] rounded-pill text-[10px] font-bold tracking-[1px] uppercase';
+  'inline-flex items-center gap-1.5 px-3.5 py-[5px] rounded-pill text-[10px] font-bold  uppercase';
 export const pillGold = 'bg-gold/15 border border-gold/40 text-gold-text';
 export const pillGhost = 'bg-navy-mid/[0.08] border border-navy-mid/20 text-navy-mid';
 

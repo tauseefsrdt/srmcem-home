@@ -59,7 +59,7 @@ const NavBar = () => {
               <div className="font-serif text-[12px] sm:text-[14px] lg:text-[15px] font-bold leading-tight text-[#0A1F3D] whitespace-nowrap">
                 Shri Ramswaroop Memorial
               </div>
-              <div className="text-[7.5px] sm:text-[9px] font-semibold tracking-[1.5px] uppercase text-[#475467] whitespace-nowrap">
+              <div className="text-[7.5px] sm:text-[9px] font-semibold  uppercase text-[#475467] whitespace-nowrap">
                 College of Engg. &amp; Management
               </div>
             </div>
@@ -155,7 +155,7 @@ const NavBar = () => {
                 className="w-full flex items-center justify-between px-4 py-[15px] text-left hover:bg-[rgba(15,47,87,0.03)] transition-colors duration-150"
                 onClick={() => toggleAccordion(item.name)}
               >
-                <span className="text-[13px] font-bold uppercase tracking-[0.06em] text-[#0A1F3D]">
+                <span className="text-[13px] font-bold uppercase  text-[#0A1F3D]">
                   {item.name}
                 </span>
                 <span
@@ -194,7 +194,7 @@ const NavBar = () => {
             className="flex items-center justify-center w-full py-3 rounded-full bg-[linear-gradient(135deg,#1B4C7F,#0F2F57)] text-white text-[13px] font-bold tracking-[0.06em] uppercase shadow-[0_6px_20px_rgba(27,76,127,0.35)] hover:shadow-[0_10px_28px_rgba(27,76,127,0.45)] transition-shadow duration-200"
             onClick={() => setIsMobileMenuOpen(false)}
           >
-            Apply for Admission 2025
+            Apply for Admission 2026-27
           </a>
         </div>
       </div>

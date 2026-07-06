@@ -21,7 +21,7 @@ const HiringNetwork = () => {
       <div className="max-w-container mx-auto px-6 flex items-center gap-6 flex-col lg:flex-row">
         <div className="shrink-0 flex items-center gap-2.5 text-navy-mid">
           <span className="w-2 h-2 rounded-full bg-gold animate-softPulse"></span>
-          <span className="text-[11px] font-bold tracking-[3px] uppercase">
+          <span className="text-[11px] font-bold  uppercase">
             Hiring Network
           </span>
         </div>

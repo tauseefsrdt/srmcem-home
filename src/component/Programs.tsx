@@ -57,8 +57,8 @@ const Course: React.FC = () => {
           {heading.map((item: any, index: any) => {
             return (
               <div className="text-center container mx-auto reveal" key={index}>
-                <div className="inline-flex justify-center items-center gap-2.5 text-[11px] font-bold tracking-[4px] uppercase mb-[18px] text-navy-mid before:content-[''] before:w-[30px] before:h-0.5 before:bg-gold after:content-[''] after:w-[30px] after:h-0.5 after:bg-gold">Programs Offered</div>
-                <h2 className="mx-auto font-serif text-[clamp(28px,3.8vw,46px)] leading-[1.12] font-black tracking-[-0.5px] text-ink">{item.h1}</h2>
+                <div className="inline-flex justify-center items-center gap-2.5 text-[11px] font-bold  uppercase mb-[18px] text-navy-mid before:content-[''] before:w-[30px] before:h-0.5 before:bg-gold after:content-[''] after:w-[30px] after:h-0.5 after:bg-gold">Programs Offered</div>
+                <h2 className="mx-auto font-serif text-[clamp(28px,3.8vw,46px)] leading-[1.12] font-black  text-ink">{item.h1}</h2>
                 <p className=" mt-4 text-brand-gray text-[16px] leading-[1.7]">On the college's dynamic campus, you will be part of a diverse and inclusive academic community that fosters intellectual growth and equips you with essential life skills in a supportive environment.</p>
               </div>
             );
@@ -92,7 +92,7 @@ const Course: React.FC = () => {
           <div className="mt-12 flex justify-center reveal">
             <a
               href="#admissions"
-              className="inline-flex items-center justify-center gap-2 px-8 py-[14px] rounded-pill bg-[linear-gradient(135deg,#F7CF75,#ffb703)] text-navy-deep text-sm font-bold tracking-[0.5px] shadow-glowGold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glowGoldStrong"
+              className="inline-flex items-center justify-center gap-2 px-8 py-[14px] rounded-pill bg-[linear-gradient(135deg,#F7CF75,#ffb703)] text-navy-deep text-sm font-bold  shadow-glowGold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glowGoldStrong"
             >
               Apply Now →
             </a>

@@ -43,7 +43,7 @@ const Alumni = () => {
           <div key={i} className="group flex flex-col items-center text-center p-6 bg-white/70 backdrop-blur-glass border border-[rgba(15,47,87,0.10)] rounded-[14px] shadow-card transition-all duration-[400ms] ease-out hover:-translate-y-1.5 hover:bg-white hover:shadow-hover hover:border-navy-mid/30">
             <div className="w-12 h-12 mb-4 grid place-items-center rounded-full text-navy-mid font-bold text-sm bg-navy-mid/[0.10] border border-navy-mid/20 transition-transform duration-300 group-hover:scale-110 group-hover:bg-gold/15 group-hover:border-gold/40 group-hover:text-gold-dark">{a.init}</div>
             <div className="font-bold text-xs leading-[1.3] text-navy-dark mb-1">{a.name}</div>
-            <div className="text-[9px] font-bold tracking-[0.5px] uppercase text-gold-dark mb-2">{a.batch}</div>
+            <div className="text-[9px] font-bold t uppercase text-gold-dark mb-2">{a.batch}</div>
             <div className="text-[10px] leading-[1.5] text-brand-gray">{a.role}</div>
           </div>
         ))}
@@ -52,15 +52,15 @@ const Alumni = () => {
       <div className="grid grid-cols-3 gap-10 mt-16 pt-14 border-t border-[rgba(15,47,87,0.10)] text-center max-[640px]:grid-cols-1 max-[640px]:gap-8 reveal">
         <div>
           <div className="font-display text-[56px] leading-none text-ink mb-2">30000<sup className="text-2xl align-super text-gold-dark">+</sup></div>
-          <div className="text-xs font-bold tracking-[2px] uppercase text-brand-gray">Alumni Network Worldwide</div>
+          <div className="text-xs font-bold  uppercase text-brand-gray">Alumni Network Worldwide</div>
         </div>
         <div>
           <div className="font-display text-[56px] leading-none text-ink mb-2">2000<sup className="text-2xl align-super text-gold-dark">+</sup></div>
-          <div className="text-xs font-bold tracking-[2px] uppercase text-brand-gray">Alumni in Fortune 500 & MNCs</div>
+          <div className="text-xs font-bold  uppercase text-brand-gray">Alumni in Fortune 500 & MNCs</div>
         </div>
         <div>
           <div className="font-display text-[56px] leading-none text-ink mb-2">100<sup className="text-2xl align-super text-gold-dark">+</sup></div>
-          <div className="text-xs font-bold tracking-[2px] uppercase text-brand-gray">Alumni at CTC of 1 Cr.+</div>
+          <div className="text-xs font-bold  uppercase text-brand-gray">Alumni at CTC of 1 Cr.+</div>
         </div>
       </div>
     </section>

@@ -132,7 +132,7 @@ const CompanyLogos = () => (
         {categories.map((cat, i) => (
           <div key={i} className="reveal flex gap-5 items-center">
            
-              <span className="inline-block text-nowrap bg-white/70 backdrop-blur-glass border border-[rgba(15,47,87,0.10)] border-l-[3px] border-l-[#C11E24] px-4 py-1.5 text-[11px] font-bold tracking-[3px] uppercase text-navy-mid">
+              <span className="inline-block text-nowrap bg-white/70 backdrop-blur-glass border border-[rgba(15,47,87,0.10)] border-l-[3px] border-l-[#C11E24] px-4 py-1.5 text-[11px] font-bold uppercase text-navy-mid">
                 {cat.label}
               </span>
            

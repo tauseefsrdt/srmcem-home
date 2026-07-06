@@ -77,7 +77,7 @@ const Events = () => (
               aria-hidden
             />
             {/* Subtitle pill on image */}
-            <div className="absolute bottom-4 left-4 text-[9px] font-black tracking-[2.5px] uppercase text-gold-light">
+            <div className="absolute bottom-4 left-4 text-[9px] font-black  uppercase text-gold-light">
               {ev.subtitle}
             </div>
           </div>

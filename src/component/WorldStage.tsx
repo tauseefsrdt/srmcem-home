@@ -69,7 +69,7 @@ const WorldStage = () => {
               />
               {/* Tag overlaid at video bottom */}
               <div className="absolute bottom-0 left-0 right-0 px-3 py-2 bg-gradient-to-t from-black/70 to-transparent">
-                <span className={`${pillGhost} text-[10px] tracking-[1.5px] bg-white/20 border-white/40 text-white backdrop-blur-sm`}>
+                <span className={`${pillGhost} text-[10px]  bg-white/20 border-white/40 text-white backdrop-blur-sm`}>
                   {c.tag}
                 </span>
               </div>
@@ -118,7 +118,7 @@ const WorldStage = () => {
               />
               {/* Tag on modal video */}
               <div className="absolute bottom-0 left-0 right-0 px-4 py-3 bg-gradient-to-t from-black/70 to-transparent">
-                <span className={`${pillGhost} text-[10px] tracking-[1.5px] bg-white/20 border-white/40 text-white backdrop-blur-sm`}>
+                <span className={`${pillGhost} text-[10px] bg-white/20 border-white/40 text-white backdrop-blur-sm`}>
                   {active.tag}
                 </span>
               </div>

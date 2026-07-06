@@ -46,13 +46,13 @@ const Facilities = () => {
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 grid place-items-center shrink-0 rounded-xl bg-navy-mid/[0.10] border border-navy-mid/20 text-navy-mid"><Icon name="phone" className="w-6 h-6" /></div>
           <div>
-            <div className="text-navy-mid font-bold text-[13px] tracking-[1.5px] uppercase mb-1">Admission Helpline</div>
-            <div className="text-navy-dark font-display text-2xl tracking-[1px]">1800-103-5298</div>
+            <div className="text-navy-mid font-bold text-[13px] uppercase mb-1">Admission Helpline</div>
+            <div className="text-navy-dark font-display text-2xl ">1800-103-5298</div>
           </div>
         </div>
         <a
           href="tel:18001035298"
-          className="inline-flex items-center justify-center gap-2 px-8 py-[14px] rounded-pill bg-[linear-gradient(135deg,#F7CF75,#ffb703)] text-navy-deep text-sm font-bold tracking-[0.5px] shadow-glowGold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glowGoldStrong"
+          className="inline-flex items-center justify-center gap-2 px-8 py-[14px] rounded-pill bg-[linear-gradient(135deg,#F7CF75,#ffb703)] text-navy-deep text-sm font-bold  shadow-glowGold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glowGoldStrong"
         >
           <Icon name="phone" className="w-4 h-4" /> Call Now
         </a>

@@ -37,7 +37,7 @@ const PrevArrow: React.FC<ArrowProps> = ({ onClick }) => (
 );
 
 const Stars = ({ className = "" }: { className?: string }) => (
-  <div className={`text-gold tracking-[2px] select-none ${className}`} aria-label="5 out of 5 stars">★★★★★</div>
+  <div className={`text-gold  select-none ${className}`} aria-label="5 out of 5 stars">★★★★★</div>
 );
 
 const TestmonialSlider: React.FC = () => {

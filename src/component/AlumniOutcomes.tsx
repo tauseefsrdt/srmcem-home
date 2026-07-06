@@ -43,7 +43,7 @@ const AlumniOutcomes = () => {
               className="text-center py-8 px-5 rounded-[14px] bg-white/[0.06] border border-white/[0.12] transition-all duration-300 hover:-translate-y-[5px] hover:bg-white/10 hover:border-gold/50"
             >
               <div className="font-display text-[clamp(38px,4.5vw,52px)] leading-none text-gold-light mb-2">{s.num}</div>
-              <div className="text-[12px] font-bold tracking-[1px] uppercase text-white/60">{s.label}</div>
+              <div className="text-[12px] font-bold  uppercase text-white/60">{s.label}</div>
             </div>
           ))}
         </div>
@@ -62,7 +62,7 @@ const AlumniOutcomes = () => {
                 className="w-20 h-20 mb-4 rounded-full object-cover border-2 border-gold/50 shadow-[0_8px_24px_rgba(0,0,0,0.35)]"
               />
               <div className="font-bold text-sm text-white mb-1">{p.name}</div>
-              <div className="text-[11px] font-semibold tracking-[0.5px] text-gold-light">{p.branch}</div>
+              <div className="text-[11px] font-semibold text-gold-light">{p.branch}</div>
             </div>
           ))}
         </div>

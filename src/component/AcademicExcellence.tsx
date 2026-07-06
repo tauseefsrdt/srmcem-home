@@ -139,7 +139,7 @@ const AcademicExcellence = () => (
       {/* ── Header ── */}
       <div className="mb-7">
         <div className={`${eyebrow} !text-[#C11E24] before:!bg-[#C11E24]`}>AKTU University Rankings</div>
-        <h2 className="font-serif font-black text-[clamp(24px,2.4vw,34px)] leading-[1.1] tracking-[-0.6px] ">
+        <h2 className="font-serif font-black text-[clamp(24px,2.4vw,34px)] leading-[1.1]  ">
           Our Toppers,{" "}
           <span className="text-[#C11E24]">
             Our Pride
@@ -168,7 +168,7 @@ const AcademicExcellence = () => (
             {/* Number + label */}
             <div className="min-w-0">
               <div
-                className="font-serif font-black text-[clamp(26px,3vw,36px)] leading-none tracking-tight"
+                className="font-serif font-black text-[clamp(26px,3vw,36px)] leading-none t"
                 style={{ color: s.accent }}
               >
                 {s.num}
@@ -186,7 +186,7 @@ const AcademicExcellence = () => (
         <div className="flex-1 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.3))]" />
         <div className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/80 border border-[rgba(15,47,87,0.10)] shadow-sm">
           <span className="text-[11px]">🏅</span>
-          <span className="text-[16px] font-bold tracking-[2px] uppercase text-[#1B4C7F]">AKTU Toppers</span>
+          <span className="text-[16px] font-bold  uppercase text-[#1B4C7F]">AKTU Toppers</span>
           <span className="text-[11px]">🏅</span>
         </div>
         <div className="flex-1 h-px bg-[linear-gradient(90deg,rgba(255,255,255,0.3),transparent)]" />
@@ -213,7 +213,7 @@ const AcademicExcellence = () => (
   {/* Info */}
   <div className="ml-10">
     <div
-      className={`inline-flex items-center font-bold text-[12px] text-[#C11E24] tracking-[1.5px] uppercase rounded-full mb-1 `}
+      className={`inline-flex items-center font-bold text-[12px] text-[#C11E24]  uppercase rounded-full mb-1 `}
     >
       {t.label}
     </div>

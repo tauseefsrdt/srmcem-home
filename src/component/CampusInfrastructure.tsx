@@ -160,7 +160,7 @@ const CampusInfrastructure = () => {
             href="#admissions"
             className={`${btn} bg-[linear-gradient(135deg,#C11E24,#8F171C)] text-white shadow-[0_10px_28px_rgba(193,30,36,0.4)] hover:-translate-y-0.5 hover:shadow-[0_14px_38px_rgba(193,30,36,0.6)]`}
           >
-            Apply for 2025–26 →
+            Apply for 2026–27 →
           </a>
 
           <a

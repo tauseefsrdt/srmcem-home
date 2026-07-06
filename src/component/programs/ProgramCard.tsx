@@ -31,7 +31,7 @@ const ProgramCard: React.FC<{ course: Course; image?: string }> = ({ course, ima
           {course.tags.map((tag) => (
             <span
               key={tag}
-              className="px-3 py-0.5 rounded-full border border-gray-300 text-gray-500 text-[11px] font-semibold tracking-wide uppercase"
+              className="px-3 py-0.5 rounded-full border border-gray-300 text-gray-500 text-[11px] font-semibold  uppercase"
             >
               {tag}
             </span>

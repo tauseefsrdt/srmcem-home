@@ -44,7 +44,7 @@ const IEEE = () => {
               <h3 className="font-bold text-[14px] leading-snug text-navy-dark mb-1">
                 {chapter.name}
               </h3>
-              <p className="text-[11px] font-semibold tracking-[1px] uppercase text-[#C11E24]/80">
+              <p className="text-[11px] font-semibold uppercase text-[#C11E24]/80">
                 {chapter.type}
               </p>
             </div>

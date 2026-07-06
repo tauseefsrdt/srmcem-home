@@ -3,7 +3,7 @@ import Icon from './Icon';
 
 const TopBar = () => {
   const btnOutline =
-    'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-[4px] text-[11px] font-semibold tracking-wide uppercase text-white border border-white/20 whitespace-nowrap transition-colors duration-200 hover:bg-white/10';
+    'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-[4px] text-[11px] font-semibold  uppercase text-white border border-white/20 whitespace-nowrap transition-colors duration-200 hover:bg-white/10';
 
   return (
     <div className="relative z-[900] bg-[linear-gradient(175deg,#C11E24_0%,#A8181D_50%,#8F171C_100%)] text-xs text-white/75">
@@ -15,17 +15,17 @@ const TopBar = () => {
             <Icon name="lock" className="w-3.5 h-3.5" /> Login
           </a>
           <div className="hidden sm:block w-px h-3.5 bg-white/20"></div>
-          <a href="#" className="hidden sm:inline-flex items-center gap-1.5 text-white/70 transition-colors duration-200 hover:text-gold-light shrink-0">
+          <a href="#" className="hidden sm:inline-flex items-center gap-1.5 text-white transition-colors duration-200 hover:text-gold-light shrink-0">
             <Icon name="phone" className="w-3.5 h-3.5" /> <span className="overflow-hidden text-ellipsis whitespace-nowrap">0522-2970510</span>
           </a>
-          <a href="#" className="hidden md:inline-flex items-center gap-1.5 text-white/70 transition-colors duration-200 hover:text-gold-light">
+          <a href="#" className="hidden md:inline-flex items-center gap-1.5 text-white transition-colors duration-200 hover:text-gold-light">
             <Icon name="mail" className="w-3.5 h-3.5" /> info@srmcem.ac.in
           </a>
           <div className="hidden md:block w-px h-3.5 bg-white/20"></div>
-          <a href="#" className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1 rounded-pill text-[11px] font-bold tracking-wide uppercase bg-[linear-gradient(135deg,#F7CF75,#ffb703)] text-navy-deep shadow-glowGold transition duration-200 hover:-translate-y-px">
-            <Icon name="star" className="w-3.5 h-3.5" /> UPTAC-2025
+          <a href="#" className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1 rounded-pill text-[11px] font-bold  uppercase bg-[linear-gradient(135deg,#F7CF75,#ffb703)] text-navy-deep shadow-glowGold transition duration-200 hover:-translate-y-px">
+            <Icon name="star" className="w-3.5 h-3.5" /> UPTAC-2026-27
           </a>
-          <a href="#" className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1 rounded-pill text-[11px] font-bold tracking-wide uppercase bg-white/[0.08] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16)] transition duration-200 hover:bg-white/[0.16] hover:-translate-y-px">
+          <a href="#" className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1 rounded-pill text-[11px] font-bold  uppercase bg-white/[0.08] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16)] transition duration-200 hover:bg-white/[0.16] hover:-translate-y-px">
             <Icon name="chart" className="w-3.5 h-3.5" /> NIRF-2026
           </a>
         </div>

@@ -38,7 +38,7 @@ const LegacyStats = () => {
           >
             <span className={glassSheen} aria-hidden />
             <div className="font-display text-[clamp(40px,5vw,56px)] leading-none text-ink mb-2.5 transition-colors duration-300 group-hover:text-gold-dark">{s.num}</div>
-            <div className="text-[12px] font-bold leading-[1.5] tracking-[0.5px] text-brand-gray">{s.label}</div>
+            <div className="text-[12px] font-bold leading-[1.5]  text-brand-gray">{s.label}</div>
           </div>
         ))}
       </div>

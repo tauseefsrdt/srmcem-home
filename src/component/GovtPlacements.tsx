@@ -205,10 +205,10 @@ const GovtPlacements = () => {
 
       {/* ── Heading ── */}
       <div className="mb-14 reveal relative z-10">
-        <div className="inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[4px] uppercase mb-5 text-[#1B3A6F] before:content-[''] before:block before:w-7 before:h-0.5 before:bg-[#C11E24]">
+        <div className="inline-flex items-center gap-2.5 text-[11px] font-bold  uppercase mb-5 text-[#1B3A6F] before:content-[''] before:block before:w-7 before:h-0.5 before:bg-[#C11E24]">
           Government Sector
         </div>
-        <h2 className="font-serif font-black text-[clamp(26px,2.2vw,36px)] leading-[1.1] tracking-[-0.5px] text-[#0A1F3D]">
+        <h2 className="font-serif font-black text-[clamp(26px,2.2vw,36px)] leading-[1.1]  text-[#0A1F3D]">
           Proudly Serving the <span className="text-[#C11E24]">Nation</span>
         </h2>
         <p className="mt-4 text-base leading-[1.85] text-[#5a7a99]">
@@ -254,7 +254,7 @@ const GovtPlacements = () => {
                   <h3 className="text-[13px] font-bold text-[#0A1F3D] leading-snug">
                     {c.title}
                   </h3>
-                  <p className="text-[9px] font-bold tracking-[1.3px] uppercase text-[#C11E24] mt-0.5">
+                  <p className="text-[9px] font-bold  uppercase text-[#C11E24] mt-0.5">
                     {c.badge}
                   </p>
                 </div>

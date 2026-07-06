@@ -46,7 +46,7 @@ const Accreditation = () => {
                 />
               </div>
 
-              <h3 className="text-[13px] font-bold tracking-[1.5px] uppercase text-ink">
+              <h3 className="text-[13px] font-bold  uppercase text-ink">
                 {item.title}
               </h3>
             </div>

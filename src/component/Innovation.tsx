@@ -124,7 +124,7 @@ const Innovation: React.FC = () => {
         <p className="mt-3 text-sm leading-[1.75] text-brand-gray">{item.content}</p>
 
         <div className="w-full mt-[22px] pt-5 border-t border-[rgba(15,47,87,0.10)]">
-          <div className="mb-2.5 text-[11px] font-extrabold tracking-[1.3px] uppercase text-navy-mid">{item.listHeading}</div>
+          <div className="mb-2.5 text-[11px] font-extrabold  uppercase text-navy-mid">{item.listHeading}</div>
           <ul className="grid gap-2 list-none">
             {item.listData.map((ele) => (
               <li
@@ -143,7 +143,7 @@ const Innovation: React.FC = () => {
   return (
     <section className={`${section} ${sectionGlass}`} id="innovation">
       <div className="container mb-9 lg:mb-12 mx-auto text-center reveal">
-        <div className="inline-flex justify-center items-center gap-2.5 text-[11px] font-bold tracking-[4px] uppercase mb-[18px] text-navy-mid before:content-[''] before:w-[30px] before:h-0.5 before:bg-gold after:content-[''] after:w-[30px] after:h-0.5 after:bg-gold">Applied Learning</div>
+        <div className="inline-flex justify-center items-center gap-2.5 text-[11px] font-bold  uppercase mb-[18px] text-navy-mid before:content-[''] before:w-[30px] before:h-0.5 before:bg-gold after:content-[''] after:w-[30px] after:h-0.5 after:bg-gold">Applied Learning</div>
         <h2 className={sectionTitle}>Student Innovations</h2>
         <p className={`${sectionDesc} mx-auto`}>
           Hands-on projects, technical experimentation and innovation-led problem

@@ -99,9 +99,9 @@ const Hero = () => {
   }, []);
 
   const btnPrimary =
-    "inline-flex items-center justify-center gap-2 px-[30px] py-[14px] text-sm font-bold tracking-[0.4px] rounded-pill whitespace-nowrap transition-all duration-300 active:translate-y-0 bg-[linear-gradient(135deg,#C11E24,#8F171C)] text-white shadow-[0_10px_28px_rgba(193,30,36,0.4)] hover:-translate-y-0.5 hover:shadow-[0_14px_38px_rgba(193,30,36,0.55)] max-[640px]:w-full";
+    "inline-flex items-center justify-center gap-2 px-[30px] py-[14px] text-sm font-bold  rounded-pill whitespace-nowrap transition-all duration-300 active:translate-y-0 bg-[linear-gradient(135deg,#C11E24,#8F171C)] text-white shadow-[0_10px_28px_rgba(193,30,36,0.4)] hover:-translate-y-0.5 hover:shadow-[0_14px_38px_rgba(193,30,36,0.55)] max-[640px]:w-full";
   const btnOutline =
-    "inline-flex items-center justify-center gap-2 px-[30px] py-[14px] text-sm font-semibold tracking-[0.4px] rounded-pill whitespace-nowrap transition-all duration-300 active:translate-y-0 bg-white/[0.06] backdrop-blur-glass text-white border border-white/25 hover:border-[#C11E24]/60 hover:bg-white/10 hover:-translate-y-0.5 max-[640px]:w-full";
+    "inline-flex items-center justify-center gap-2 px-[30px] py-[14px] text-sm font-semibold  rounded-pill whitespace-nowrap transition-all duration-300 active:translate-y-0 bg-white/[0.06] backdrop-blur-glass text-white border border-white/25 hover:border-[#C11E24]/60 hover:bg-white/10 hover:-translate-y-0.5 max-[640px]:w-full";
 
   const field =
     "w-full px-4 py-[11px] text-sm rounded-[10px] bg-white border border-[rgba(15,47,87,0.16)] text-ink placeholder:text-brand-gray/70 outline-none transition-all duration-200 focus:border-navy-mid focus:ring-2 focus:ring-navy-mid/25";
@@ -136,9 +136,9 @@ const Hero = () => {
         <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_minmax(0,430px)] gap-12 lg:gap-16 items-center">
           {/* LEFT — copy */}
           <div className="flex flex-col items-start text-left max-lg:items-center max-lg:text-center">
-            <div className="animate-fadeUp [animation-delay:0.05s] inline-flex items-center w-fit px-[18px] py-2 mb-[22px] rounded-pill  bg-[linear-gradient(175deg,#C11E24_0%,#A8181D_50%,#8F171C_100%)] text-[#DBC5C5] text-[11px] font-semibold tracking-[3px] uppercase">
+            <div className="animate-fadeUp [animation-delay:0.05s] inline-flex items-center w-fit px-[18px] py-2 mb-[22px] rounded-pill  bg-[linear-gradient(175deg,#C11E24_0%,#A8181D_50%,#8F171C_100%)] text-[#DBC5C5] text-[11px] font-semibold uppercase">
               <span className="w-1.5 h-1.5 mr-2.5 rounded-full bg-white shadow-[0_0_8px_rgba(193,30,36,0.9)] animate-softPulse"></span>
-              Admissions 2025–26 Now Open
+              Admissions 2026–27 Now Open
             </div>
             <h1 className="animate-fadeUp [animation-delay:0.15s] font-serif font-black text-[clamp(24px,2.5vw,38px)] leading-[1.12] text-white mb-3">
            Shape Your Future at the <span className="text-[#ffc107]"> Best AKTU College for BTech </span> in Lucknow
@@ -165,7 +165,7 @@ const Hero = () => {
                         className=" max-w-[42px]  w-full rounded-full "
                       />
                     </div>
-                    <h3 className="text-[10px] mt-2 text-center font-bold tracking-[1.5px] uppercase text-white">
+                    <h3 className="text-[10px] mt-2 text-center font-bold uppercase text-white">
                       {item.title}
                     </h3>
                   </div>
@@ -205,7 +205,7 @@ const Hero = () => {
                 <div className="text-lg font-serif font-bold text-white">
                   Admissions Open For
                 </div>
-                <div className=" text-[10px] font-bold tracking-[2.5px] uppercase text-[#DBC5C5]">
+                <div className=" text-[10px] font-bold  uppercase text-[#DBC5C5]">
                   Session 2026-27
                 </div>
               </div>
@@ -334,7 +334,7 @@ const Hero = () => {
                   </label>
                   <button
                     type="submit"
-                    className="mt-1.5 w-full py-[13px] rounded-[10px] bg-[linear-gradient(135deg,#C11E24,#8F171C)] text-white text-sm font-bold tracking-[0.5px] shadow-[0_10px_28px_rgba(193,30,36,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_38px_rgba(193,30,36,0.55)]"
+                    className="mt-1.5 w-full py-[13px] rounded-[10px] bg-[linear-gradient(135deg,#C11E24,#8F171C)] text-white text-sm font-bold  shadow-[0_10px_28px_rgba(193,30,36,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_38px_rgba(193,30,36,0.55)]"
                   >
                    Apply For Admission
                   </button>

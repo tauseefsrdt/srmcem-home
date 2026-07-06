@@ -1,6 +1,6 @@
 import React from 'react';
 import { section, eyebrow, sectionTitle, sectionDesc } from '../utils/tw';
-import bestPackages from '../assets/best-packages1.webp';
+import bestPackages from '../assets/Ramswaroop topper.webp';
 import Icon from './Icon';
 
 const minis = [
@@ -27,7 +27,7 @@ const Placements = () => {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_45%_at_5%_55%,rgba(27,76,127,0.07)_0%,transparent_65%)]" aria-hidden />
 
       {/* Watermark */}
-      <div className="absolute right-[4vw] top-1/2 -translate-y-1/2 -rotate-90 font-display text-[clamp(120px,18vw,180px)] tracking-[10px] text-navy-mid/[0.05] pointer-events-none z-0 max-[900px]:hidden select-none">
+      <div className="absolute right-[4vw] top-1/2 -translate-y-1/2 -rotate-90 font-display text-[clamp(120px,18vw,180px)]  text-navy-mid/[0.05] pointer-events-none z-0 max-[900px]:hidden select-none">
         PLACEMENTS
       </div>
 
@@ -78,17 +78,17 @@ const Placements = () => {
 
               {/* Highest-package badge */}
               <div className="absolute top-5 left-5 flex flex-col items-start rounded-[16px] bg-white/92 backdrop-blur-glass border border-white/80 shadow-[0_10px_36px_rgba(0,0,0,0.22)] px-5 py-3">
-                <div className="font-display text-[clamp(40px,5vw,58px)] leading-[0.85] text-white">
-                  47<span className="text-[0.32em] text-[#C11E24] ml-1.5 align-baseline">LPA</span>
+                <div className="font-display text-[clamp(40px,5vw,58px)] leading-[0.85] text-[#C11E24]">
+                  47<span className="text-[0.32em]  ml-1.5 align-baseline">LPA</span>
                 </div>
-                <div className="mt-1 text-[10px] tracking-[2px] uppercase text-white font-bold">
+                <div className="mt-1 text-[10px]  uppercase text-[#C11E24] font-bold">
                   Highest Package Achieved
                 </div>
               </div>
 
               {/* Topper caption */}
               <div className="absolute left-0 right-0 bottom-0 p-6">
-                <div className="text-[11px] font-bold tracking-[2.5px] uppercase text-[#DBC5C5] mb-1">
+                <div className="text-[11px] font-bold  uppercase text-[#DBC5C5] mb-1">
                   Campus Topper · 2024
                 </div>
                 <div className="font-serif text-[22px] font-extrabold leading-tight text-white">
@@ -121,7 +121,7 @@ const Placements = () => {
                 <div className="font-display text-[26px] text-[#C11E24] leading-none mb-1.5">
                   {m.num}
                 </div>
-                <div className="text-[9px] tracking-[1.5px] uppercase text-navy-dark font-bold leading-[1.5]">
+                <div className="text-[9px]  uppercase text-navy-dark font-bold leading-[1.5]">
                   {m.label}
                 </div>
               </div>
@@ -145,7 +145,7 @@ const Placements = () => {
                   {r.num}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="font-bold text-[12px] text-navy-dark uppercase tracking-[1px] mb-0.5">
+                  <div className="font-bold text-[12px] text-navy-dark uppercase  mb-0.5">
                     {r.title}
                   </div>
                   <div className="text-[12px] text-brand-gray leading-[1.5]">{r.sub}</div>
@@ -171,7 +171,7 @@ const Placements = () => {
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
           </a> */}
-          <button className="flex w-full mt-4 items-center justify-center gap-2 px-[30px] py-[14px] text-sm font-semibold tracking-[0.4px] rounded-pill whitespace-nowrap transition-all duration-300 bg-white/10 backdrop-blur-sm text-white border border-white/40 hover:bg-white/20 hover:border-white hover:-translate-y-0.5 max-[560px]:flex-1"><Icon name="phone" className="w-4 h-4" />  Explore Placement Records</button>
+          <button className="flex w-full mt-4 items-center justify-center gap-2 px-[30px] py-[14px] text-sm font-semibold  rounded-pill whitespace-nowrap transition-all duration-300 bg-white/10 backdrop-blur-sm text-white border border-white/40 hover:bg-white/20 hover:border-white hover:-translate-y-0.5 max-[560px]:flex-1"><Icon name="phone" className="w-4 h-4" />  Explore Placement Records</button>
         </div>
       </div>
     </section>

@@ -47,7 +47,7 @@ const IndustryOutcomes = () => {
           >
             <span className={glassSheen} aria-hidden />
             <div className="font-display text-[clamp(28px,3vw,36px)] leading-none text-ink mb-2 transition-colors duration-300 group-hover:text-gold-dark">{s.num}</div>
-            <div className="text-[11px] font-bold leading-[1.5] tracking-[0.5px] uppercase text-brand-gray">{s.label}</div>
+            <div className="text-[11px] font-bold leading-[1.5]  uppercase text-brand-gray">{s.label}</div>
           </div>
         ))}
       </div>
