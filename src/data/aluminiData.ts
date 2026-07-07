@@ -17,7 +17,7 @@ import { Alumni } from "./aluminiDataTypes";
 export const alumniData: Alumni[] = [
   {
     name: "Akshit Negi",
-    degree: "B.Tech (IT) 2007-2011(Infosys UK)",
+    degree: "B.Tech (IT)",
     // company: "British Telecom",
     image: alumni1,
     image1: alumni2,
@@ -29,7 +29,7 @@ export const alumniData: Alumni[] = [
   },
   {
     name: "Ananaya Srivastava(IT)",
-    degree: "Roll no- 1901220130022",
+    degree: "B.Tech (IT)",
     // company: "Becton Dickinson",
     image: alumni2,
     image1: alumni3,
@@ -41,7 +41,7 @@ export const alumniData: Alumni[] = [
   },
   {
     name: "DHANANJAY BAJPAYI",
-    degree: "Engineer II in Milwaukee Tool Brookfield Wisconsin, USA",
+    degree: "B.Tech (IT)",
     // company: "EDIFICES Pvt. Ltd.",
     image: alumni3,
     image1: alumni4,
@@ -52,8 +52,8 @@ export const alumniData: Alumni[] = [
       "With over 12 years of experience in the IT industry I have worked majorly with IT consulting firms. Was selected for Syntel in campus recruitment drive, post Syntel I joined L&T Infotech, Capgemini and Capco Thailand. Currently I am working with Infosys UK as a Delivery Lead for my assignments with HSBC bank. I am grateful for my college which laid the Foundation to what I have achieved today. The faculty members, seniors and staff have gone above and beyond to ensure that my academic journey is both enriching and fulfilling. I still have so many fond memories of college and always cherish the time spent there. I wholeheartedly recommend my college to any prospective student seeking my advice.",
   },
   {
-    name: "KIRTI RAI (HSBC) (IT)",
-    degree: "Roll no- 1901220130050",
+    name: "KIRTI RAI",
+    degree: "B.Tech (IT)",
     // company: "Accenture",
     image: alumni4,
     image1: alumni5,
@@ -65,7 +65,7 @@ export const alumniData: Alumni[] = [
   },
   {
     name: "OJASWA DEEP SINGH",
-    degree: "SR DESIGN ENGINEER",
+    degree: "MCA",
     // company: "IBM",
     image: alumni5,
     image1: alumni6,
@@ -77,7 +77,7 @@ export const alumniData: Alumni[] = [
   },
   {
     name: "Punit Srivastava",
-    degree: "SR PROGRAM MANAGER (IBM INDIA) ",
+    degree: "MCA",
     // company: "Wipro",
     image: alumni6,
     image1: alumni7,
@@ -88,8 +88,8 @@ export const alumniData: Alumni[] = [
       "4 yrs of life in SRMCEM where one of my best moments which, I will cherish all my life . I met the best teachers and many inspiring personalities. Thanks to my faculty & Director sir for their support and guiding me in right direction . It helped me in achieving my dream job at a world class MNC.",
   },
   {
-    name: "SRISHTI TIWARI (IT 2023) ",
-    degree: "Roll no- 1901220130116",
+    name: "SRISHTI TIWARI",
+    degree: "B.Sc. IT",
     // company: "Infosys",
     image: alumni7,
     image1: alumni1,
@@ -101,8 +101,8 @@ export const alumniData: Alumni[] = [
   },
 
   {
-    name: "AMAN VERMA B.Tech (CS)",
-    degree: "Roll no- 1901220100011",
+    name: "AMAN VERMA",
+    degree: "B.Tech (CSE)",
     // company: "Infosys",
     image: alumni8,
     image1: alumni1,
@@ -113,8 +113,8 @@ export const alumniData: Alumni[] = [
       "My time at SRMCEM has been truly remarkable. The professors are not just educators but mentors who invest in their students' success. The campus environment is vibrant, fostering a sense of community and I made lifelong friends through various clubs and organizations. The emphasis on real-world experience prepared me for my career, and the placement cell played a crucial role in helping me secure a job in my desired field. I highly recommend it to anyone seeking a well-rounded college experience.",
   },
   {
-    name: "KHUSHI AGARWAL(CS 2023)",
-    degree: "Roll no- 1901220100050 ",
+    name: "KHUSHI AGARWAL",
+    degree: " B.Tech (CSE) ",
     // company: "Infosys",
     image: alumni9,
     image1: alumni1,
@@ -126,7 +126,7 @@ export const alumniData: Alumni[] = [
   },
   {
     name: "Rashi Gupta(IT)",
-    degree: "Roll no- 1901220130082",
+    degree: "B.Sc. IT",
     // company: "Infosys",
     image: alumni10,
     image1: alumni1,
@@ -137,8 +137,8 @@ export const alumniData: Alumni[] = [
       "I am extremely grateful for my time at SRMCEM. Exceptional placement support and the presence of multiple renowned companies with attractive packages for hiring made my college journey genuinely remarkable. The college's dedicated placement cell worked tirelessly to provide us abundant opportunities and guidance, resulting in numerous job offers from top companies. I had the privilege of interacting with leading organizations and securing a position at HSBC Technology India.",
   },
   {
-    name: "Aparna Singh (CSE 2023)",
-    degree: "Roll no- 1901220100023",
+    name: "Aparna Singh",
+    degree: "B.Tech (CSE)",
     // company: "Infosys",
     image: alumni11,
     image1: alumni1,
@@ -149,8 +149,8 @@ export const alumniData: Alumni[] = [
       "I am happy to share my experience at SRMCEM. The professors at our college are very dedicated and hardworking. They try their best so that the students achieve academic success. Also the placement cell at SRMCEM is exceptionally good. The staff of the placement cell tries their best to provide personalized guidance and support to all the students so that they are prepared well for securing a rewarding job and achieving success.",
   },
   {
-    name: "Asmit Srivastava(CSE 2023)",
-    degree: "Roll no- 1901220100033 (BE19CS029) ",
+    name: "Asmit Srivastava",
+    degree: "B.Tech (CSE)",
     // company: "Infosys",
     image: alumni12,
     image1: alumni1,

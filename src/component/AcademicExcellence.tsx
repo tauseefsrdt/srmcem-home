@@ -1,14 +1,42 @@
+import type { MouseEventHandler } from "react";
+import SlickSlider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { eyebrow, glassSheen, sectionDesc } from "../utils/tw";
 import { avatar } from "../utils/placeholder";
 import upsc1 from "../assets/upsc/01.webp";
 import upsc2 from "../assets/upsc/02.webp";
 import upsc3 from "../assets/upsc/03.webp";
 import upsc4 from "../assets/upsc/04.webp";
-import upsc11 from "../assets/upsc/04.webp";
-import upsc22 from "../assets/upsc/04.webp";
+import upsc11 from "../assets/upsc/Ahana_Dwivedi.webp";
+import upsc22 from "../assets/upsc/Riya_Sen.webp";
+
+const Slider =
+  (SlickSlider as unknown as { default?: typeof SlickSlider }).default ??
+  SlickSlider;
+
+interface ArrowProps {
+  onClick?: MouseEventHandler<HTMLDivElement>;
+}
+
+const topperArrowBase =
+  "absolute top-[calc(80%-20px)] w-9 h-9 transform -translate-y-1/2 z-20 cursor-pointer grid place-items-center rounded-full text-[#C11E24] bg-white border border-navy-mid/30 shadow-card transition-all duration-300 hover:text-white hover:bg-[#C11E24] hover:border-[#C11E24] hover:shadow-soft";
+
+const TopperNextArrow = ({ onClick }: ArrowProps) => (
+  <div className={`${topperArrowBase} right-2`} onClick={onClick}>
+    <FaChevronRight />
+  </div>
+);
+
+const TopperPrevArrow = ({ onClick }: ArrowProps) => (
+  <div className={`${topperArrowBase} left-2`} onClick={onClick}>
+    <FaChevronLeft />
+  </div>
+);
 const stats = [
 
-  
+
   {
     num: "18",
     label: "Gold Medalists",
@@ -52,16 +80,30 @@ const stats = [
 ];
 
 const toppers = [
-{
+  {
     position: "1st",
     rank: 1,
     label: "1st · Position",
-    name: "Anjali Raj",
+    name: "Ahana Dwivedi",
     branch: "B.Tech (EE)",
     avatarId: 47,
-    year: "2023–24",
-    img:upsc11
+    year: "2006",
+    img: upsc11
   },
+  {
+    position: "1st",
+    rank: 1,
+    label: "1st · Position",
+    name: "Riya Sen",
+    branch: "B.Tech (CE)",
+    avatarId: 47,
+    year: "2006",
+    img: upsc22
+  },
+
+
+
+
   {
     position: "1st",
     rank: 1,
@@ -69,22 +111,8 @@ const toppers = [
     name: "Anjali Raj",
     branch: "B.Tech (EE)",
     avatarId: 47,
-    year: "2023–24",
-    img:upsc22
-  },
-
-
-
-
-  {
-    position: "1st",
-    rank: 1,
-    label: "1st · Position",
-    name: "Anjali Raj",
-    branch: "B.Tech (EE)",
-    avatarId: 47,
-    year: "2023–24",
-    img:upsc1
+    year: "",
+    img: upsc1
   },
   {
     position: "2nd",
@@ -93,8 +121,8 @@ const toppers = [
     name: "Nimish",
     branch: "B.Tech (CE)",
     avatarId: 11,
-    year: "2023–24",
-    img:upsc2
+    year: "",
+    img: upsc2
   },
   {
     position: "2nd",
@@ -103,8 +131,8 @@ const toppers = [
     name: "Sakshi Singh",
     branch: "B.Tech (IT)",
     avatarId: 26,
-    year: "2023–24",
-    img:upsc3
+    year: "",
+    img: upsc3
   },
   {
     position: "3rd",
@@ -113,8 +141,8 @@ const toppers = [
     name: "Akshat Rastogi",
     branch: "B.Tech (ME)",
     avatarId: 3,
-    year: "2023–24",
-    img:upsc4
+    year: "",
+    img: upsc4
   },
 ];
 
@@ -219,43 +247,58 @@ const AcademicExcellence = () => (
         <div className="flex-1 h-px bg-[linear-gradient(90deg,rgba(255,255,255,0.3),transparent)]" />
       </div>
 
-      {/* ── Toppers row — horizontal cards ── */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-20">
-        {toppers.map((t, i) => {
-          const rc = rankConfig[t.position];
-          const isFirst = t.position === "1st";
-          return (
-           <div
-  key={i}
-  className={`group relative overflow-visible flex items-center gap-4 pl-28 pr-4 py-6 rounded-2xl border ${rc.cardBg} ${rc.cardBorder} ${rc.glow} transition-all duration-300 hover:-translate-y-1`}
->
-  {/* Image */}
-  <img
-    src={t.img}
-    alt={t.name}
-    className="absolute bottom-0 left-1 w-32 h-auto object-contain z-10"
-    loading="lazy"
-  />
+      {/* ── Toppers row — slider with arrows (arrows only show when > 4 toppers) ── */}
+      <div className="mt-4 px-1 xl:px-8 [&_.slick-track]:flex [&_.slick-slide]:h-auto [&_.slick-slide>div]:h-full">
+        <Slider
+          infinite={toppers.length > 4}
+          speed={500}
+          slidesToShow={4}
+          slidesToScroll={1}
+          arrows={toppers.length > 4}
+          nextArrow={<TopperNextArrow />}
+          prevArrow={<TopperPrevArrow />}
+          responsive={[
+            { breakpoint: 1024, settings: { slidesToShow: 2 } },
+            { breakpoint: 640, settings: { slidesToShow: 2 } },
+          ]}
+        >
+          {toppers.map((t, i) => {
+            const rc = rankConfig[t.position];
+            return (
+              <div key={i} className="px-2 pt-20">
+                <div
+                  className={`group relative overflow-visible flex items-center gap-4 pl-28 pr-4 py-6 rounded-2xl border ${rc.cardBg} ${rc.cardBorder} ${rc.glow} transition-all duration-300 hover:-translate-y-1`}
+                >
+                  {/* Image */}
+                  <img
+                    src={t.img}
+                    alt={t.name}
+                    className="absolute bottom-0 left-1 w-32 h-auto object-contain z-10"
+                    loading="lazy"
+                  />
 
-  {/* Info */}
-  <div className="ml-10">
-    <div
-      className={`inline-flex items-center font-bold text-[12px] text-[#C11E24]  uppercase rounded-full mb-1 `}
-    >
-      {t.label}
-    </div>
+                  {/* Info */}
+                  <div className="ml-10">
+                    <div
+                      className={`inline-flex items-center font-bold text-[12px] text-[#C11E24]  uppercase rounded-full mb-1 `}
+                    >
+                      {t.label}
+                    </div>
 
-    <div className="font-semibold text-[14px] leading-tight text-[#0A1F3D]">
-      {t.name}
-    </div>
+                    <div className="font-semibold text-[14px] leading-tight text-[#0A1F3D]">
+                      {t.name}
+                    </div>
 
-    <div className="text-[11px] text-[#4A6080] mt-0.5">
-      {t.branch}
-    </div>
-  </div>
-</div>
-          );
-        })}
+                    <div className="text-[11px] text-[#4A6080] mt-0.5">
+                      {t.branch} <span className="text-[11px] text-[#C11E24]"> {t.year}</span>
+                    </div>
+                    
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </Slider>
       </div>
     </div>
   </section>

@@ -9,137 +9,112 @@ import upsc3 from "../assets/upsc/03.webp";
 import upsc4 from "../assets/upsc/04.webp";
 const cells: Cell[] = [
   {
-    title: "UPSC / Civil Services",
-    badge: "Civil Services",
+    title: "Proud Civil Services Achievers",
+    badge: "Civil Services (UPSC)",
     people: [
       {
         name: "Disha Srivastava",
-        role: "IAS Officer",
+        role: "I.A.S",
         avatarId: 47,
         photo: upsc1,
-      },
-      {
-        name: "Vaibhav Chaudhary",
-        role: "IAS Officer",
-        avatarId: 11,
-        photo: "/assets/govt-sector/vaibhav-chaudhary.jpg",
-      },
-      {
-        name: "Akshat Jain",
-        role: "IRS Officer",
-        avatarId: 3,
-        photo: "/assets/govt-sector/akshat-jain.jpg",
-      },
-      {
-        name: "Shivanchal Asthana",
-        role: "Wing Commander, IAF",
-        avatarId: 15,
-        photo: "/assets/govt-sector/shivanchal-asthana.jpg",
       },
     ],
   },
   {
-    title: "IPS & Police Services",
-    badge: "Police Services",
+    title: "Serving the Nation in Uniform",
+    badge: "IPS & Police Services",
     people: [
       {
         name: "Sakshi Singh",
-        role: "IPS, Bihar Cadre 2022",
+        role: "I.P.S",
         avatarId: 26,
         photo: upsc2,
       },
     ],
   },
   {
-    title: "Defence & Research",
-    badge: "Defence · ISRO · RDSO",
+    title: "Driving Defence Innovation",
+    badge: "Defence & Research",
     people: [
       {
         name: "Abhilash Ojha",
-        role: "Scientist, ISRO",
+        role: "Defence & Research",
         avatarId: 52,
         photo: upsc3,
-      },
-      {
-        name: "Anurag Verma",
-        role: "Research Engineer, RDSO",
-        avatarId: 57,
-        photo: "/assets/govt-sector/anurag-verma.jpg",
-      },
-      {
-        name: "Neeraj Upadhyay",
-        role: "Patent Officer, Govt. of India",
-        avatarId: 60,
-        photo: "/assets/govt-sector/neeraj-upadhyay.jpg",
       },
     ],
   },
   {
-    title: "PSU & UPSC-ESE",
-    badge: "PSU · BHEL · NTPC · ONGC",
+    title: "Powering India's Public Sector",
+    badge: "P.S.U",
     people: [
       {
         name: "Vaishnavi Mishra",
-        role: "UPSC-ESE, Govt. of India",
+        role: "PSU & UPSC-ESE",
         avatarId: 44,
         photo: upsc4,
       },
     ],
   },
   {
-    title: "IAS, IPS & IRS Officers",
-    badge: "Civil Services Legacy",
+    title: "Distinguished IAS Officers",
+    badge: "I.A.S",
     people: [
       {
         name: "Disha Srivastava",
-        role: "IAS Officer",
+        role: "IAS",
         avatarId: 47,
         photo: "/assets/govt-sector/disha-srivastava.jpg",
-      },
-      {
-        name: "Vaibhav Chaudhary",
-        role: "IAS Officer",
-        avatarId: 11,
-        photo: "/assets/govt-sector/vaibhav-chaudhary.jpg",
-      },
-      {
-        name: "Sakshi Singh",
-        role: "IPS, Bihar Cadre",
-        avatarId: 26,
-        photo: "/assets/govt-sector/sakshi-singh.jpg",
-      },
-      {
-        name: "Akshat Jain",
-        role: "IRS Officer",
-        avatarId: 3,
-        photo: "/assets/govt-sector/akshat-jain.jpg",
       },
     ],
   },
   {
-    title: "ISRO & Global Engineers",
-    badge: "ISRO · Gates · PayPal",
+    title: "Contributing to India's Space Mission",
+    badge: "ISRO",
     people: [
       {
         name: "Abhilash Ojha",
-        role: "Scientist, ISRO",
+        role: "ISRO",
         avatarId: 52,
         photo: "/assets/govt-sector/abhilash-ojha.jpg",
       },
-      {
-        name: "Dharmaveer Gupta",
-        role: "Engineer, Gates Corporation",
-        avatarId: 12,
-        photo: "/assets/govt-sector/dharmaveer-gupta.jpg",
-      },
-      {
-        name: "Vijayeta Suryawanshi",
-        role: "Engineer, PayPal Santa Clara",
-        avatarId: 49,
-        photo: "/assets/govt-sector/vijayeta-suryawanshi.jpg",
-      },
     ],
   },
+  // {
+  //   title: "Leading India's Tax Administration",
+  //   badge: "IRS",
+  //   people: [],
+  // },
+  // {
+  //   title: "Guarding the Nation with Pride",
+  //   badge: "Defence Services",
+  //   people: [],
+  // },
+  // {
+  //   title: "Nation Builders Through Engineering",
+  //   badge: "Engineering Services (ESE)",
+  //   people: [],
+  // },
+  // {
+  //   title: "Engineering Excellence Worldwide",
+  //   badge: "Global Engineers",
+  //   people: [],
+  // },
+  // {
+  //   title: "Building Successful Ventures",
+  //   badge: "Entrepreneurs",
+  //   people: [],
+  // },
+  // {
+  //   title: "Leading Global Industries",
+  //   badge: "Corporate Leaders",
+  //   people: [],
+  // },
+  // {
+  //   title: "Advancing Research & Innovation",
+  //   badge: "Researchers",
+  //   people: [],
+  // },
 ];
 
 const VISIBLE = 4;
@@ -254,9 +229,9 @@ const GovtPlacements = () => {
                   <h3 className="text-[13px] font-bold text-[#0A1F3D] leading-snug">
                     {c.title}
                   </h3>
-                  <p className="text-[9px] font-bold  uppercase text-[#C11E24] mt-0.5">
+                  {/* <p className="text-[9px] font-bold  uppercase text-[#C11E24] mt-0.5">
                     {c.badge}
-                  </p>
+                  </p> */}
                 </div>
 
                 {/* ── Featured portrait ── */}
@@ -288,48 +263,7 @@ const GovtPlacements = () => {
                   </p>
                 </div>
 
-                {/* ── Others ── */}
-                {/* {others.length > 0 && (
-                  <div className="px-5 pb-5 border-t border-[rgba(27,58,111,0.07)] pt-4 bg-[#fafcff]">
-                    <p className="text-[8.5px] font-bold tracking-[1.8px] uppercase text-[#8faabf] mb-3">
-                      Also Selected
-                    </p>
-                    <div className="flex gap-3 flex-wrap">
-                      {others.map((p) => (
-                        <div
-                          key={p.name}
-                          className="flex flex-col items-center gap-1.5"
-                        >
-                          <div className="w-[42px] h-[42px] rounded-full overflow-hidden ring-[1.5px] ring-[rgba(27,58,111,0.20)] ring-offset-[2px] ring-offset-white shadow-[0_2px_8px_rgba(27,58,111,0.10)]">
-                            <img
-                              src={src(p)}
-                              alt={p.name}
-                              loading="lazy"
-                              className="w-full h-full object-cover object-top"
-                              onError={(e) => {
-                                (e.currentTarget as HTMLImageElement).src =
-                                  fallback(p.avatarId);
-                              }}
-                            />
-                          </div>
-                          <p className="text-[#5a7a99] text-[8px] text-center leading-tight max-w-[48px] font-semibold">
-                            {p.name.split(" ")[0]}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )} */}
-
-                {/* ── Footer ── */}
-                {/* <div className="mt-auto px-5 py-2.5 bg-[#f4f8ff] border-t border-[rgba(27,58,111,0.07)] flex items-center justify-between">
-                  <span className="text-[9px] font-bold tracking-[1.4px] uppercase text-[#8faabf]">
-                    SRMCEM Alumni
-                  </span>
-                  <span className="text-[9px] font-black text-[#1B3A6F]/50">
-                    {c.people.length} Selected
-                  </span>
-                </div> */}
+               
               </article>
             );
           })}

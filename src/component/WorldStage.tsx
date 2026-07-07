@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { section, eyebrow, sectionTitle, sectionDesc, glassCard, pillGhost } from '../utils/tw';
 import LazyVideo from './LazyVideo';
 
-import roboticsChampionsVid from '../assets/champions/Robotics Champions.mp4';
-import roboticsLabsVid from '../assets/champions/Robotics, AI & IoT Labs.mp4';
+import roboticsChampionsVid from '../assets/champions/robotic.mp4';
 import catcVid from '../assets/champions/Combined Annual Training Camp (CATC-218).mp4';
 import placementStory from '../assets/champions/Placement Story.mp4';
 import womenCoder from "../assets/reels/best women coder award.mp4"
@@ -68,11 +67,11 @@ const WorldStage = () => {
                 className="w-full h-full object-cover"
               />
               {/* Tag overlaid at video bottom */}
-              <div className="absolute bottom-0 left-0 right-0 px-3 py-2 bg-gradient-to-t from-black/70 to-transparent">
+              {/* <div className="absolute bottom-0 left-0 right-0 px-3 py-2 bg-gradient-to-t from-black/70 to-transparent">
                 <span className={`${pillGhost} text-[10px]  bg-white/20 border-white/40 text-white backdrop-blur-sm`}>
                   {c.tag}
                 </span>
-              </div>
+              </div> */}
             </div>
 
             {/* Body */}

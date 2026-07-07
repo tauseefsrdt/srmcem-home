@@ -6,7 +6,7 @@ export const approvals = [
     image: "/assets/aicte-approved-Cc5kd9Bh-compressed.webp",
   },
   {
-    title: "MBA Accredited",
+    title: "NBA Accredited",
     image: "/assets/nba-accredited-PLq4iGgv-compressed.webp",
   },
   {

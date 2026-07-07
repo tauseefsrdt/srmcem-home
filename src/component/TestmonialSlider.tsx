@@ -65,53 +65,53 @@ const TestmonialSlider: React.FC = () => {
         <div className="relative w-full">
 
 
-             <div className="mb-14 reveal">
-                    <div className={`${eyebrow} before:!bg-[#C11E24]`}>In Their Words</div>
-                    <h2 className={`${sectionTitle} text-ink`}>Alumni <span className="text-[#C11E24]">Testimonials</span></h2>
-                    <p className="mt-[18px] text-base leading-[1.85] text-brand-gray ">Hear from our graduates building careers across the globe — and read their full journeys.</p>
-                  </div>
+          <div className="mb-14 reveal">
+            <div className={`${eyebrow} before:!bg-[#C11E24]`}>In Their Words</div>
+            <h2 className={`${sectionTitle} text-ink`}>Alumni <span className="text-[#C11E24]">Testimonials</span></h2>
+            <p className="mt-[18px] text-base leading-[1.85] text-brand-gray ">Hear from our graduates building careers across the globe — and read their full journeys.</p>
+          </div>
 
-            {/* Slider of alumni cards */}
-            <div className="relative px-1 sm:px-6 reveal [&_.slick-track]:flex [&_.slick-slide]:h-auto [&_.slick-slide>div]:h-full [&_.slick-dots]:bottom-[-38px]">
-              <Slider {...settings}>
-                {alumniData.map((alumnus, index) => (
-                  <div key={index} className="h-full px-2.5 pb-2">
-                    <article className="group relative h-full flex flex-col bg-white/70 backdrop-blur-glass border border-[rgba(15,47,87,0.1)] rounded-lg shadow-card p-6 transition-all duration-[400ms] ease-out hover:-translate-y-1.5 hover:bg-white hover:border-navy-mid/30 hover:shadow-hover">
-                      <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(27,76,127,0.18),transparent)]" aria-hidden />
+          {/* Slider of alumni cards */}
+          <div className="relative px-1 sm:px-6 reveal [&_.slick-track]:flex [&_.slick-slide]:h-auto [&_.slick-slide>div]:h-full [&_.slick-dots]:bottom-[-38px]">
+            <Slider {...settings}>
+              {alumniData.map((alumnus, index) => (
+                <div key={index} className="h-full px-2.5 pb-2">
+                  <article className="group relative h-full flex flex-col bg-white/70 backdrop-blur-glass border border-[rgba(15,47,87,0.1)] rounded-lg shadow-card p-6 transition-all duration-[400ms] ease-out hover:-translate-y-1.5 hover:bg-white hover:border-navy-mid/30 hover:shadow-hover">
+                    <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(27,76,127,0.18),transparent)]" aria-hidden />
 
-                      <div className="flex items-center gap-4">
-                        <div className="relative shrink-0">
-                          <img
-                            src={alumnus.image}
-                            alt={alumnus.name}
-                            className="w-16 h-16 rounded-[14px] object-cover object-top ring-2 ring-[#C11E24]/50 shadow-[0_10px_28px_rgba(193,30,36,0.4)]"
-                          />
-                          <span className="absolute -bottom-1.5 -right-1.5 w-6 h-6 grid place-items-center rounded-full bg-[linear-gradient(135deg,#1B4C7F,#0F2F57)] text-white border-2 border-white shadow-card" title="Verified alumnus">
-                            <Icon name="check" className="w-3 h-3" strokeWidth={3} />
-                          </span>
-                        </div>
-                        <div className="min-w-0">
-                          <div className="font-serif text-[16px] font-bold text-navy-dark leading-tight truncate">{alumnus.name}</div>
-                          <div className="text-[#8F171C] text-[11px] font-semibold mt-0.5 line-clamp-1">{alumnus.degree}</div>
-                          <Stars className="text-[12px] mt-1" />
-                        </div>
+                    <div className="flex items-center gap-4">
+                      <div className="relative shrink-0">
+                        <img
+                          src={alumnus.image}
+                          alt={alumnus.name}
+                          className="w-16 h-16 rounded-[14px] object-cover object-top ring-2 ring-[#C11E24]/50 shadow-[0_10px_28px_rgba(193,30,36,0.4)]"
+                        />
+                        <span className="absolute -bottom-1.5 -right-1.5 w-6 h-6 grid place-items-center rounded-full bg-[linear-gradient(135deg,#1B4C7F,#0F2F57)] text-white border-2 border-white shadow-card" title="Verified alumnus">
+                          <Icon name="check" className="w-3 h-3" strokeWidth={3} />
+                        </span>
                       </div>
+                      <div className="min-w-0">
+                        <div className="font-serif text-[16px] font-bold text-navy-dark leading-tight truncate">{alumnus.name}</div>
+                        <div className="text-[#8F171C] text-[11px] font-semibold mt-0.5 line-clamp-1">{alumnus.degree}</div>
+                        <Stars className="text-[12px] mt-1" />
+                      </div>
+                    </div>
 
-                      <span className="font-serif text-[56px] leading-[0.5] text-[#C11E24]/25 mt-5 select-none" aria-hidden>&ldquo;</span>
-                      <p className="text-brand-gray text-[13.5px] leading-[1.8] mt-2 line-clamp-5">{alumnus.content}</p>
+                    <span className="font-serif text-[56px] leading-[0.5] text-[#C11E24]/25 mt-5 select-none" aria-hidden>&ldquo;</span>
+                    <p className="text-brand-gray text-[13.5px] leading-[1.8] mt-2 line-clamp-5">{alumnus.content}</p>
 
-                      <button
-                        type="button"
-                        onClick={() => setSelected(alumnus)}
-                        className="mt-5 inline-flex w-fit items-center gap-1.5 text-[13px] font-bold text-navy-mid transition-all duration-300 hover:gap-2.5 hover:text-[#C11E24]"
-                      >
-                        Read More →
-                      </button>
-                    </article>
-                  </div>
-                ))}
-              </Slider>
-            </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelected(alumnus)}
+                      className="mt-5 inline-flex w-fit items-center gap-1.5 text-[13px] font-bold text-navy-mid transition-all duration-300 hover:gap-2.5 hover:text-[#C11E24]"
+                    >
+                      Read More →
+                    </button>
+                  </article>
+                </div>
+              ))}
+            </Slider>
+          </div>
         </div>
       </section>
 
