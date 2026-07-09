@@ -5,12 +5,12 @@ import "slick-carousel/slick/slick-theme.css";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { eyebrow, glassSheen, sectionDesc } from "../utils/tw";
 import { avatar } from "../utils/placeholder";
-import upsc1 from "../assets/upsc/01.webp";
-import upsc2 from "../assets/upsc/02.webp";
-import upsc3 from "../assets/upsc/03.webp";
-import upsc4 from "../assets/upsc/04.webp";
-import upsc11 from "../assets/upsc/Ahana_Dwivedi.webp";
-import upsc22 from "../assets/upsc/Riya_Sen.webp";
+import upsc1 from "../assets/aktu/Anjali-Raj.webp";
+import upsc2 from "../assets/aktu/Nimish.webp";
+import upsc3 from "../assets/aktu/shakshi-singh.webp";
+import upsc4 from "../assets/aktu/Akshat-Rastogi.webp";
+import upsc11 from "../assets/aktu/Ahana_Dwivedi.webp";
+import upsc22 from "../assets/aktu/Riya_Sen.webp";
 
 const Slider =
   (SlickSlider as unknown as { default?: typeof SlickSlider }).default ??
@@ -101,28 +101,28 @@ const toppers = [
     img: upsc22
   },
 
-  // {
-  //   position: "1st",
-  //   rank: 1,
-  //   label: "1st · Position",
-  //   name: "Anjali Raj",
-  //   branch: "B.Tech (EE)",
-  //   avatarId: 47,
-  //   year: "",
-  //   img: upsc1
-  // },
+  {
+    position: "1st",
+    rank: 1,
+    label: "1st · Position",
+    name: "Anjali Raj",
+    branch: "B.Tech (EE)",
+    avatarId: 47,
+    year: "",
+    img: upsc1
+  },
 
 
-  // {
-  //   position: "2nd",
-  //   rank: 2,
-  //   label: "2nd · Position",
-  //   name: "Nimish",
-  //   branch: "B.Tech (CE)",
-  //   avatarId: 11,
-  //   year: "",
-  //   img: upsc2
-  // },
+  {
+    position: "2nd",
+    rank: 2,
+    label: "2nd · Position",
+    name: "Nimish",
+    branch: "B.Tech (CE)",
+    avatarId: 11,
+    year: "",
+    img: upsc2
+  },
   {
     position: "2nd",
     rank: 2,
@@ -131,18 +131,18 @@ const toppers = [
     branch: "B.Tech (IT)",
     avatarId: 26,
     year: "",
-    img: upsc2
+    img: upsc3
   },
-  // {
-  //   position: "3rd",
-  //   rank: 3,
-  //   label: "3rd · Position",
-  //   name: "Akshat Rastogi",
-  //   branch: "B.Tech (ME)",
-  //   avatarId: 3,
-  //   year: "",
-  //   img: upsc4
-  // },
+  {
+    position: "3rd",
+    rank: 3,
+    label: "3rd · Position",
+    name: "Akshat Rastogi",
+    branch: "B.Tech (ME)",
+    avatarId: 3,
+    year: "",
+    img: upsc4
+  },
 ];
 
 const rankConfig: Record<string, {
