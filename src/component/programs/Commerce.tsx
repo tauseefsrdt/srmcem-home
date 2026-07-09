@@ -3,7 +3,7 @@ import img19 from "../../assets/course/image19.webp";
 import ProgramGrid, { Course } from "./ProgramCard";
 
 const courses: Course[] = [
-    { id: 1, name: "B.Com", icon: img19, isLink: true, path: "https://www.srmcm.ac.in/", tags: ["B.Com", "UG"] },
+    { id: 1, name: "B.Com (hons.)", icon: img19, isLink: true, path: "https://www.srmcm.ac.in/", tags: ["B.Com (hons.)", "UG"] },
 ];
 
 type ProgProps = { images?: string[] };

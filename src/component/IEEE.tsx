@@ -8,11 +8,11 @@ import {
 import Icon, { IconName } from "./Icon";
 
 const chapters: { icon: IconName; name: string; type: string }[] = [
-  { icon: "cpu",     name: "Robotics & Automation",   type: "IEEE RAS Branch"          },
-  { icon: "radio",   name: "Signal Processing",        type: "SRMCEM Student Chapter"   },
-  { icon: "zap",     name: "IEEE Student Branch",      type: "Main SRMCEM Branch"       },
-  { icon: "battery", name: "Power & Energy Society",   type: "IEEE PES Chapter"         },
-  { icon: "users",   name: "Women in Engineering",     type: "WIE Affinity Group"       },
+  { icon: "cpu", name: "Robotics & Automation", type: "IEEE RAS Branch" },
+  { icon: "radio", name: "Signal Processing", type: "SRMCEM Student Chapter" },
+  { icon: "zap", name: "IEEE Student Branch", type: "Main SRMCEM Branch" },
+  { icon: "battery", name: "Power & Energy Society", type: "IEEE PES Chapter" },
+  { icon: "users", name: "Women in Engineering", type: "WIE Affinity Group" },
 ];
 
 const IEEE = () => {
@@ -26,7 +26,7 @@ const IEEE = () => {
         </h2>
 
         <p className={`${sectionDesc}`}>
-          Innovation thrives through collaboration at SRMCEM. Our active IEEE Student Branch provides students with opportunities to participate in international conferences, technical workshops, coding competitions and research activities. As an Engineering college under AKTU, we complement the AKTU syllabus & semester with global exposure that strengthens technical knowledge, leadership and professional networking for aspiring engineers.
+          Innovation thrives through collaboration at SRMCEM. Our active IEEE Student Branch provides students with opportunities to participate in international conferences, technical workshops, coding competitions and research activities. As an engineering college under AKTU, we complement the AKTU syllabus & semester with global exposure that strengthens technical knowledge, leadership and professional networking for aspiring engineers.
         </p>
       </div>
 
@@ -59,7 +59,7 @@ const IEEE = () => {
         </div>
         <div>
           <div className="font-serif font-bold text-[18px] text-white mb-1">
-            IEEE International Conference — November 2024
+            IEEE International Conference
           </div>
           <div className="text-[13px] leading-[1.65] text-white/70">
             SRMCEM proudly hosts the IEEE International Conference under the U.P. Section — showcasing our commitment to global academic and research excellence.

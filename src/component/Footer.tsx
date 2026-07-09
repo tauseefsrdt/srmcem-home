@@ -22,7 +22,7 @@ const Footer = () => {
               <img src={logo} alt="SRMCEM Logo" className="w-full h-full object-contain rounded-full" />
             </div>
             <div>
-              <div className="font-serif font-black text-[17px] text-white leading-tight">Shri Ramswaroop Memorial</div>
+              <div className="font-serif font-black text-[17px] text-white leading-tight uppercase">Shri Ramswaroop Memorial</div>
               <div className="text-[10px]  uppercase text-[#DBC5C5]">College of Engineering &amp; Management</div>
             </div>
           </div>

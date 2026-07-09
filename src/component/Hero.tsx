@@ -19,15 +19,19 @@ const qualifications = [
 ];
 const programsList = [
   "Select Program",
-  "B.Tech",
-  "M.Tech",
-  "MBA",
-  "MCA",
-  "BBA",
-  "BCA",
-  "B.Com (Hons.)",
-  "Polytechnic",
+  "Applied Sciences & Humanities",
+  "Civil Engineering",
+  "Computer Science & Engineering",
+  "Computer Science & Engineering - AI & ML",
+  "Computer Science & Engineering - Data Science",
+  "Computer Science & Engineering - IoT",
+  "Computer Science & Engineering - Cyber Security",
+  "Information Technology",
+  "Electrical Engineering",
+  "Electronics & Communication Engineering",
+  "Mechanical Engineering",
 ];
+
 const states = [
   "Select State",
   "Uttar Pradesh",
@@ -60,7 +64,7 @@ const Hero = () => {
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    const stats = [25, 2500, 250, 100];
+    const stats = [25, 800, 250, 100];
     const duration = 1400; // ms
 
     let started = false;
@@ -141,11 +145,11 @@ const Hero = () => {
               Admissions 2026–27 Now Open
             </div>
             <h1 className="animate-fadeUp [animation-delay:0.15s] font-serif font-black text-[clamp(24px,2.5vw,38px)] leading-[1.12] text-white mb-3">
-           Shape Your Future at the <span className="text-[#ffc107]"> Best AKTU College for BTech </span> in Lucknow
+              Shape Your Future at the <span className="text-[#ffc107]"> Best AKTU College for B.Tech </span> in Lucknow
 
             </h1>
             <h2 className="animate-fadeUp [animation-delay:0.25s] text-[16px] leading-[1.5] text-white/85">
-              Admissions Open 2026-27 for AICTE Approved & AKTU Affiliated Engineering and Management Programs.
+              AICTE Approved & AKTU Affiliated Engineering and Management Programs.
             </h2>
             <div className="mt-4">
               <h2 className="hidden md:inline-block text-sm text-[#ffc107] font-semibold mb-3">
@@ -153,9 +157,9 @@ const Hero = () => {
               </h2>
               <div className="flex gap-x-3">
                 {approvals.map((item) => (
-                  <div className="sm:max-w-[80px]"  key={item.title}>
+                  <div className="sm:max-w-[80px]" key={item.title}>
                     <div
-                     
+
                       className="group   flex-col text-center rounded-sm shadow-md bg-white/95 p-1 flex items-center sm:min-w-[65px]  justify-center h-12 md:h-14"
                     >
                       <img
@@ -172,7 +176,7 @@ const Hero = () => {
                 ))}
               </div>
             </div>
-           
+
 
             <div
               className="animate-fadeUp [animation-delay:0.38s] flex gap-10 items-center mt-5 pt-7 border-t border-white/10 text-white/85 max-[640px]:gap-[18px] max-[640px]:flex-wrap max-lg:justify-center"
@@ -329,14 +333,14 @@ const Hero = () => {
                     />
                     <span>
                       I authorise SRMCEM Group representatives to Call, SMS,
-                      Email or Whatsapp me about the programs offered.
+                      Email or WhatsApp me about the programs offered.
                     </span>
                   </label>
                   <button
                     type="submit"
                     className="mt-1.5 w-full py-[13px] rounded-[10px] bg-[linear-gradient(135deg,#C11E24,#8F171C)] text-white text-sm font-bold  shadow-[0_10px_28px_rgba(193,30,36,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_38px_rgba(193,30,36,0.55)]"
                   >
-                   Apply For Admission
+                    Apply For Admission
                   </button>
                 </form>
               )}

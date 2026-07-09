@@ -20,58 +20,58 @@ import LazyVideo from "./LazyVideo";
 const chapters: {
   icon: IconName;
   title: string;
-  subtitle:string;
+  subtitle: string;
   video: string;
 }[] = [
-  {
-    icon: "cpu",
-    title: "Abhiyukti",
-    subtitle: "The Annual Cultural Fest",
-    video: reels1,
-  },
-  {
-    icon: "radio",
-    title: "Spardha",
-    subtitle: "The Annual Sports Fes",
-    video: reels2,
-  },
-  {
-    icon: "zap",
-    title: "Industrial Visit",
-    subtitle: "Exploring Real-World Applications",
-    video: reels3,
-  },
-  {
-  icon: "battery",
-  title: "Gantavya",
-  subtitle: "Annual Cultural & Technical Fest",
-  video: reels4,
-},
-{
-  icon: "battery",
-  title: "Anvarat",
-  subtitle: "Annual Cultural Festival",
-  video: reels5,
-},
-{
-  icon: "battery",
-  title: "Dadiya Nights",
-  subtitle: "Grand Navratri Celebration",
-  video: reels6,
-},
-{
-  icon: "battery",
-  title: "Diwali Mela",
-  subtitle: "Festival of Lights Celebration",
-  video: reels7,
-},
-{
-  icon: "battery",
-  title: "Xero Night Abhivyakti",
-  subtitle: "Annual Cultural Night & Talent Showcase",
-  video: reels8,
-},
-];
+    {
+      icon: "cpu",
+      title: "Abhiyukti",
+      subtitle: "The Annual Cultural Fest",
+      video: reels1,
+    },
+    {
+      icon: "radio",
+      title: "Spardha",
+      subtitle: "The Annual Sports Fest",
+      video: reels2,
+    },
+    {
+      icon: "zap",
+      title: "Industrial Visit",
+      subtitle: "Exploring Real-World Applications",
+      video: reels3,
+    },
+    {
+      icon: "battery",
+      title: "Gantavya",
+      subtitle: "Annual Cultural & Technical Fest",
+      video: reels4,
+    },
+    {
+      icon: "battery",
+      title: "Anvarat",
+      subtitle: "Annual Cultural Festival",
+      video: reels5,
+    },
+    {
+      icon: "battery",
+      title: "Dadiya Nights",
+      subtitle: "Grand Navratri Celebration",
+      video: reels6,
+    },
+    {
+      icon: "battery",
+      title: "Diwali Mela",
+      subtitle: "Festival of Lights Celebration",
+      video: reels7,
+    },
+    {
+      icon: "battery",
+      title: "Xero Night Abhivyakti",
+      subtitle: "Annual Cultural Night & Talent Showcase",
+      video: reels8,
+    },
+  ];
 
 const ITEMS_PER_PAGE = 4;
 
@@ -158,11 +158,10 @@ const Reels = () => {
             <button
               key={i}
               onClick={() => setStartIndex(i * ITEMS_PER_PAGE)}
-              className={`h-2 w-2 rounded-full transition-all ${
-                i === Math.floor(startIndex / ITEMS_PER_PAGE)
+              className={`h-2 w-2 rounded-full transition-all ${i === Math.floor(startIndex / ITEMS_PER_PAGE)
                   ? "w-6 bg-[#C11E24]"
                   : "bg-slate-300 hover:bg-slate-400"
-              }`}
+                }`}
             />
           ))}
         </div>

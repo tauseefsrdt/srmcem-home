@@ -72,7 +72,7 @@ const ClubCard = ({ club }: { club: Club }) => (
     </div>
     <div className="pl-3 py-2">
       <h3 className="font-bold text-[14px] leading-tight text-navy-dark transition-colors duration-300 group-hover:text-[#C11E24]">{club.name}</h3>
-  
+
     </div>
   </article>
 );
@@ -104,7 +104,7 @@ const Clubs = () => {
         <div className={`${eyebrow} !text-white before:!bg-white`}>Student Life</div>
         <h2 className={`${sectionTitle} !text-white`}>17+ Clubs &amp; Societies <span className="text-[#ffc107]">Find Your Tribe</span></h2>
         <p className={`${sectionDesc} !text-white/85`}>
-          Campus life at SRMCEM is vibrant, inclusive and full of opportunities to explore your interests. With 17+ technical, cultural, sports and professional clubs, students develop leadership, teamwork, creativity and communication skills alongside academics. Whether you're enrolled in BTech CSE (AKTU Affiliated) or another engineering programme, you'll find countless opportunities to participate in hackathons, coding clubs, robotics teams, entrepreneurship cells, music, photography and cultural events.
+          Campus life at SRMCEM is vibrant, inclusive and full of opportunities to explore your interests. With 17+ technical, cultural, sports and professional clubs, students develop leadership, teamwork, creativity and communication skills alongside academics. Whether you're enrolled in B.Tech CSE (AKTU affiliated) or another engineering programme, you'll find countless opportunities to participate in hackathons, coding clubs, robotics teams, entrepreneurship cells, music, photography and cultural events.
         </p>
       </div>
 

@@ -56,7 +56,7 @@ const NavBar = () => {
               className="h-9 w-9 sm:h-11 sm:w-auto object-contain shrink-0"
             />
             <div className="min-w-0 hidden xs:block sm:block">
-              <div className="font-serif text-[12px] sm:text-[14px] lg:text-[15px] font-bold leading-tight text-[#0A1F3D] whitespace-nowrap">
+              <div className="font-serif text-[12px] sm:text-[14px] lg:text-[15px] font-bold leading-tight uppercase text-[#0A1F3D] whitespace-nowrap">
                 Shri Ramswaroop Memorial
               </div>
               <div className="text-[7.5px] sm:text-[9px] font-semibold  uppercase text-[#475467] whitespace-nowrap">
@@ -125,9 +125,8 @@ const NavBar = () => {
 
       {/* ── Mobile Slide-in Panel ───────────────────────────────────────── */}
       <div
-        className={`fixed top-0 right-0 bottom-0 z-[2001] flex flex-col w-[82vw] max-w-[340px] bg-white shadow-[-16px_0_48px_rgba(15,23,42,0.18)] transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
-          isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
+        className={`fixed top-0 right-0 bottom-0 z-[2001] flex flex-col w-[82vw] max-w-[340px] bg-white shadow-[-16px_0_48px_rgba(15,23,42,0.18)] transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+          }`}
       >
         {/* Panel Header */}
         <div className="shrink-0 flex items-center justify-between px-4 py-3.5 bg-[#E6EEF9] border-b border-[rgba(15,47,87,0.1)]">
@@ -159,11 +158,10 @@ const NavBar = () => {
                   {item.name}
                 </span>
                 <span
-                  className={`w-6 h-6 flex items-center justify-center rounded text-[9px] border transition-all duration-200 ${
-                    openAccordion === item.name
-                      ? 'rotate-180 bg-[rgba(242,184,75,0.15)] border-[rgba(242,184,75,0.5)] text-[#D89A2F]'
-                      : 'bg-[#E6EEF9] border-[rgba(15,47,87,0.15)] text-[#475467]'
-                  }`}
+                  className={`w-6 h-6 flex items-center justify-center rounded text-[9px] border transition-all duration-200 ${openAccordion === item.name
+                    ? 'rotate-180 bg-[rgba(242,184,75,0.15)] border-[rgba(242,184,75,0.5)] text-[#D89A2F]'
+                    : 'bg-[#E6EEF9] border-[rgba(15,47,87,0.15)] text-[#475467]'
+                    }`}
                 >
                   ▼
                 </span>

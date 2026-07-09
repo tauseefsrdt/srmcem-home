@@ -4,16 +4,16 @@ import bestPackages from '../assets/Ramswaroop topper.webp';
 import Icon from './Icon';
 
 const minis = [
-  { num: '35% Students',  label: 'Multiple Job Offers' },
+  { num: '35% Students', label: 'Multiple Job Offers' },
   { num: '4.52 LPA', label: 'Average Package' },
-  { num: '100+ Alumni',  label: '₹1 Cr+ CTC' },
+  { num: '100+ Alumni', label: '₹1 Cr+ CTC' },
 ];
 
 const rows = [
-  { num: '100%',  title: 'Placement — CS & IT',        sub: 'Build future-ready skills through coding, AI, live projects and industry-focused learning. As a leading AKTU CSE College and AKTU BTech CSE College in Lucknow, SRMCEM prepares students for top tech careers.', gold: true },
-  { num: '90%',  title: 'Placement — Management',     sub: 'Gain industry exposure through internships, live projects and corporate mentoring. Our career-focused training helps management graduates secure roles in leading companies across diverse sectors. ',    gold: true },
-  { num: '50+',   title: 'Core Engineering Companies', sub: 'Daikin, Torrent Power, Prism Johnson & more',        gold: false },
-  { num: '8119+', title: 'Alumni Network',             sub: 'Placed across TCS, HCL, Wipro, Paytm & beyond',     gold: false },
+  { num: '100%', title: 'Placement in Core Engineering', sub: 'Leading core companies recruit our students for career-ready roles across Civil, Mechanical, Electrical & Electronics Engineering.', gold: true },
+  { num: '90%', title: 'Placement in Management', sub: 'Gain industry exposure through internships, live projects and corporate mentoring. Our career-focused training helps management graduates secure roles in leading companies across diverse sectors. ', gold: true },
+  { num: '50+', title: 'Core Engineering Companies', sub: 'Daikin, Torrent Power, Prism Johnson & more', gold: false },
+  { num: '8119+', title: 'Alumni Network', sub: 'Placed across TCS, HCL, Wipro, Paytm & beyond', gold: false },
 ];
 
 const Placements = () => {
@@ -39,10 +39,10 @@ const Placements = () => {
       <div className="mb-14 reveal relative z-[1]">
         <div className={`${eyebrow} !text-[#ffc107] before:!bg-[#ffc107]`}>Career Success</div>
         <h2 className={`${sectionTitle} text-white`}>
-          2500+ Job Offers.<span className="text-[#ffc107]"> Every Year.</span>
+          800+ Job Offers.<span className="text-[#ffc107]"> Every Year.</span>
         </h2>
         <p className={`${sectionDesc} !mx-0 text-white/90`}>
-         SRMCEM has built a strong reputation as an AKTU placement college by preparing students with technical expertise, industry certifications, internships and dedicated placement training. Our Corporate Resource Centre connects students with leading recruiters across IT, Core Engineering, Management and emerging technology sectors, helping graduates secure multiple job offers and rewarding career opportunities. For students looking for an Affordable engineering college in Lucknow with excellent placement support, SRMCEM offers the perfect blend of academics and industry exposure.
+          SRMCEM has built a strong reputation as an AKTU placement college by preparing students with technical expertise, industry certifications, internships and dedicated placement training. Our Corporate Resource Centre connects students with leading recruiters across IT, Core Engineering, Management and emerging technology sectors, helping graduates secure multiple job offers and rewarding career opportunities. For students looking for an affordable engineering college in Lucknow with excellent placement support, SRMCEM offers the perfect blend of academics and industry exposure.
         </p>
       </div>
 
@@ -102,7 +102,7 @@ const Placements = () => {
           </div>
 
           {/* Quote block */}
-         
+
         </div>
 
         {/* RIGHT — Mini stats + row stats + CTA */}

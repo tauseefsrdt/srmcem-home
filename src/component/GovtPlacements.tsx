@@ -56,30 +56,30 @@ const cells: Cell[] = [
       },
     ],
   },
-  {
-    title: "Distinguished IAS Officers",
-    badge: "I.A.S",
-    people: [
-      {
-        name: "Disha Srivastava",
-        role: "IAS",
-        avatarId: 47,
-        photo: "/assets/govt-sector/disha-srivastava.jpg",
-      },
-    ],
-  },
-  {
-    title: "Contributing to India's Space Mission",
-    badge: "ISRO",
-    people: [
-      {
-        name: "Abhilash Ojha",
-        role: "ISRO",
-        avatarId: 52,
-        photo: "/assets/govt-sector/abhilash-ojha.jpg",
-      },
-    ],
-  },
+  // {
+  //   title: "Distinguished IAS Officers",
+  //   badge: "I.A.S",
+  //   people: [
+  //     {
+  //       name: "Disha Srivastava",
+  //       role: "IAS",
+  //       avatarId: 47,
+  //       photo: "/assets/govt-sector/disha-srivastava.jpg",
+  //     },
+  //   ],
+  // },
+  // {
+  //   title: "Contributing to India's Space Mission",
+  //   badge: "ISRO",
+  //   people: [
+  //     {
+  //       name: "Abhilash Ojha",
+  //       role: "ISRO",
+  //       avatarId: 52,
+  //       photo: "/assets/govt-sector/abhilash-ojha.jpg",
+  //     },
+  //   ],
+  // },
   // {
   //   title: "Leading India's Tax Administration",
   //   badge: "IRS",
@@ -184,17 +184,16 @@ const GovtPlacements = () => {
           Government Sector
         </div>
         <h2 className="font-serif font-black text-[clamp(26px,2.2vw,36px)] leading-[1.1]  text-[#0A1F3D]">
-          Proudly Serving The <span className="text-[#C11E24]">Nation</span>
+          Proudly Serving the <span className="text-[#C11E24]">Nation</span>
         </h2>
         <p className="mt-4 text-base leading-[1.85] text-[#5a7a99]">
-          From IAS to ISRO — SRMCEM alumni serve at the highest levels of
-          India's government and public sector.
+          From IAS to ISRO, SRMCEM alumni are serving across India's government and public sector.
         </p>
       </div>
 
       {/* ── Cards ── */}
       <div className="reveal relative z-10">
-        <NavBtn
+        {/* <NavBtn
           dir="prev"
           disabled={start === 0}
           onClick={() => setStart((s) => Math.max(0, s - 1))}
@@ -205,7 +204,7 @@ const GovtPlacements = () => {
           onClick={() =>
             setStart((s) => Math.min(cells.length - VISIBLE, s + 1))
           }
-        />
+        /> */}
 
         <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">
           {visible.map((c, i) => {
@@ -240,12 +239,12 @@ const GovtPlacements = () => {
                     {/* Soft accent glow behind avatar */}
 
                     <div className="relative w-full h-[250px] rounded-t-full overflow-hidden">
-                      <div className={`absolute w-full h-full ${i%2==0 ? 'bg-[#C11E24]' : 'bg-[#8F171C]'} rounded-t-full`}></div>
+                      <div className={`absolute w-full h-full ${i % 2 == 0 ? 'bg-[#C11E24]' : 'bg-[#8F171C]'} rounded-t-full`}></div>
                       <img
                         src={src(featured)}
                         alt={featured.name}
                         loading="lazy"
-                        className="w-full mx-auto max-w-[90%] relative pt-6 z-50  object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                        className="w-full mx-auto max-w-[90%] h-[370px] relative pt-6 z-50  object-cover object-top transition-transform duration-500 group-hover:scale-105"
                         onError={(e) => {
                           (e.currentTarget as HTMLImageElement).src = fallback(
                             featured.avatarId,
@@ -263,7 +262,7 @@ const GovtPlacements = () => {
                   </p>
                 </div>
 
-               
+
               </article>
             );
           })}

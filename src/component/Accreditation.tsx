@@ -10,11 +10,11 @@ export const approvals = [
     image: "/assets/nba-accredited-PLq4iGgv-compressed.webp",
   },
   {
-    title: "Affiliated By AKTU",
+    title: "Affiliated To AKTU",
     image: "/assets/aktu-affiliated-C4ZSXhhj-compressed.webp",
   },
   {
-    title: "Affiliated By University Of Lucknow",
+    title: "Affiliated To University Of Lucknow",
     image: "/assets/lu-affiliated-O317SHjQ-compressed.webp",
   },
 ];

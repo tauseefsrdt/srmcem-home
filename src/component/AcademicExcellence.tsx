@@ -87,7 +87,7 @@ const toppers = [
     name: "Ahana Dwivedi",
     branch: "B.Tech (EE)",
     avatarId: 47,
-    year: "2006",
+    year: "2026",
     img: upsc11
   },
   {
@@ -97,7 +97,7 @@ const toppers = [
     name: "Riya Sen",
     branch: "B.Tech (CE)",
     avatarId: 47,
-    year: "2006",
+    year: "2026",
     img: upsc22
   },
 
@@ -193,7 +193,7 @@ const AcademicExcellence = () => (
     <div className="relative">
       {/* ── Header ── */}
       <div className="mb-7">
-        <div className={`${eyebrow} !text-[#C11E24] before:!bg-[#C11E24]`}>AKTU University Rankings</div>
+        <div className={`${eyebrow} !text-[#C11E24] before:!bg-[#C11E24]`}>MERIT & ACHIEVEMENTS</div>
         <h2 className="font-serif font-black text-[clamp(24px,2.4vw,34px)] leading-[1.1]  ">
           Our Toppers,{" "}
           <span className="text-[#C11E24]">
@@ -201,7 +201,7 @@ const AcademicExcellence = () => (
           </span>
         </h2>
         <p className={`${sectionDesc} `}>
-          At SRMCEM, academic excellence is celebrated with pride. As one of the top AKTU engineering colleges in Lucknow, our students consistently secure University Gold, Silver and Bronze Medals along with top merit positions in AKTU examinations. Following the AKTU syllabus & semester pattern with strong faculty mentoring, industry-focused learning and continuous academic support, students achieve outstanding university rankings year after year. Their success reflects our commitment to providing quality education for students seeking AKTU BTech admission and building successful engineering careers.
+          At SRMCEM, academic excellence is celebrated with pride. As one of the top AKTU engineering colleges in Lucknow, our students consistently secure University Gold, Silver and Bronze Medals along with top merit positions in AKTU examinations. Following the AKTU syllabus & semester pattern with strong faculty mentoring, industry-focused learning and continuous academic support, students achieve outstanding university rankings year after year. Their success reflects our commitment to providing quality education for students seeking AKTU B.Tech admission and building successful engineering careers.
         </p>
       </div>
 
@@ -292,7 +292,7 @@ const AcademicExcellence = () => (
                     <div className="text-[11px] text-[#4A6080] mt-0.5">
                       {t.branch} <span className="text-[11px] text-[#C11E24]"> {t.year}</span>
                     </div>
-                    
+
                   </div>
                 </div>
               </div>
