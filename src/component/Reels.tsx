@@ -106,7 +106,7 @@ const Reels = () => {
         <button
           onClick={prev}
           disabled={!canPrev}
-          className="absolute -left-5 top-1/2 z-10 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md border border-slate-200 transition hover:bg-[#C11E24] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
+          className="absolute -left-5 top-1/2 z-10 -translate-y-1/2 hidden md:flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md border border-slate-200 transition hover:bg-[#C11E24] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -116,7 +116,7 @@ const Reels = () => {
         <button
           onClick={next}
           disabled={!canNext}
-          className="absolute -right-5 top-1/2 z-10 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md border border-slate-200 transition hover:bg-[#C11E24] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
+          className="absolute -right-5 top-1/2 z-10 -translate-y-1/2 hidden md:flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md border border-slate-200 transition hover:bg-[#C11E24] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
@@ -124,7 +124,7 @@ const Reels = () => {
         </button>
 
         {/* Cards */}
-        <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 md:gap-6 grid-cols-2 md:grid-cols-4">
           {visible.map((chapter, index) => (
             <article
               key={startIndex + index}

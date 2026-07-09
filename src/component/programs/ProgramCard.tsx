@@ -70,7 +70,7 @@ const ArrowBtn: React.FC<{ dir: 'prev' | 'next'; disabled: boolean; onClick: () 
     onClick={onClick}
     disabled={disabled}
     aria-label={dir === 'prev' ? 'Previous' : 'Next'}
-    className={`absolute top-1/2 -translate-y-1/2 z-10 w-9 h-9 flex items-center justify-center rounded-full border bg-white shadow-sm transition-all duration-200
+    className={`hidden sm:flex absolute top-1/2 -translate-y-1/2 z-10 w-9 h-9 items-center justify-center rounded-full border bg-white shadow-sm transition-all duration-200
       ${dir === 'prev' ? '-left-4' : '-right-4'}
       ${disabled
         ? 'border-gray-200 text-gray-300 cursor-not-allowed'
@@ -110,7 +110,7 @@ const ProgramGrid: React.FC<{ courses: Course[]; images?: string[] }> = ({ cours
 
   if (courses.length <= 5) {
     return (
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 max-[700px]:gap-4 w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 max-[700px]:gap-4 w-full">
         {courses.map((course) => (
           <ProgramCard key={course.id} course={course} image={images?.[course.id]} />
         ))}

@@ -102,7 +102,7 @@ const NavBar = () => {
             </a>
             {/* Hamburger — visible below lg */}
             <button
-              className="lg:hidden flex flex-col justify-center gap-[5px] w-9 h-9 p-1 rounded-md hover:bg-[rgba(15,47,87,0.06)] transition-colors duration-150"
+              className="lg:hidden flex flex-col justify-center gap-[5px] w-10 h-10 p-2 rounded-md hover:bg-[rgba(15,47,87,0.06)] transition-colors duration-150"
               aria-label="Open navigation menu"
               onClick={() => setIsMobileMenuOpen(true)}
             >
@@ -138,7 +138,7 @@ const NavBar = () => {
             </div>
           </div>
           <button
-            className="w-8 h-8 flex items-center justify-center rounded-lg border border-[rgba(15,47,87,0.18)] bg-white text-[#0A1F3D] text-lg leading-none hover:bg-[#0F2F57] hover:text-white hover:border-[#0F2F57] transition-colors duration-150"
+            className="w-10 h-10 flex items-center justify-center rounded-lg border border-[rgba(15,47,87,0.18)] bg-white text-[#0A1F3D] text-xl leading-none hover:bg-[#0F2F57] hover:text-white hover:border-[#0F2F57] transition-colors duration-150"
             aria-label="Close menu"
             onClick={() => setIsMobileMenuOpen(false)}
           >

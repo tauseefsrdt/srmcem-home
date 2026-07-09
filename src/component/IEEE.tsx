@@ -53,7 +53,7 @@ const IEEE = () => {
       </div>
 
       {/* IEEE Conference highlight */}
-      <div className="mt-8 reveal flex items-start gap-5 rounded-lg bg-[linear-gradient(135deg,#C11E24,#8F171C)] border-l-4 border-[#DBC5C5] px-8 py-6">
+      <div className="mt-8 reveal flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4 sm:gap-5 rounded-lg bg-[linear-gradient(135deg,#C11E24,#8F171C)] border-l-4 border-[#DBC5C5] px-8 py-6">
         <div className="flex-shrink-0 w-12 h-12 grid place-items-center rounded-xl bg-[#C11E24]/20 text-[#DBC5C5]">
           <Icon name="globe" className="w-6 h-6" />
         </div>
