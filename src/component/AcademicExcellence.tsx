@@ -101,29 +101,28 @@ const toppers = [
     img: upsc22
   },
 
+  // {
+  //   position: "1st",
+  //   rank: 1,
+  //   label: "1st · Position",
+  //   name: "Anjali Raj",
+  //   branch: "B.Tech (EE)",
+  //   avatarId: 47,
+  //   year: "",
+  //   img: upsc1
+  // },
 
 
-
-  {
-    position: "1st",
-    rank: 1,
-    label: "1st · Position",
-    name: "Anjali Raj",
-    branch: "B.Tech (EE)",
-    avatarId: 47,
-    year: "",
-    img: upsc1
-  },
-  {
-    position: "2nd",
-    rank: 2,
-    label: "2nd · Position",
-    name: "Nimish",
-    branch: "B.Tech (CE)",
-    avatarId: 11,
-    year: "",
-    img: upsc2
-  },
+  // {
+  //   position: "2nd",
+  //   rank: 2,
+  //   label: "2nd · Position",
+  //   name: "Nimish",
+  //   branch: "B.Tech (CE)",
+  //   avatarId: 11,
+  //   year: "",
+  //   img: upsc2
+  // },
   {
     position: "2nd",
     rank: 2,
@@ -132,18 +131,18 @@ const toppers = [
     branch: "B.Tech (IT)",
     avatarId: 26,
     year: "",
-    img: upsc3
+    img: upsc2
   },
-  {
-    position: "3rd",
-    rank: 3,
-    label: "3rd · Position",
-    name: "Akshat Rastogi",
-    branch: "B.Tech (ME)",
-    avatarId: 3,
-    year: "",
-    img: upsc4
-  },
+  // {
+  //   position: "3rd",
+  //   rank: 3,
+  //   label: "3rd · Position",
+  //   name: "Akshat Rastogi",
+  //   branch: "B.Tech (ME)",
+  //   avatarId: 3,
+  //   year: "",
+  //   img: upsc4
+  // },
 ];
 
 const rankConfig: Record<string, {

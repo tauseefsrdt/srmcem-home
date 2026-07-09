@@ -2,6 +2,7 @@ import React from 'react';
 import SlickSlider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
+import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import {
   section,
   eyebrow,
@@ -77,10 +78,29 @@ const ClubCard = ({ club }: { club: Club }) => (
   </article>
 );
 
+interface ArrowProps {
+  onClick?: React.MouseEventHandler<HTMLDivElement>;
+}
+
+const arrowBase =
+  'absolute top-[calc(50%-20px)] w-9 h-9 transform -translate-y-1/2 z-10 cursor-pointer grid place-items-center rounded-full text-[#C11E24] bg-white border border-navy-mid/30 shadow-card transition-all duration-300 hover:text-white hover:bg-[#C11E24] hover:border-[#C11E24] hover:shadow-soft';
+
+const NextArrow: React.FC<ArrowProps> = ({ onClick }) => (
+  <div className={`${arrowBase} -right-2`} onClick={onClick}>
+    <FaChevronRight />
+  </div>
+);
+
+const PrevArrow: React.FC<ArrowProps> = ({ onClick }) => (
+  <div className={`${arrowBase} -left-2`} onClick={onClick}>
+    <FaChevronLeft />
+  </div>
+);
+
 const Clubs = () => {
   const settings = {
     dots: true,
-    arrows: false,
+    arrows: true,
     infinite: true,
     speed: 600,
     autoplay: true,
@@ -88,6 +108,8 @@ const Clubs = () => {
     slidesToShow: 4,
     slidesToScroll: 1,
     pauseOnHover: true,
+    nextArrow: <NextArrow />,
+    prevArrow: <PrevArrow />,
     responsive: [
       { breakpoint: 1200, settings: { slidesToShow: 3 } },
       { breakpoint: 900, settings: { slidesToShow: 2 } },
