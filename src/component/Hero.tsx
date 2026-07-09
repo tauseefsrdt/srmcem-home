@@ -340,7 +340,7 @@ const Hero = () => {
                     type="submit"
                     className="mt-1.5 w-full py-[13px] rounded-[10px] bg-[linear-gradient(135deg,#C11E24,#8F171C)] text-white text-sm font-bold  shadow-[0_10px_28px_rgba(193,30,36,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_38px_rgba(193,30,36,0.55)]"
                   >
-                    Apply For Admission
+                    Enquire Now
                   </button>
                 </form>
               )}
