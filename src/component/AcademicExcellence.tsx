@@ -1,4 +1,4 @@
-import type { MouseEventHandler } from "react";
+import { useEffect, useState, type MouseEventHandler } from "react";
 import SlickSlider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -181,128 +181,140 @@ const rankConfig: Record<string, {
 
 const medalEmoji: Record<string, string> = { "1st": "🥇", "2nd": "🥈", "3rd": "🥉" };
 
-const AcademicExcellence = () => (
-  <section className=" bg-gradient-to-r from-white via-[#dcc7c7] to-white overflow-hidden">
-    <div
-      className="relative py-8 lg:py-12 px-5 max-w-container mx-auto "
-      aria-label="Academic excellence"
-    >
-      <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 w-[360px] h-[360px] rounded-full bg-[radial-gradient(ellipse,rgba(255,255,255,0.10)_0%,transparent_70%)]" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-16 -left-16 w-[300px] h-[300px] rounded-full bg-[radial-gradient(ellipse,rgba(255,255,255,0.06)_0%,transparent_70%)]" />
+const AcademicExcellence = () => {
+  const [slidesToShow, setSlidesToShow] = useState(4);
 
-      <div className="relative">
-        {/* ── Header ── */}
-        <div className="mb-7">
-          <div className={`${eyebrow} !text-[#C11E24] before:!bg-[#C11E24]`}>MERIT & ACHIEVEMENTS</div>
-          <h2 className="font-serif font-black text-[clamp(24px,2.4vw,34px)] leading-[1.1]  ">
-            Our Toppers,{" "}
-            <span className="text-[#C11E24]">
-              Our Pride
-            </span>
-          </h2>
-          <p className={`${sectionDesc} `}>
-            At SRMCEM, academic excellence is celebrated with pride. As one of the top AKTU engineering colleges in Lucknow, our students consistently secure University Gold, Silver and Bronze Medals along with top merit positions in AKTU examinations. Following the AKTU syllabus & semester pattern with strong faculty mentoring, industry-focused learning and continuous academic support, students achieve outstanding university rankings year after year. Their success reflects our commitment to providing quality education for students seeking AKTU B.Tech admission and building successful engineering careers.
-          </p>
-        </div>
+  useEffect(() => {
+    const getSlides = () => (window.matchMedia('(max-width: 640px)').matches ? 1 : 4);
+    setSlidesToShow(getSlides());
+    const media = window.matchMedia('(max-width: 640px)');
+    const listener = (event: MediaQueryListEvent) => setSlidesToShow(event.matches ? 1 : 4);
+    media.addEventListener('change', listener);
+    return () => media.removeEventListener('change', listener);
+  }, []);
 
-        {/* ── Stats row — horizontal cards ── */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
-          {stats.map((s) => (
-            <div
-              key={s.label}
-              className={`group relative flex items-center gap-3 px-4 py-4 rounded-xl bg-gradient-to-br ${s.bg} border ${s.border} ${s.shadow} transition-all duration-300 hover:-translate-y-1 overflow-hidden`}
-            >
-              <div aria-hidden className={`absolute inset-0 pointer-events-none ${s.glow}`} />
-              <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.9),transparent)]" />
+  return (
+    <section className=" bg-gradient-to-r from-white via-[#dcc7c7] to-white overflow-hidden">
+      <div
+        className="relative py-8 lg:py-12 px-5 max-w-container mx-auto "
+        aria-label="Academic excellence"
+      >
+        <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 w-[360px] h-[360px] rounded-full bg-[radial-gradient(ellipse,rgba(255,255,255,0.10)_0%,transparent_70%)]" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-16 -left-16 w-[300px] h-[300px] rounded-full bg-[radial-gradient(ellipse,rgba(255,255,255,0.06)_0%,transparent_70%)]" />
 
-              {/* Icon */}
-              <div className="shrink-0 w-10 h-10 rounded-xl bg-white/80 shadow-sm border border-white/90 flex items-center justify-center text-[18px] leading-none select-none">
-                {s.emoji}
-              </div>
-
-              {/* Number + label */}
-              <div className="min-w-0">
-                <div
-                  className="font-serif font-black text-[clamp(26px,3vw,36px)] leading-none t"
-                  style={{ color: s.accent }}
-                >
-                  {s.num}
-                </div>
-                <div className="mt-0.5 text-[11px] font-semibold text-[#3A536B] leading-tight">
-                  {s.label}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* ── Divider ── */}
-        <div className="flex items-center gap-3 mb-5">
-          <div className="flex-1 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.3))]" />
-          <div className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/80 border border-[rgba(15,47,87,0.10)] shadow-sm">
-            <span className="text-[11px]">🏅</span>
-            <span className="text-[16px] font-bold  uppercase text-[#1B4C7F]">AKTU Toppers</span>
-            <span className="text-[11px]">🏅</span>
+        <div className="relative">
+          {/* ── Header ── */}
+          <div className="mb-7">
+            <div className={`${eyebrow} !text-[#C11E24] before:!bg-[#C11E24]`}>MERIT & ACHIEVEMENTS</div>
+            <h2 className="font-serif font-black text-[clamp(24px,2.4vw,34px)] leading-[1.1]  ">
+              Our Toppers,{" "}
+              <span className="text-[#C11E24]">
+                Our Pride
+              </span>
+            </h2>
+            <p className={`${sectionDesc} `}>
+              At SRMCEM, academic excellence is celebrated with pride. As one of the top AKTU engineering colleges in Lucknow, our students consistently secure University Gold, Silver and Bronze Medals along with top merit positions in AKTU examinations. Following the AKTU syllabus & semester pattern with strong faculty mentoring, industry-focused learning and continuous academic support, students achieve outstanding university rankings year after year. Their success reflects our commitment to providing quality education for students seeking AKTU B.Tech admission and building successful engineering careers.
+            </p>
           </div>
-          <div className="flex-1 h-px bg-[linear-gradient(90deg,rgba(255,255,255,0.3),transparent)]" />
-        </div>
 
-        {/* ── Toppers row — slider with arrows (arrows only show when > 4 toppers) ── */}
-        <div className="mt-4 px-1 xl:px-8 [&_.slick-track]:flex [&_.slick-slide]:h-auto [&_.slick-slide>div]:h-full">
-          <Slider
-            infinite={toppers.length > 4}
-            speed={500}
-            slidesToShow={4}
-            slidesToScroll={1}
-            arrows={toppers.length > 4}
-            nextArrow={<TopperNextArrow />}
-            prevArrow={<TopperPrevArrow />}
-            responsive={[
-              { breakpoint: 1024, settings: { slidesToShow: 2 } },
-              { breakpoint: 640, settings: { slidesToShow: 1 } },
-            ]}
-          >
-            {toppers.map((t, i) => {
-              const rc = rankConfig[t.position];
-              return (
-                <div key={i} className="px-2 pt-20">
+          {/* ── Stats row — horizontal cards ── */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+            {stats.map((s) => (
+              <div
+                key={s.label}
+                className={`group relative flex items-center gap-3 px-4 py-4 rounded-xl bg-gradient-to-br ${s.bg} border ${s.border} ${s.shadow} transition-all duration-300 hover:-translate-y-1 overflow-hidden`}
+              >
+                <div aria-hidden className={`absolute inset-0 pointer-events-none ${s.glow}`} />
+                <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.9),transparent)]" />
+
+                {/* Icon */}
+                <div className="shrink-0 w-10 h-10 rounded-xl bg-white/80 shadow-sm border border-white/90 flex items-center justify-center text-[18px] leading-none select-none">
+                  {s.emoji}
+                </div>
+
+                {/* Number + label */}
+                <div className="min-w-0">
                   <div
-                    className={`group relative overflow-visible flex items-center gap-4 pl-24 pr-4 py-6 rounded-2xl border ${rc.cardBg} ${rc.cardBorder} ${rc.glow} transition-all duration-300 hover:-translate-y-1`}
+                    className="font-serif font-black text-[clamp(26px,3vw,36px)] leading-none t"
+                    style={{ color: s.accent }}
                   >
-                    {/* Image */}
-                    <img
-                      src={t.img}
-                      alt={t.name}
-                      className="absolute bottom-0 left-1 w-32 h-auto object-contain z-10"
-                      loading="lazy"
-                    />
-
-                    {/* Info */}
-                    <div className="ml-10">
-                      <div
-                        className={`inline-flex items-center font-bold text-[12px] text-[#C11E24]  uppercase rounded-full mb-1 `}
-                      >
-                        {t.label}
-                      </div>
-
-                      <div className="font-semibold text-[14px] leading-tight text-[#0A1F3D]">
-                        {t.name}
-                      </div>
-
-                      <div className="text-[11px] text-[#4A6080] mt-0.5">
-                        {t.branch} <span className="text-[11px] text-[#C11E24]"> {t.year}</span>
-                      </div>
-
-                    </div>
+                    {s.num}
+                  </div>
+                  <div className="mt-0.5 text-[11px] font-semibold text-[#3A536B] leading-tight">
+                    {s.label}
                   </div>
                 </div>
-              );
-            })}
-          </Slider>
+              </div>
+            ))}
+          </div>
+
+          {/* ── Divider ── */}
+          <div className="flex items-center gap-3 mb-5">
+            <div className="flex-1 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.3))]" />
+            <div className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/80 border border-[rgba(15,47,87,0.10)] shadow-sm">
+              <span className="text-[11px]">🏅</span>
+              <span className="text-[16px] font-bold  uppercase text-[#1B4C7F]">AKTU Toppers</span>
+              <span className="text-[11px]">🏅</span>
+            </div>
+            <div className="flex-1 h-px bg-[linear-gradient(90deg,rgba(255,255,255,0.3),transparent)]" />
+          </div>
+
+          {/* ── Toppers row — slider with arrows (arrows only show when > 4 toppers) ── */}
+          <div className="mt-4 px-1 xl:px-8 [&_.slick-track]:flex [&_.slick-slide]:h-auto [&_.slick-slide>div]:h-full">
+            <Slider
+              infinite={toppers.length > 4}
+              speed={500}
+              slidesToShow={slidesToShow}
+              slidesToScroll={1}
+              arrows={toppers.length > 4}
+              nextArrow={<TopperNextArrow />}
+              prevArrow={<TopperPrevArrow />}
+              responsive={[
+                { breakpoint: 1024, settings: { slidesToShow: 2 } },
+                { breakpoint: 640, settings: { slidesToShow: 1 } },
+              ]}
+            >
+              {toppers.map((t, i) => {
+                const rc = rankConfig[t.position];
+                return (
+                  <div key={i} className="px-2 pt-20">
+                    <div
+                      className={`group relative overflow-visible flex items-center gap-4 pl-24 pr-4 py-6 rounded-2xl border ${rc.cardBg} ${rc.cardBorder} ${rc.glow} transition-all duration-300 hover:-translate-y-1`}
+                    >
+                      {/* Image */}
+                      <img
+                        src={t.img}
+                        alt={t.name}
+                        className="absolute bottom-0 left-1 w-32 h-auto object-contain z-10"
+                        loading="lazy"
+                      />
+
+                      {/* Info */}
+                      <div className="ml-10">
+                        <div
+                          className={`inline-flex items-center font-bold text-[12px] text-[#C11E24]  uppercase rounded-full mb-1 `}
+                        >
+                          {t.label}
+                        </div>
+
+                        <div className="font-semibold text-[14px] leading-tight text-[#0A1F3D]">
+                          {t.name}
+                        </div>
+
+                        <div className="text-[11px] text-[#4A6080] mt-0.5">
+                          {t.branch} <span className="text-[11px] text-[#C11E24]"> {t.year}</span>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </Slider>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-);
-
+    </section>
+  );
+}
 export default AcademicExcellence;
