@@ -73,18 +73,32 @@ interface ArrowProps {
   className?: string;
   style?: React.CSSProperties;
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
-  direction: 'prev' | 'next';
 }
 
-const SlickArrow: React.FC<ArrowProps> = ({ className, style, onClick, direction }) => (
+const arrowBase =
+  '!absolute !top-1/2 -!translate-y-1/2 !z-10 !grid !h-9 !w-9 !place-items-center rounded-full !border !border-[#C11E24] !bg-white !text-[#C11E24] shadow-[0_8px_18px_rgba(0,0,0,0.08)] transition duration-200 hover:bg-[#C11E24] !hover:text-white focus:outline-none';
+
+const NextArrow: React.FC<ArrowProps> = ({ className = '', style, onClick }) => (
   <button
     type="button"
-    className={`${className} !block w-9 h-9 rounded-full bg-white border border-gray-200 shadow-sm grid place-items-center text-[#C11E24] transition-all duration-200 hover:bg-[#C11E24] hover:text-white hover:border-[#C11E24]`}
-    style={{ ...style, display: 'grid' }}
+    className={`${arrowBase} right-3 ${className}`}
+    style={style}
     onClick={onClick}
-    aria-label={direction === 'prev' ? 'Previous' : 'Next'}
+    aria-label="Next slide"
   >
-    {direction === 'prev' ? <FaChevronLeft /> : <FaChevronRight />}
+    <FaChevronRight className="text-lg" />
+  </button>
+);
+
+const PrevArrow: React.FC<ArrowProps> = ({ className = '', style, onClick }) => (
+  <button
+    type="button"
+    className={`${arrowBase} left-3 ${className}`}
+    style={style}
+    onClick={onClick}
+    aria-label="Previous slide"
+  >
+    <FaChevronLeft className="text-lg" />
   </button>
 );
 
@@ -108,8 +122,8 @@ const ProgramGrid: React.FC<{ courses: Course[]; images?: string[] }> = ({ cours
     slidesToShow: 4,
     slidesToScroll: 1,
     arrows: true,
-    nextArrow: <SlickArrow direction="next" />,
-    prevArrow: <SlickArrow direction="prev" />,
+    nextArrow: <NextArrow />,
+    prevArrow: <PrevArrow />,
     autoplay: true,
     autoplaySpeed: 4500,
     responsive: [
@@ -129,7 +143,7 @@ const ProgramGrid: React.FC<{ courses: Course[]; images?: string[] }> = ({ cours
   };
 
   return (
-    <div className="relative w-full px-0 sm:px-5">
+    <div className="relative w-full h-full px-0 sm:px-5 reveal [&_.slick-track]:flex [&_.slick-slide]:h-full [&_.slick-slide>div]:h-full">
       <Slider {...sliderSettings}>
         {courses.map((course) => (
           <div key={course.id} className="h-full px-2 pb-4">

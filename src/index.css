@@ -63,8 +63,15 @@
 
   /* Aurora keyframes live here too (CSS-driven backdrop, not a utility). */
   @keyframes aurora {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-    50% { transform: translate3d(2%, 1.5%, 0) scale(1.06); }
+
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+      transform: translate3d(2%, 1.5%, 0) scale(1.06);
+    }
   }
 
   ::selection {
@@ -116,6 +123,7 @@
   opacity: 1 !important;
   font-size: 9px !important;
 }
+
 .slick-dots li.slick-active button:before {
   color: #ffc107 !important;
   opacity: 1 !important;
@@ -128,17 +136,21 @@
   width: 11px;
   height: 11px;
 }
+
 ::-webkit-scrollbar-track {
   background: #e6eef9;
 }
+
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #1b4c7f, #0f2f57);
   border: 2px solid #e6eef9;
   border-radius: 999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, #ffb703, #d89a2f);
 }
+
 html {
   scrollbar-color: #1b4c7f #e6eef9;
 }
@@ -147,7 +159,8 @@ html {
   opacity: 0;
   transform: translateY(30px);
 }
-.image-shadow{
+
+.image-shadow {
   box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
 }
 
@@ -155,8 +168,21 @@ html {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+.slick-prev:before,
+.slick-next:before {
+  font-family: 'slick';
+  font-size: 20px;
+  line-height: 1;
+  opacity: .75;
+  color: white;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: none !important;
 }
 
 /* CSR carousel: slanted interlocking panels — the cut is set per-panel via the
@@ -169,11 +195,13 @@ html {
   clip-path: var(--csr-clip);
   width: calc(25% + 21px);
 }
+
 @media (max-width: 900px) {
   .csr-panel {
     width: calc(50% + 21px);
   }
 }
+
 @media (max-width: 560px) {
   .csr-panel {
     width: 100%;
@@ -183,6 +211,7 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
