@@ -169,7 +169,7 @@ const Hero = () => {
                         className=" max-w-[42px]  w-full rounded-full "
                       />
                     </div>
-                    <h3 className="text-[10px] mt-2 text-center font-bold uppercase text-white">
+                    <h3 className="text-[10px] mt-2 text-center font-bold uppercase max-w-[100px] sm:max-w-none text-white">
                       {item.title}
                     </h3>
                   </div>
@@ -179,19 +179,19 @@ const Hero = () => {
 
 
             <div
-              className="animate-fadeUp [animation-delay:0.38s] flex gap-10 items-center mt-5 pt-7 border-t border-white/10 text-white/85 max-[640px]:gap-[18px] max-[640px]:flex-wrap max-lg:justify-center"
+              className="w-full animate-fadeUp [animation-delay:0.38s] flex sm:gap-10 items-center mt-5 pt-7 border-t border-white/10 text-white/85 max-[640px]:gap-[18px] max-[640px]:flex-wrap justify-between  sm:justify-start "
               ref={statsRef}
             >
               {heroStats.map((s) => (
                 <div
-                  className="flex flex-col items-start max-lg:items-center"
+                  className=" flex flex-col justify-between sm:items-start max-lg:items-center"
                   key={s.label}
                 >
                   <div className="font-serif font-black text-[28px] text-white/90 leading-none [text-shadow:0_6px_18px_rgba(7,22,46,0.6)] max-[640px]:text-[22px]">
                     {counts[s.idx].toLocaleString()}
                     {s.suffix}
                   </div>
-                  <div className="mt-1.5 text-xs text-white/90 normal-case">
+                  <div className="mt-1.5 text-[10px] sm:text-xs text-white/90 max-w-[60px] sm:max-w-none normal-case">
                     {s.label}
                   </div>
                 </div>
@@ -229,7 +229,7 @@ const Hero = () => {
                 </div>
               ) : (
                 <form
-                  className="px-6 py-5 flex flex-col gap-3"
+                  className="px-3 sm:px-6 py-5 flex flex-col gap-3"
                   onSubmit={(e) => {
                     e.preventDefault();
                     setSubmitted(true);

@@ -75,8 +75,8 @@ const News = () => {
                 <Icon name="calendar" className="w-4 h-4 text-[#DBC5C5]" /> {featured.date}
               </div>
             </div>
-            <div className="p-8 flex flex-col flex-1">
-              <h3 className="font-serif font-bold text-[24px] leading-[1.3] text-ink mb-3">{featured.title}</h3>
+            <div className="p-4 sm:p-8 flex flex-col flex-1">
+              <h3 className="font-serif font-bold text-lg sm:text-[24px] leading-[1.3] text-ink mb-3">{featured.title}</h3>
               <p className="text-[14px] leading-[1.65] text-brand-gray mb-6 line-clamp-3">{featured.description}</p>
               <a href="#" className={`${linkArrow} mt-auto`}>Read More →</a>
             </div>

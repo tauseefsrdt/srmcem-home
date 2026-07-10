@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { section, eyebrow, sectionTitle, sectionDesc } from '../utils/tw';
 import bestPackages from '../assets/Ramswaroop topper.webp';
 import Icon from './Icon';
@@ -11,24 +11,51 @@ const minis = [
 
 const rows = [
   { num: '100%', title: 'Placement in Core Engineering', sub: 'Leading core companies recruit our students for career-ready roles across Civil, Mechanical, Electrical & Electronics Engineering.', gold: true },
-  { num: '90%', title: 'Placement in Management', sub: 'Gain industry exposure through internships, live projects and corporate mentoring. Our career-focused training helps management graduates secure roles in leading companies across diverse sectors. ', gold: true },
+  { num: '90%', title: 'Placement in Management', sub: 'Gain industry exposure through internships, live projects and corporate mentoring. Our career-focused training helps management graduates secure roles in leading companies across diverse sectors.', gold: true },
   { num: '50+', title: 'Core Engineering Companies', sub: 'Daikin, Torrent Power, Prism Johnson & more', gold: false },
   { num: '8119+', title: 'Alumni Network', sub: 'Placed across TCS, HCL, Wipro, Paytm & beyond', gold: false },
 ];
 
 const Placements = () => {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [expandedItems, setExpandedItems] = useState({});
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Check screen size
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  const toggleReadMore = (index) => {
+    setExpandedItems(prev => ({
+      ...prev,
+      [index]: !prev[index]
+    }));
+  };
+
+  // Truncate text to first line (approximately 50 characters)
+  const getTruncatedText = (text) => {
+    if (!isMobile) return text;
+    // Split by words and take first 8-10 words for one line
+    const words = text.split(' ');
+    if (words.length <= 10) return text;
+    return words.slice(0, 10).join(' ') + '...';
+  };
+
   return (
-    <section className=" bg-[linear-gradient(175deg,#C11E24_0%,#A8181D_50%,#8F171C_100%)]">
-      <div
-        className={`${section} overflow-hidden `}
-        id="placements"
-      >
+    <section className="bg-[linear-gradient(175deg,#C11E24_0%,#A8181D_50%,#8F171C_100%)]">
+      <div className={`${section} overflow-hidden`} id="placements">
         {/* Background depth layers */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_85%_75%,rgba(193,30,36,0.08)_0%,transparent_70%)]" aria-hidden />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_45%_at_5%_55%,rgba(27,76,127,0.07)_0%,transparent_65%)]" aria-hidden />
 
         {/* Watermark */}
-        <div className="absolute right-[4vw] top-1/2 -translate-y-1/2 -rotate-90 font-display text-[clamp(120px,18vw,180px)]  text-navy-mid/[0.05] pointer-events-none z-0 max-[900px]:hidden select-none">
+        <div className="absolute right-[4vw] top-1/2 -translate-y-1/2 -rotate-90 font-display text-[clamp(120px,18vw,180px)] text-navy-mid/[0.05] pointer-events-none z-0 max-[900px]:hidden select-none">
           PLACEMENTS
         </div>
 
@@ -37,14 +64,20 @@ const Placements = () => {
         <div className="absolute top-20 right-20 w-52 h-52 rounded-full border border-[#C11E24]/[0.15] pointer-events-none" aria-hidden />
 
         {/* Section header */}
-        <div className="mb-14 reveal relative z-[1]">
+        <div className="mb-5 sm:mb-14 reveal relative z-[1]">
           <div className={`${eyebrow} !text-[#ffc107] before:!bg-[#ffc107]`}>Career Success</div>
           <h2 className={`${sectionTitle} text-white`}>
             800+ Job Offers.<span className="text-[#ffc107]"> Every Year.</span>
           </h2>
-          <p className={`${sectionDesc} !mx-0 text-white/90`}>
+          <p className={`${sectionDesc} !mx-0 text-white/90 ${sectionDesc} ${isExpanded ? "line-clamp-none" : "line-clamp-2 sm:line-clamp-none"}`}>
             SRMCEM has built a strong reputation as an AKTU placement college by preparing students with technical expertise, industry certifications, internships and dedicated placement training. Our Corporate Resource Centre connects students with leading recruiters across IT, Core Engineering, Management and emerging technology sectors, helping graduates secure multiple job offers and rewarding career opportunities. For students looking for an affordable engineering college in Lucknow with excellent placement support, SRMCEM offers the perfect blend of academics and industry exposure.
           </p>
+          <button
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="text-[#ffc107] text-sm mt-1 sm:hidden"
+          >
+            {isExpanded ? "Read Less" : "Read More"}
+          </button>
         </div>
 
         {/* Main content grid */}
@@ -78,18 +111,18 @@ const Placements = () => {
                 />
 
                 {/* Highest-package badge */}
-                <div className="absolute top-5 left-5 flex flex-col items-start rounded-[16px] bg-white/92 backdrop-blur-glass border border-white/80 shadow-[0_10px_36px_rgba(0,0,0,0.22)] px-5 py-3">
+                <div className="absolute top-5 left-2 sm:left-5 flex flex-col items-start rounded-[16px] bg-white/92 backdrop-blur-glass border border-white/80 shadow-[0_10px_36px_rgba(0,0,0,0.22)] px-2 sm:px-5 py-2 sm:py-3">
                   <div className="font-display text-[clamp(40px,5vw,58px)] leading-[0.85] text-[#C11E24]">
-                    47<span className="text-[0.32em]  ml-1.5 align-baseline">LPA</span>
+                    47<span className="text-[0.32em] ml-1.5 align-baseline">LPA</span>
                   </div>
-                  <div className="mt-1 text-[10px]  uppercase text-[#C11E24] font-bold">
+                  <div className="mt-1 text-[8px] sm:text-[10px] uppercase text-[#C11E24] font-bold">
                     Highest Package Achieved
                   </div>
                 </div>
 
                 {/* Topper caption */}
                 <div className="absolute left-0 right-0 bottom-0 p-6">
-                  <div className="text-[11px] font-bold  uppercase text-[#DBC5C5] mb-1">
+                  <div className="text-[11px] font-bold uppercase text-[#DBC5C5] mb-1">
                     Campus Topper · 2024
                   </div>
                   <div className="font-serif text-[22px] font-extrabold leading-tight text-white">
@@ -101,9 +134,6 @@ const Placements = () => {
                 </div>
               </div>
             </div>
-
-            {/* Quote block */}
-
           </div>
 
           {/* RIGHT — Mini stats + row stats + CTA */}
@@ -122,7 +152,7 @@ const Placements = () => {
                   <div className="font-display font-semibold text-base sm:text-[22px] text-[#C11E24] leading-none mb-1.5">
                     {m.num}
                   </div>
-                  <div className="text-[9px]  uppercase text-navy-dark font-bold leading-[1.5]">
+                  <div className="text-[9px] uppercase text-navy-dark font-bold leading-[1.5]">
                     {m.label}
                   </div>
                 </div>
@@ -131,48 +161,67 @@ const Placements = () => {
 
             {/* Row stat cards */}
             <div className="flex flex-col gap-3 reveal">
-              {rows.map((r, i) => (
-                <div
-                  key={i}
-                  className="group relative flex items-center gap-5 py-3 px-4 rounded-xl bg-white border border-[rgba(15,47,87,0.10)] shadow-card transition-all duration-300 hover:shadow-hover hover:border-navy-mid/20 hover:-translate-y-0.5 overflow-hidden"
-                >
-                  {/* Left accent bar */}
-                  <div
-                    className={`absolute left-0 inset-y-0 w-[3px] rounded-r-full transition-opacity duration-300 ${r.gold ? 'bg-[linear-gradient(180deg,#DBC5C5,#C11E24)] opacity-80 group-hover:opacity-100' : 'bg-navy-mid/15 group-hover:bg-navy-mid/30'}`}
-                    aria-hidden
-                  />
+              {rows.map((r, i) => {
+                const isExpanded = expandedItems[i] || false;
+                const displayText = isExpanded || !isMobile ? r.sub : getTruncatedText(r.sub);
+                const showReadMore = isMobile && r.sub.split(' ').length > 10;
 
-                  <div className={`font-display text-[32px] leading-none flex-shrink-0 w-[84px] ${r.gold ? 'text-[#C11E24]' : 'text-navy-dark'}`}>
-                    {r.num}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="font-bold text-[12px] text-navy-dark uppercase  mb-0.5">
-                      {r.title}
-                    </div>
-                    <div className="text-[12px] text-brand-gray leading-[1.5]">{r.sub}</div>
-                  </div>
-                  <svg
-                    className="flex-shrink-0 text-navy-mid/30 group-hover:text-[#C11E24]/60 transition-colors duration-300"
-                    width="17" height="17" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" strokeWidth="2"
+                return (
+                  <div
+                    key={i}
+                    className="group relative flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-5 py-3 px-4 rounded-xl bg-white border border-[rgba(15,47,87,0.10)] shadow-card transition-all duration-300 hover:shadow-hover hover:border-navy-mid/20 hover:-translate-y-0.5 overflow-hidden"
                   >
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </div>
-              ))}
+                    {/* Left accent bar */}
+                    <div
+                      className={`absolute left-0 inset-y-0 w-[3px] rounded-r-full transition-opacity duration-300 ${r.gold ? 'bg-[linear-gradient(180deg,#DBC5C5,#C11E24)] opacity-80 group-hover:opacity-100' : 'bg-navy-mid/15 group-hover:bg-navy-mid/30'}`}
+                      aria-hidden
+                    />
+
+                    <div className="flex items-center gap-5 w-full sm:w-auto">
+                      <div className={`font-display text-[32px] leading-none flex-shrink-0 w-[84px] ${r.gold ? 'text-[#C11E24]' : 'text-navy-dark'}`}>
+                        {r.num}
+                      </div>
+                      <div className="flex-1 min-w-0 sm:hidden">
+                        <div className="font-bold text-[12px] text-navy-dark uppercase mb-0.5">
+                          {r.title}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex-1 min-w-0">
+                      <div className="font-bold text-[12px] text-navy-dark uppercase mb-0.5 hidden sm:block">
+                        {r.title}
+                      </div>
+                      <div className="text-[12px] text-brand-gray leading-[1.5]">
+                        {displayText}
+                        {showReadMore && (
+                          <button
+                            onClick={() => toggleReadMore(i)}
+                            className="ml-1 text-[#C11E24] font-semibold hover:underline transition-all duration-200"
+                          >
+                            {isExpanded ? ' Read less' : ' Read more'}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    <svg
+                      className="flex-shrink-0 text-navy-mid/30 group-hover:text-[#C11E24]/60 transition-colors duration-300 hidden sm:block"
+                      width="17" height="17" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" strokeWidth="2"
+                    >
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </div>
+                );
+              })}
             </div>
 
             {/* CTA */}
-            {/* <a
-            href="#"
-            className="mt-6 flex items-center justify-center gap-2.5 w-full py-[15px] rounded-xl bg-[#ffc107] text-white text-sm font-bold tracking-[0.6px] shadow-[0_10px_36px_rgba(193,30,36,0.4)] hover:-translate-y-0.5 hover:shadow-[0_14px_44px_rgba(193,30,36,0.55)] transition-all duration-300"
-          >
-            Explore Placement Records
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </a> */}
-            <button className="flex w-full mt-4 items-center justify-center gap-2 px-[30px] py-[14px] text-sm font-semibold  rounded-pill whitespace-nowrap transition-all duration-300 bg-white/10 backdrop-blur-sm text-white border border-white/40 hover:bg-white/20 hover:border-white hover:-translate-y-0.5 max-[560px]:flex-1"><Icon name="phone" className="w-4 h-4" />  Explore Placement Records</button>
+            <button className="flex w-full mt-4 items-center justify-center gap-2 px-[30px] py-[14px] text-sm font-semibold rounded-pill whitespace-nowrap transition-all duration-300 bg-white/10 backdrop-blur-sm text-white border border-white/40 hover:bg-white/20 hover:border-white hover:-translate-y-0.5 max-[560px]:flex-1">
+              <Icon name="phone" className="w-4 h-4" />
+              Explore Placement Records
+            </button>
           </div>
         </div>
       </div>

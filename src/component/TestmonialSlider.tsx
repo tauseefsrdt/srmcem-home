@@ -5,7 +5,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
-import { eyebrow, section, sectionTitle } from "../utils/tw";
+import { eyebrow, section, sectionDesc, sectionTitle } from "../utils/tw";
 import { alumniData } from "../data/aluminiData";
 import { Alumni } from "../data/aluminiDataTypes";
 import Icon from "./Icon";
@@ -78,10 +78,10 @@ const TestmonialSlider: React.FC = () => {
           <div className="relative w-full">
 
 
-            <div className="mb-14 reveal">
+            <div className="mb-5 sm:mb-14 reveal">
               <div className={`${eyebrow} before:!bg-[#C11E24]`}>In Their Words</div>
               <h2 className={`${sectionTitle} text-ink`}>Alumni <span className="text-[#C11E24]">Testimonials</span></h2>
-              <p className="mt-[18px] text-base leading-[1.85] text-brand-gray ">Hear from our graduates building careers across the globe — and read their full journeys.</p>
+              <p className={`mt-3 sm:mt-[18px] ${sectionDesc} text-brand-gray `}>Hear from our graduates building careers across the globe — and read their full journeys.</p>
             </div>
 
             {/* Slider of alumni cards */}

@@ -72,7 +72,7 @@ export const iconTile =
 /* ----------------------------------- Buttons ---------------------------------- */
 // Base size/shape. Color variants below already include it.
 export const btn =
-  "inline-flex items-center justify-center gap-2 px-[30px] py-[14px] text-sm font-bold  rounded-pill whitespace-nowrap transition-all duration-300 active:translate-y-0";
+  "inline-flex items-center justify-center gap-2 px-5 sm:px-[30px] py-4  sm:py-[14px] text-xs sm:text-sm font-bold  rounded-pill whitespace-nowrap transition-all duration-300 active:translate-y-0";
 // Primary = blue.
 export const btnPrimary = `${btn} bg-[linear-gradient(135deg,#1B4C7F,#0F2F57)] text-white shadow-[0_8px_24px_rgba(27,76,127,0.32)] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(27,76,127,0.45)]`;
 // Secondary = gold.

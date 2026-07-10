@@ -49,6 +49,7 @@ const clipFor = (i: number) => {
 
 const CSR = () => {
   const [isMobile, setIsMobile] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 560px)');
@@ -94,8 +95,14 @@ const CSR = () => {
         <div className="mb-14 reveal">
           <div className={`${eyebrow} !text-[#1b4c7f] before:!bg-[#C11E24]`}>Social Responsibility</div>
           <h2 className={`${sectionTitle}`}>CSR Initiatives<span className="text-[#C11E24]"> Giving Back to Society</span></h2>
-          <p className={`${sectionDesc}`}>
+          <p className={`${sectionDesc} ${isExpanded ? "line-clamp-none" : "line-clamp-2 sm:line-clamp-none"}`}>
             Education at SRMCEM extends beyond classrooms. Through blood donation drives, National Cadet Corps (NCC), environmental campaigns, rural outreach programmes and social awareness initiatives, students develop leadership, responsibility and compassion. These experiences help shape socially responsible engineers and professionals who contribute positively to society while building successful careers.        </p>
+          <button
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="text-[#C11E24] text-sm mt-1 sm:hidden"
+          >
+            {isExpanded ? "Read Less" : "Read More"}
+          </button>
         </div>
 
         <div className="relative reveal">

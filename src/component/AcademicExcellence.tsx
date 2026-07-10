@@ -183,6 +183,8 @@ const medalEmoji: Record<string, string> = { "1st": "🥇", "2nd": "🥈", "3rd"
 
 const AcademicExcellence = () => {
   const [slidesToShow, setSlidesToShow] = useState(4);
+  const [isExpanded, setIsExpanded] = useState(false);
+
 
   useEffect(() => {
     const getSlides = () => (window.matchMedia('(max-width: 640px)').matches ? 1 : 4);
@@ -212,9 +214,16 @@ const AcademicExcellence = () => {
                 Our Pride
               </span>
             </h2>
-            <p className={`${sectionDesc} `}>
+            <p className={`${sectionDesc} ${isExpanded ? "line-clamp-none" : "line-clamp-2 sm:line-clamp-none"}`}>
               At SRMCEM, academic excellence is celebrated with pride. As one of the top AKTU engineering colleges in Lucknow, our students consistently secure University Gold, Silver and Bronze Medals along with top merit positions in AKTU examinations. Following the AKTU syllabus & semester pattern with strong faculty mentoring, industry-focused learning and continuous academic support, students achieve outstanding university rankings year after year. Their success reflects our commitment to providing quality education for students seeking AKTU B.Tech admission and building successful engineering careers.
             </p>
+
+            <button
+              onClick={() => setIsExpanded(!isExpanded)}
+              className="text-[#C11E24] text-sm mt-1 sm:hidden"
+            >
+              {isExpanded ? "Read Less" : "Read More"}
+            </button>
           </div>
 
           {/* ── Stats row — horizontal cards ── */}
@@ -249,7 +258,7 @@ const AcademicExcellence = () => {
           </div>
 
           {/* ── Divider ── */}
-          <div className="flex items-center gap-3 mb-5">
+          <div className="flex items-center gap-3 sm:mb-5">
             <div className="flex-1 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.3))]" />
             <div className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/80 border border-[rgba(15,47,87,0.10)] shadow-sm">
               <span className="text-[11px]">🏅</span>

@@ -39,6 +39,7 @@ type Card = typeof cards[number];
 const ITEMS_PER_PAGE_MOBILE = 1;
 
 const WorldStage = () => {
+  const [isExpanded, setIsExpanded] = useState(false);
   const [active, setActive] = useState<Card | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [startIndex, setStartIndex] = useState(0);
@@ -96,9 +97,15 @@ const WorldStage = () => {
           <h2 className={sectionTitle}>
             Champions on the <span className="text-[#C11E24]">World Stage</span>
           </h2>
-          <p className={`${sectionDesc} text-justify`}>
+          <p className={`${sectionDesc} text-justify ${sectionDesc} ${isExpanded ? "line-clamp-none" : "line-clamp-2 sm:line-clamp-none"}`}>
             At SRMCEM, students don't just excel in academics they compete and win on national and global platforms. As a Top AKTU engineering college in Lucknow, we encourage innovation through robotics competitions, international conferences, research projects and technical events. Students pursuing AKTU B.Tech admission benefit from an ecosystem that nurtures innovation beyond the AKTU syllabus & semester, helping them achieve recognition in global competitions, higher education and prestigious careers across industry and public service.
           </p>
+          <button
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="text-[#C11E24] text-sm mt-1 sm:hidden"
+          >
+            {isExpanded ? "Read Less" : "Read More"}
+          </button>
         </div>
 
         {/* Cards grid */}

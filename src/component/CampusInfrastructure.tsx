@@ -92,6 +92,7 @@ const facilities = [
 const CampusInfrastructure = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   // Check screen size
   useEffect(() => {
@@ -158,9 +159,15 @@ const CampusInfrastructure = () => {
               World-Class <span className="text-[#ffc107]">Facilities</span>
             </h2>
 
-            <p className={`${sectionDesc} text-white`}>
+            <p className={`${sectionDesc} ${isExpanded ? "line-clamp-none" : "line-clamp-2 sm:line-clamp-none"} text-white`}>
               SRMCEM offers a modern learning environment designed to support academic excellence and holistic development. From AI-enabled laboratories, Robotics & IoT Labs, advanced engineering workshops and smart classrooms to digital libraries, Wi-Fi campus, hostels, sports complexes and innovation centres, every facility enhances practical learning. Students seeking an affordable engineering college in Lucknow experience world-class infrastructure without compromising on quality, making SRMCEM one of the best AKTU colleges for B.Tech.
             </p>
+            <button
+              onClick={() => setIsExpanded(!isExpanded)}
+              className="text-[#ffc107] text-sm mt-1 sm:hidden"
+            >
+              {isExpanded ? "Read Less" : "Read More"}
+            </button>
           </div>
 
           {/* Facilities Grid/Slider */}
@@ -192,7 +199,7 @@ const CampusInfrastructure = () => {
             {/* Cards Container */}
             <div className="overflow-hidden">
               <div
-                className="flex transition-transform duration-500 ease-in-out"
+                className="flex transition-transform duration-500 ease-in-out sm:hidden"
                 style={{
                   transform: isMobile ? `translateX(-${currentSlide * 100}%)` : "none",
                 }}
@@ -258,10 +265,10 @@ const CampusInfrastructure = () => {
           </div>
 
           {/* CTA */}
-          <div className="mt-14 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="mt-8 sm:mt-14 flex  items-center justify-center gap-2 sm:gap-4 flex-row">
             <a
               href="#admissions"
-              className={`${btn} bg-[linear-gradient(135deg,#C11E24,#8F171C)] text-white shadow-[0_10px_28px_rgba(193,30,36,0.4)] hover:-translate-y-0.5 hover:shadow-[0_14px_38px_rgba(193,30,36,0.6)]`}
+              className={`${btn} border border-[#C11E24] bg-[linear-gradient(135deg,#C11E24,#8F171C)] text-white shadow-[0_10px_28px_rgba(193,30,36,0.4)] hover:-translate-y-0.5 hover:shadow-[0_14px_38px_rgba(193,30,36,0.6)]`}
             >
               Apply for 2026–27 →
             </a>

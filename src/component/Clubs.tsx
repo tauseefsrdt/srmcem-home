@@ -107,6 +107,7 @@ const getSlidesToShow = () => {
 
 const Clubs = () => {
   const [slidesToShow, setSlidesToShow] = useState(getSlidesToShow);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   useEffect(() => {
     const updateSlidesToShow = () => setSlidesToShow(getSlidesToShow());
@@ -130,17 +131,23 @@ const Clubs = () => {
   };
 
   return (
-    <section className="bg-[linear-gradient(160deg,#C11E24_0%,#A8181D_100%)]">
+    <section className="bg-[linear-gradient(160deg,#C11E24_0%,#A8181D_100%)] !overflow-hidden">
       <div className={`${section} `} id="clubs">
         <div aria-hidden className="pointer-events-none absolute -top-16 right-[-6%] w-[420px] h-[420px] rounded-full bg-white/[0.10] blur-[120px]" />
         <div aria-hidden className="pointer-events-none absolute -bottom-20 left-[-8%] w-[440px] h-[440px] rounded-full bg-white/[0.06] blur-[120px]" />
 
-        <div className="mb-14 reveal relative z-[1]">
+        <div className="mb-5 sm:mb-14 reveal relative z-[1]">
           <div className={`${eyebrow} !text-white before:!bg-white`}>Student Life</div>
           <h2 className={`${sectionTitle} !text-white`}>17+ Clubs &amp; Societies <span className="text-[#ffc107]">Find Your Tribe</span></h2>
-          <p className={`${sectionDesc} !text-white/85`}>
+          <p className={`${sectionDesc} !text-white/85 ${isExpanded ? "line-clamp-none" : "line-clamp-2 sm:line-clamp-none"}`}>
             Campus life at SRMCEM is vibrant, inclusive and full of opportunities to explore your interests. With 17+ technical, cultural, sports and professional clubs, students develop leadership, teamwork, creativity and communication skills alongside academics. Whether you're enrolled in B.Tech CSE (AKTU affiliated) or another engineering programme, you'll find countless opportunities to participate in hackathons, coding clubs, robotics teams, entrepreneurship cells, music, photography and cultural events.
           </p>
+          <button
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="text-[#ffc107] text-sm mt-1 sm:hidden"
+          >
+            {isExpanded ? "Read Less" : "Read More"}
+          </button>
         </div>
 
         <div className="relative z-[1] reveal [&_.slick-track]:flex [&_.slick-slide]:h-auto [&_.slick-slide>div]:h-full">

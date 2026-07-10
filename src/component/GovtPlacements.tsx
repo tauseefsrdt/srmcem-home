@@ -7,7 +7,7 @@ import upsc1 from "../assets/upsc/01.png";
 import upsc2 from "../assets/upsc/02.png";
 import upsc3 from "../assets/upsc/03.png";
 import upsc4 from "../assets/upsc/Vaishnavi Mishra.png";
-import { section } from "../utils/tw";
+import { section, sectionDesc } from "../utils/tw";
 const cells: Cell[] = [
   {
     title: "Proud Civil Services Achievers",
@@ -233,7 +233,7 @@ const GovtPlacements = () => {
           <h2 className="font-serif font-black text-[clamp(26px,2.2vw,36px)] leading-[1.1]  text-[#0A1F3D]">
             Proudly Serving the <span className="text-[#C11E24]">Nation</span>
           </h2>
-          <p className="mt-4 text-base leading-[1.85] text-[#5a7a99]">
+          <p className={`${sectionDesc}`}>
             From IAS to ISRO, SRMCEM alumni are serving across India's government and public sector.
           </p>
         </div>

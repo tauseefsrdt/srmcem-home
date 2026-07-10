@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   section,
   eyebrow,
@@ -16,19 +16,26 @@ const chapters: { icon: IconName; name: string; type: string }[] = [
 ];
 
 const IEEE = () => {
+  const [isExpanded, setIsExpanded] = useState(false);
   return (
     <section className="bg-[linear-gradient(180deg,#FFFFFF_0%,#E6E6E7_100%)]">
       <div className={`${section} `}>
         <div className="mb-14 reveal">
           {/* <div className={`${eyebrow} text-navy-mid`}>Memberships &amp; Associations</div> */}
 
-          <h2 className={`${sectionTitle} text-ink`}>
+          <h2 className={`${sectionTitle} text-ink `}>
             IEEE Student Branch &amp; <span className="text-[#C11E24]">Global Chapters</span>
           </h2>
 
-          <p className={`${sectionDesc}`}>
+          <p className={`${sectionDesc} ${isExpanded ? "line-clamp-none" : "line-clamp-2 sm:line-clamp-none"}`}>
             Innovation thrives through collaboration at SRMCEM. Our active IEEE Student Branch provides students with opportunities to participate in international conferences, technical workshops, coding competitions and research activities. As an engineering college under AKTU, we complement the AKTU syllabus & semester with global exposure that strengthens technical knowledge, leadership and professional networking for aspiring engineers.
           </p>
+          <button
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="text-[#C11E24] text-sm mt-1 sm:hidden"
+          >
+            {isExpanded ? "Read Less" : "Read More"}
+          </button>
         </div>
 
         {/* Chapter cards */}
@@ -54,15 +61,15 @@ const IEEE = () => {
         </div>
 
         {/* IEEE Conference highlight */}
-        <div className="mt-8 reveal flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4 sm:gap-5 rounded-lg bg-[linear-gradient(135deg,#C11E24,#8F171C)] border-l-4 border-[#DBC5C5] px-8 py-6">
-          <div className="flex-shrink-0 w-12 h-12 grid place-items-center rounded-xl bg-[#C11E24]/20 text-[#DBC5C5]">
+        <div className="mt-8 reveal flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4 sm:gap-5 rounded-lg bg-[linear-gradient(135deg,#C11E24,#8F171C)] border-l-4 border-[#DBC5C5] p-4 sm:px-8 sm:py-6">
+          <div className="flex-shrink-0 w-12 h-12 grid place-items-center rounded-xl bg-white text-[#C11E24]">
             <Icon name="globe" className="w-6 h-6" />
           </div>
           <div>
             <div className="font-serif font-bold text-[18px] text-white mb-1">
               IEEE International Conference
             </div>
-            <div className="text-[13px] leading-[1.65] text-white/70">
+            <div className="text-[13px] leading-[1.65] text-justify sm:text-center text-white/70">
               SRMCEM proudly hosts the IEEE International Conference under the U.P. Section — showcasing our commitment to global academic and research excellence.
             </div>
           </div>
