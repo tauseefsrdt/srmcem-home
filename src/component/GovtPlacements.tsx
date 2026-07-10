@@ -119,7 +119,7 @@ const cells: Cell[] = [
 ];
 
 const VISIBLE = 4;
-const ITEMS_PER_PAGE_MOBILE = 2;
+const ITEMS_PER_PAGE_MOBILE = 1;
 
 const src = (p: Person) =>
   p.photo ?? `https://i.pravatar.cc/220?img=${p.avatarId}`;
@@ -167,6 +167,7 @@ const NavBtn = ({
 const GovtPlacements = () => {
   const [start, setStart] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
+  const maxMobileStart = Math.max(0, cells.length - ITEMS_PER_PAGE_MOBILE);
 
   useEffect(() => {
     const mql = window.matchMedia("(max-width: 559px)");
@@ -178,6 +179,34 @@ const GovtPlacements = () => {
     mql.addEventListener("change", applyIsMobile);
     return () => mql.removeEventListener("change", applyIsMobile);
   }, []);
+
+  useEffect(() => {
+    if (!isMobile) return;
+
+    const timer = window.setInterval(() => {
+      setStart((current) =>
+        current >= maxMobileStart
+          ? 0
+          : Math.min(maxMobileStart, current + ITEMS_PER_PAGE_MOBILE),
+      );
+    }, 3500);
+
+    return () => window.clearInterval(timer);
+  }, [isMobile, maxMobileStart]);
+
+  const goToPrevMobile = () => {
+    setStart((current) =>
+      current <= 0 ? maxMobileStart : Math.max(0, current - ITEMS_PER_PAGE_MOBILE),
+    );
+  };
+
+  const goToNextMobile = () => {
+    setStart((current) =>
+      current >= maxMobileStart
+        ? 0
+        : Math.min(maxMobileStart, current + ITEMS_PER_PAGE_MOBILE),
+    );
+  };
 
   const visible = isMobile
     ? cells.slice(start, start + ITEMS_PER_PAGE_MOBILE)
@@ -224,7 +253,7 @@ const GovtPlacements = () => {
           }
         /> */}
 
-          <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-2 max-[560px]:gap-3">
+          <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1 max-[560px]:gap-3">
             {visible.map((c, i) => {
               const [featured, ...others] = c.people;
               return (
@@ -285,21 +314,28 @@ const GovtPlacements = () => {
               );
             })}
           </div>
-
-          {/* Dot indicators — mobile pagination only */}
           {isMobile && (
-            <div className="mt-6 flex justify-center gap-2">
-              {Array.from({ length: Math.ceil(cells.length / ITEMS_PER_PAGE_MOBILE) }).map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setStart(i * ITEMS_PER_PAGE_MOBILE)}
-                  aria-label={`Go to slide ${i + 1}`}
-                  className={`h-2 w-2 rounded-full transition-all ${i === Math.floor(start / ITEMS_PER_PAGE_MOBILE)
-                    ? "w-6 bg-[#C11E24]"
-                    : "bg-slate-300 hover:bg-slate-400"
-                    }`}
-                />
-              ))}
+            <div className="mt-5 flex justify-center gap-3 max-[560px]:flex">
+              <button
+                type="button"
+                onClick={goToPrevMobile}
+                aria-label="Previous government achievers"
+                className="grid h-10 w-10 place-items-center rounded-full border border-[rgba(27,58,111,0.18)] bg-white text-[#C11E24] shadow-card transition-colors hover:bg-[#C11E24] hover:text-white"
+              >
+                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                onClick={goToNextMobile}
+                aria-label="Next government achievers"
+                className="grid h-10 w-10 place-items-center rounded-full border border-[rgba(27,58,111,0.18)] bg-white text-[#C11E24] shadow-card transition-colors hover:bg-[#C11E24] hover:text-white"
+              >
+                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
             </div>
           )}
         </div>

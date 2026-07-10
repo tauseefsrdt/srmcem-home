@@ -16,9 +16,9 @@ const Footer = () => {
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(193,30,36,0.7),transparent)]" />
         <div aria-hidden className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-[#C11E24]/20 blur-[120px]" />
 
-        <div className="relative grid grid-cols-[2fr_1.2fr_1fr_1fr] gap-14 pb-14 border-b border-white/[0.06] max-[900px]:grid-cols-2 max-[900px]:gap-10 max-[560px]:grid-cols-1">
+        <div className="relative grid grid-cols-[2fr_1.2fr_1fr_1fr] gap-14 pb-14 border-b border-white/[0.06] max-[900px]:grid-cols-2 max-[900px]:gap-10 max-[560px]:gap-x-6 max-[560px]:gap-y-9">
           {/* Brand */}
-          <div>
+          <div className="max-[560px]:col-span-2">
             <div className="flex items-center gap-4 mb-4">
               <div className="shrink-0 w-14 h-14 rounded-full bg-white p-1 shadow-[0_0_0_1px_rgba(255,255,255,0.12)]">
                 <img src={logo} alt="SRMCEM Logo" className="w-full h-full object-contain rounded-full" />

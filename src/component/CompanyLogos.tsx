@@ -1,10 +1,36 @@
 import React from 'react';
+import SlickSlider from 'react-slick';
+import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
 import {
   section,
-  eyebrow,
   sectionTitle,
   sectionDesc,
 } from '../utils/tw';
+
+const Slider =
+  (SlickSlider as unknown as { default?: typeof SlickSlider }).default ??
+  SlickSlider;
+
+type ArrowProps = {
+  onClick?: React.MouseEventHandler<HTMLDivElement>;
+};
+
+const logoArrowBase =
+  'absolute top-1/2 -translate-y-1/2 z-10 grid h-8 w-8 cursor-pointer place-items-center rounded-full border border-navy-mid/25 bg-white text-[#C11E24] shadow-card transition-all duration-300 hover:border-[#C11E24] hover:bg-[#C11E24] hover:text-white';
+
+const LogoNextArrow = ({ onClick }: ArrowProps) => (
+  <div className={`${logoArrowBase} -right-1`} onClick={onClick} aria-label="Next logos">
+    <FaChevronRight className="text-[13px]" />
+  </div>
+);
+
+const LogoPrevArrow = ({ onClick }: ArrowProps) => (
+  <div className={`${logoArrowBase} -left-1`} onClick={onClick} aria-label="Previous logos">
+    <FaChevronLeft className="text-[13px]" />
+  </div>
+);
 
 /* ─────────────────────────────────────────────
    Company logo definitions
@@ -90,24 +116,52 @@ const MarqueeRow = ({
   speed?: number;
 }) => {
   const loop = [...companies, ...companies, ...companies];
+  const sliderSettings = {
+    arrows: true,
+    dots: false,
+    infinite: true,
+    speed: 450,
+    slidesToShow: 2,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: speed * 100,
+    pauseOnHover: true,
+    nextArrow: <LogoNextArrow />,
+    prevArrow: <LogoPrevArrow />,
+    swipeToSlide: true,
+    responsive: [
+      { breakpoint: 420, settings: { slidesToShow: 2 } },
+    ],
+  };
 
   return (
-    <div className="relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] py-2">
-      <div
-        className="flex w-max items-center hover:[animation-play-state:paused]"
-        style={{
-          animation: `${reverse ? 'marqueeReverse' : 'marquee'} ${speed}s linear infinite`,
-        }}
-      >
-        {loop.map((c, idx) => (
-          <LogoCard key={idx} company={c} />
-        ))}
+    <>
+      <div className="relative w-full md:hidden pb-2 px-7">
+        <Slider {...sliderSettings}>
+          {companies.map((company) => (
+            <div key={company.name} className="px-1.5 py-2">
+              <LogoCard company={company} />
+            </div>
+          ))}
+        </Slider>
       </div>
-    </div>
+
+      <div className="relative hidden md:block overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] py-2">
+        <div
+          className="flex w-max items-center hover:[animation-play-state:paused]"
+          style={{
+            animation: `${reverse ? 'marqueeReverse' : 'marquee'} ${speed}s linear infinite`,
+          }}
+        >
+          {loop.map((c, idx) => (
+            <LogoCard key={idx} company={c} />
+          ))}
+        </div>
+      </div>
+    </>
   );
 };
-
-/* ─── Section ──────────────────────────────── */
+/* --- Section ──────────────────────────────── */
 const CompanyLogos = () => (
   <>
     {/* Keyframe styles injected once */}

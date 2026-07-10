@@ -18,7 +18,7 @@ const Slider =
   SlickSlider;
 
 const sliderSettings = {
-  dots: true,
+  dots: false,
   infinite: true,
   speed: 500,
   slidesToShow: 1,
@@ -44,7 +44,7 @@ const News = () => {
           {/* Featured story with slider */}
           <article className="group relative overflow-hidden flex flex-col bg-white/70 backdrop-blur-glass border border-[rgba(15,47,87,0.10)] rounded-lg shadow-card transition-all duration-[400ms] ease-out hover:-translate-y-1.5 hover:bg-white hover:border-navy-mid/30 hover:shadow-hover">
             <span className={glassSheen} aria-hidden />
-            <div className="relative h-[300px] max-[992px]:h-[230px] overflow-hidden bg-navy-mid/10 [&_.slick-dots]:bottom-3 [&_.slick-dots_li_button:before]:text-white [&_.slick-dots_li.slick-active_button:before]:!text-[#DBC5C5] [&_.slick-slider]:h-full [&_.slick-list]:h-full [&_.slick-track]:h-full [&_.slick-slide>div]:h-full">
+            <div className="relative h-[300px] max-[992px]:h-[230px] overflow-hidden bg-navy-mid/10 [&_.slick-slider]:h-full [&_.slick-list]:h-full [&_.slick-track]:h-full [&_.slick-slide>div]:h-full">
               {featured.image.imagePart.length > 1 ? (
                 <Slider {...sliderSettings} className="h-full">
                   {featured.image.imagePart.map((src, idx) => (

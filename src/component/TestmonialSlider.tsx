@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import SlickSlider from "react-slick";
 
 import "slick-carousel/slick/slick.css";
@@ -40,23 +40,35 @@ const Stars = ({ className = "" }: { className?: string }) => (
   <div className={`text-gold  select-none ${className}`} aria-label="5 out of 5 stars">★★★★★</div>
 );
 
+const getSlidesToShow = () => {
+  if (typeof window === "undefined") return 3;
+  if (window.matchMedia("(max-width: 767px)").matches) return 1;
+  if (window.matchMedia("(max-width: 1099px)").matches) return 2;
+  return 3;
+};
+
 const TestmonialSlider: React.FC = () => {
   const [selected, setSelected] = useState<Alumni | null>(null);
+  const [slidesToShow, setSlidesToShow] = useState(getSlidesToShow);
+
+  useEffect(() => {
+    const updateSlidesToShow = () => setSlidesToShow(getSlidesToShow());
+    updateSlidesToShow();
+    window.addEventListener("resize", updateSlidesToShow);
+    return () => window.removeEventListener("resize", updateSlidesToShow);
+  }, []);
 
   const settings = {
+    dots: false,
     infinite: true,
     speed: 500,
-    slidesToShow: 3,
+    slidesToShow,
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 5000,
     pauseOnHover: true,
     nextArrow: <NextArrow />,
     prevArrow: <PrevArrow />,
-    responsive: [
-      { breakpoint: 1100, settings: { slidesToShow: 2 } },
-      { breakpoint: 700, settings: { slidesToShow: 1 } },
-    ],
   };
 
   return (
@@ -73,8 +85,8 @@ const TestmonialSlider: React.FC = () => {
             </div>
 
             {/* Slider of alumni cards */}
-            <div className="relative px-1 sm:px-6 reveal [&_.slick-track]:flex [&_.slick-slide]:h-auto [&_.slick-slide>div]:h-full [&_.slick-dots]:bottom-[-38px]">
-              <Slider {...settings}>
+            <div className="relative px-1 sm:px-6 reveal [&_.slick-track]:flex [&_.slick-slide]:h-auto [&_.slick-slide>div]:h-full">
+              <Slider key={slidesToShow} {...settings}>
                 {alumniData.map((alumnus, index) => (
                   <div key={index} className="h-full px-2.5 pb-2">
                     <article className="group relative h-full flex flex-col bg-white/70 backdrop-blur-glass border border-[rgba(15,47,87,0.1)] rounded-lg shadow-card p-6 transition-all duration-[400ms] ease-out hover:-translate-y-1.5 hover:bg-white hover:border-navy-mid/30 hover:shadow-hover">

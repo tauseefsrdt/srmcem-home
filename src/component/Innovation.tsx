@@ -5,6 +5,7 @@ import innovation2 from "../assets/innovations/innovation2.jpg";
 import innovation3 from "../assets/innovations/innovation3.jpg";
 
 import SlickSlider from "react-slick";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -14,6 +15,25 @@ import { section, sectionGlass, sectionTitle, sectionDesc, pill, pillGold } from
 const Slider =
   (SlickSlider as unknown as { default?: typeof SlickSlider }).default ??
   SlickSlider;
+
+interface ArrowProps {
+  onClick?: React.MouseEventHandler<HTMLDivElement>;
+}
+
+const arrowBase =
+  "absolute top-1/2 -translate-y-1/2 z-10 grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-navy-mid/30 bg-white text-[#C11E24] shadow-card transition-all duration-300 hover:border-[#C11E24] hover:bg-[#C11E24] hover:text-white";
+
+const NextArrow: React.FC<ArrowProps> = ({ onClick }) => (
+  <div className={`${arrowBase} right-2`} onClick={onClick} aria-label="Next slide">
+    <FaChevronRight />
+  </div>
+);
+
+const PrevArrow: React.FC<ArrowProps> = ({ onClick }) => (
+  <div className={`${arrowBase} left-2`} onClick={onClick} aria-label="Previous slide">
+    <FaChevronLeft />
+  </div>
+);
 
 export const InnovationData = [
   {
@@ -86,14 +106,17 @@ export const InnovationData = [
 
 const Innovation: React.FC = () => {
   const settings = {
-    dots: true,
+    dots: false,
     infinite: true,
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 3000,
-    arrows: false,
+    arrows: true,
+    nextArrow: <NextArrow />,
+    prevArrow: <PrevArrow />,
+
   };
 
   const cardBase =
@@ -174,7 +197,7 @@ const Innovation: React.FC = () => {
       </div>
 
       {/* Mobile Slick Slider */}
-      <div className="hidden max-[1024px]:block reveal [&_.slick-dots]:bottom-[-18px]">
+      <div className="hidden max-[1024px]:block reveal">
         <Slider {...settings}>
           {InnovationData.map((item) => (
             <div key={item.id} className="px-[3px] pb-3 pt-0">

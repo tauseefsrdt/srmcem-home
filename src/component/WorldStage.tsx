@@ -36,12 +36,13 @@ const cards: { video: string; title: string; desc: string; tag: string }[] = [
 
 type Card = typeof cards[number];
 
-const ITEMS_PER_PAGE_MOBILE = 2;
+const ITEMS_PER_PAGE_MOBILE = 1;
 
 const WorldStage = () => {
   const [active, setActive] = useState<Card | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [startIndex, setStartIndex] = useState(0);
+  const maxMobileStart = Math.max(0, cards.length - ITEMS_PER_PAGE_MOBILE);
 
   useEffect(() => {
     const mql = window.matchMedia("(max-width: 639px)");
@@ -53,6 +54,34 @@ const WorldStage = () => {
     mql.addEventListener("change", applyIsMobile);
     return () => mql.removeEventListener("change", applyIsMobile);
   }, []);
+
+  useEffect(() => {
+    if (!isMobile) return;
+
+    const timer = window.setInterval(() => {
+      setStartIndex((current) =>
+        current >= maxMobileStart
+          ? 0
+          : Math.min(maxMobileStart, current + ITEMS_PER_PAGE_MOBILE),
+      );
+    }, 3500);
+
+    return () => window.clearInterval(timer);
+  }, [isMobile, maxMobileStart]);
+
+  const goToPrevMobile = () => {
+    setStartIndex((current) =>
+      current <= 0 ? maxMobileStart : Math.max(0, current - ITEMS_PER_PAGE_MOBILE),
+    );
+  };
+
+  const goToNextMobile = () => {
+    setStartIndex((current) =>
+      current >= maxMobileStart
+        ? 0
+        : Math.min(maxMobileStart, current + ITEMS_PER_PAGE_MOBILE),
+    );
+  };
 
   const visibleCards = isMobile
     ? cards.slice(startIndex, startIndex + ITEMS_PER_PAGE_MOBILE)
@@ -73,7 +102,7 @@ const WorldStage = () => {
         </div>
 
         {/* Cards grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-5 reveal">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-5 reveal">
           {visibleCards.map((c, i) => (
             <article key={isMobile ? startIndex + i : i} className={`${glassCard} flex flex-col`}>
               {/* Video with tag overlay */}
@@ -113,23 +142,30 @@ const WorldStage = () => {
             </article>
           ))}
         </div>
-
-        {/* Dot indicators — mobile pagination only */}
         {isMobile && (
-          <div className="mt-6 flex justify-center gap-2 sm:hidden">
-            {Array.from({ length: Math.ceil(cards.length / ITEMS_PER_PAGE_MOBILE) }).map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setStartIndex(i * ITEMS_PER_PAGE_MOBILE)}
-                className={`h-2 w-2 rounded-full transition-all ${i === Math.floor(startIndex / ITEMS_PER_PAGE_MOBILE)
-                  ? "w-6 bg-[#C11E24]"
-                  : "bg-slate-300 hover:bg-slate-400"
-                  }`}
-              />
-            ))}
+          <div className="mt-5 flex justify-center gap-3 sm:hidden">
+            <button
+              type="button"
+              onClick={goToPrevMobile}
+              aria-label="Previous achievements"
+              className="grid h-10 w-10 place-items-center rounded-full border border-[rgba(27,58,111,0.18)] bg-white text-[#C11E24] shadow-card transition-colors hover:bg-[#C11E24] hover:text-white"
+            >
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onClick={goToNextMobile}
+              aria-label="Next achievements"
+              className="grid h-10 w-10 place-items-center rounded-full border border-[rgba(27,58,111,0.18)] bg-white text-[#C11E24] shadow-card transition-colors hover:bg-[#C11E24] hover:text-white"
+            >
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
           </div>
         )}
-
         {/* Modal */}
         {active && (
           <div

@@ -99,7 +99,7 @@ const PrevArrow: React.FC<ArrowProps> = ({ onClick }) => (
 
 const Clubs = () => {
   const settings = {
-    dots: true,
+    dots: false,
     arrows: true,
     infinite: true,
     speed: 600,
@@ -131,7 +131,7 @@ const Clubs = () => {
           </p>
         </div>
 
-        <div className="relative z-[1] reveal [&_.slick-track]:flex [&_.slick-slide]:h-auto [&_.slick-slide>div]:h-full [&_.slick-dots]:bottom-[-42px]">
+        <div className="relative z-[1] reveal [&_.slick-track]:flex [&_.slick-slide]:h-auto [&_.slick-slide>div]:h-full">
           <Slider {...settings}>
             {clubs.map((club) => (
               <div key={club.name} className="h-full px-2.5 pb-2">

@@ -73,7 +73,7 @@ const chapters: {
     },
   ];
 
-const ITEMS_PER_PAGE_MOBILE = 2;
+const ITEMS_PER_PAGE_MOBILE = 1;
 const ITEMS_PER_PAGE_DESKTOP = 4;
 
 const Reels = () => {
@@ -91,15 +91,30 @@ const Reels = () => {
     return () => mql.removeEventListener("change", applyItemsPerPage);
   }, []);
 
-  const canPrev = startIndex > 0;
-  const canNext = startIndex + itemsPerPage < chapters.length;
+  const maxStartIndex = Math.max(0, chapters.length - itemsPerPage);
+
+  useEffect(() => {
+    if (itemsPerPage !== ITEMS_PER_PAGE_MOBILE) return;
+
+    const timer = window.setInterval(() => {
+      setStartIndex((current) =>
+        current >= maxStartIndex ? 0 : Math.min(maxStartIndex, current + itemsPerPage),
+      );
+    }, 3500);
+
+    return () => window.clearInterval(timer);
+  }, [itemsPerPage, maxStartIndex]);
 
   const prev = () => {
-    if (canPrev) setStartIndex((i) => i - itemsPerPage);
+    setStartIndex((current) =>
+      current <= 0 ? maxStartIndex : Math.max(0, current - itemsPerPage),
+    );
   };
 
   const next = () => {
-    if (canNext) setStartIndex((i) => i + itemsPerPage);
+    setStartIndex((current) =>
+      current >= maxStartIndex ? 0 : Math.min(maxStartIndex, current + itemsPerPage),
+    );
   };
 
   const visible = chapters.slice(startIndex, startIndex + itemsPerPage);
@@ -119,8 +134,7 @@ const Reels = () => {
           {/* Arrow Buttons */}
           <button
             onClick={prev}
-            disabled={!canPrev}
-            className="absolute -left-5 top-1/2 z-10 -translate-y-1/2 hidden md:flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md border border-slate-200 transition hover:bg-[#C11E24] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
+            className="absolute left-1 md:-left-5 top-1/2 z-10 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md border border-slate-200 transition hover:bg-[#C11E24] hover:text-white"
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -129,8 +143,7 @@ const Reels = () => {
 
           <button
             onClick={next}
-            disabled={!canNext}
-            className="absolute -right-5 top-1/2 z-10 -translate-y-1/2 hidden md:flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md border border-slate-200 transition hover:bg-[#C11E24] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
+            className="absolute right-1 md:-right-5 top-1/2 z-10 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md border border-slate-200 transition hover:bg-[#C11E24] hover:text-white"
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
@@ -138,7 +151,7 @@ const Reels = () => {
           </button>
 
           {/* Cards */}
-          <div className="grid gap-3 md:gap-6 grid-cols-2 md:grid-cols-4">
+          <div className="grid gap-3 md:gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
             {visible.map((chapter, index) => (
               <article
                 key={startIndex + index}
@@ -163,20 +176,6 @@ const Reels = () => {
                   <h4 className="text-[9px] text-[#C11E24] font-semibold uppercase">{chapter.subtitle}</h4>
                 </div>
               </article>
-            ))}
-          </div>
-
-          {/* Dot indicators */}
-          <div className="mt-6 flex justify-center gap-2">
-            {Array.from({ length: Math.ceil(chapters.length / itemsPerPage) }).map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setStartIndex(i * itemsPerPage)}
-                className={`h-2 w-2 rounded-full transition-all ${i === Math.floor(startIndex / itemsPerPage)
-                  ? "w-6 bg-[#C11E24]"
-                  : "bg-slate-300 hover:bg-slate-400"
-                  }`}
-              />
             ))}
           </div>
         </div>
