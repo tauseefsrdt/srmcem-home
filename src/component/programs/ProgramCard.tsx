@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import SlickSlider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
@@ -103,6 +103,24 @@ const PrevArrow: React.FC<ArrowProps> = ({ className = '', style, onClick }) => 
 );
 
 const ProgramGrid: React.FC<{ courses: Course[]; images?: string[] }> = ({ courses, images }) => {
+  const [sliderKey, setSliderKey] = useState(0);
+  const [slidesToShow, setSlidesToShow] = useState(() =>
+    window.matchMedia('(max-width: 767px)').matches ? 1 : 4
+  );
+
+  useEffect(() => {
+    const updateSlides = () => {
+      const nextSlides = window.matchMedia('(max-width: 767px)').matches ? 1 : 4;
+      setSlidesToShow(nextSlides);
+      setSliderKey((prev) => prev + 1);
+    };
+
+    updateSlides();
+    const mediaQuery = window.matchMedia('(max-width: 767px)');
+    mediaQuery.addEventListener('change', updateSlides);
+    return () => mediaQuery.removeEventListener('change', updateSlides);
+  }, []);
+
   if (courses.length <= 4) {
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 w-full">
@@ -119,7 +137,7 @@ const ProgramGrid: React.FC<{ courses: Course[]; images?: string[] }> = ({ cours
     dots: false,
     infinite: true,
     speed: 500,
-    slidesToShow: 4,
+    slidesToShow,
     slidesToScroll: 1,
     arrows: true,
     nextArrow: <NextArrow />,
@@ -144,7 +162,7 @@ const ProgramGrid: React.FC<{ courses: Course[]; images?: string[] }> = ({ cours
 
   return (
     <div className="relative w-full h-full px-0 sm:px-5 reveal [&_.slick-track]:flex [&_.slick-slide]:h-full [&_.slick-slide>div]:h-full">
-      <Slider {...sliderSettings}>
+      <Slider key={sliderKey} {...sliderSettings}>
         {courses.map((course) => (
           <div key={course.id} className="h-full px-2 pb-4">
             <div className="h-full">
