@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import {
   section,
   eyebrow,
@@ -89,8 +90,42 @@ const facilities = [
 ];
 
 const CampusInfrastructure = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Check screen size
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  // Auto-slide for mobile
+  useEffect(() => {
+    if (!isMobile) return;
+
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % facilities.length);
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [isMobile]);
+
+  // Navigate to next/prev slide
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % facilities.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + facilities.length) % facilities.length);
+  };
+
   return (
-    <section className={` relative overflow-hidden border-y border-white/10`}
+    <section
+      className="relative overflow-hidden border-y border-white/10"
       style={{
         backgroundImage: `
           linear-gradient(rgba(143,23,28,0.85), rgba(143,23,28,0.85)),
@@ -99,12 +134,9 @@ const CampusInfrastructure = () => {
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
         backgroundSize: "cover",
-      }}>
-      <section
-        id="facilities"
-        className={`${section} `}
-
-      >
+      }}
+    >
+      <section id="facilities" className={`${section}`}>
         {/* Decorative Blobs */}
         <div
           aria-hidden
@@ -131,29 +163,98 @@ const CampusInfrastructure = () => {
             </p>
           </div>
 
-          {/* Facilities Grid */}
-          <div className="grid gap-2  sm:gap-5 grid-cols-2 lg:grid-cols-3">
-            {facilities.map((f, i) => (
+          {/* Facilities Grid/Slider */}
+          <div className="relative">
+            {/* Mobile Slider Controls */}
+            {isMobile && (
+              <>
+                <button
+                  onClick={prevSlide}
+                  className="absolute left-0 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white p-2 text-[#C11E24] shadow-lg transition-all duration-300 hover:bg-[#C11E24] hover:text-white md:hidden border-2 border-[#C11E24]"
+                  aria-label="Previous slide"
+                >
+                  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+                <button
+                  onClick={nextSlide}
+                  className="absolute right-0 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white p-2 text-[#C11E24] shadow-lg transition-all duration-300 hover:bg-[#C11E24] hover:text-white md:hidden border-2 border-[#C11E24]"
+                  aria-label="Next slide"
+                >
+                  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </>
+            )}
+
+            {/* Cards Container */}
+            <div className="overflow-hidden">
               <div
-                key={f.title}
-                className={`${glassCard} group flex flex-col sm:flex-row items-start gap-4 rounded-2xl border border-slate-200 bg-white px-3 py-2 sm:p-5 shadow-sm transition-all duration-300 hover:border-navy hover:bg-navy hover:shadow-md`}
-                style={{ animationDelay: `${i * 35}ms` }}
+                className="flex transition-transform duration-500 ease-in-out"
+                style={{
+                  transform: isMobile ? `translateX(-${currentSlide * 100}%)` : "none",
+                }}
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#C11E24]/25 bg-[#C11E24]/10 text-2xl transition-all duration-300 group-hover:border-white/20 group-hover:bg-white/10">
-                  {f.icon}
-                </div>
+                {facilities.map((f, index) => (
+                  <div
+                    key={f.title}
+                    className={`
+                      ${glassCard} group flex flex-col sm:flex-row items-start gap-4 rounded-2xl border border-slate-200 bg-white px-3 py-2 sm:p-5 shadow-sm transition-all duration-300 hover:border-navy hover:bg-navy hover:shadow-md
+                      ${isMobile ? "min-w-full" : "w-full"}
+                    `}
+                    style={{
+                      animationDelay: `${index * 35}ms`,
+                      ...(!isMobile && {
+                        gridColumn: index < facilities.length ? "span 1" : "span 1"
+                      })
+                    }}
+                  >
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#C11E24]/25 bg-[#C11E24]/10 text-2xl transition-all duration-300 group-hover:border-white/20 group-hover:bg-white/10">
+                      {f.icon}
+                    </div>
 
-                <div>
-                  <h3 className="mb-2 text-[15px] font-semibold text-slate-800 transition-colors duration-300 group-hover:text-[#000]">
-                    {f.title}
-                  </h3>
+                    <div>
+                      <h3 className="mb-2 text-[15px] font-semibold text-slate-800 transition-colors duration-300 group-hover:text-[#000]">
+                        {f.title}
+                      </h3>
 
-                  <p className="text-[13px] leading-[1.7] text-slate-500 transition-colors duration-300 group-hover:text-[#000]/70">
-                    {f.desc}
-                  </p>
-                </div>
+                      <p className="text-[13px] leading-[1.7] text-slate-500 transition-colors duration-300 group-hover:text-[#000]/70">
+                        {f.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+
+            {/* Desktop Grid View */}
+            {!isMobile && (
+              <div className="grid gap-2 sm:gap-5 grid-cols-2 lg:grid-cols-3">
+                {facilities.map((f, index) => (
+                  <div
+                    key={f.title}
+                    className={`${glassCard} group flex flex-col sm:flex-row items-start gap-4 rounded-2xl border border-slate-200 bg-white px-3 py-2 sm:p-5 shadow-sm transition-all duration-300 hover:border-navy hover:bg-navy hover:shadow-md`}
+                    style={{ animationDelay: `${index * 35}ms` }}
+                  >
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#C11E24]/25 bg-[#C11E24]/10 text-2xl transition-all duration-300 group-hover:border-white/20 group-hover:bg-white/10">
+                      {f.icon}
+                    </div>
+
+                    <div>
+                      <h3 className="mb-2 text-[15px] font-semibold text-slate-800 transition-colors duration-300 group-hover:text-[#000]">
+                        {f.title}
+                      </h3>
+
+                      <p className="text-[13px] leading-[1.7] text-slate-500 transition-colors duration-300 group-hover:text-[#000]/70">
+                        {f.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* CTA */}
