@@ -1,4 +1,8 @@
-import React, { useRef, useState } from 'react';
+import React from 'react';
+import SlickSlider from 'react-slick';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
+import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
 export type Course = {
@@ -31,7 +35,7 @@ const ProgramCard: React.FC<{ course: Course; image?: string }> = ({ course, ima
           {course.tags.map((tag) => (
             <span
               key={tag}
-              className="px-3 py-0.5 rounded-full border border-gray-300 text-gray-500 text-[11px] font-semibold  uppercase"
+              className="px-3 py-0.5 rounded-full border border-gray-300 text-gray-500 text-[11px] font-semibold uppercase"
             >
               {tag}
             </span>
@@ -61,81 +65,80 @@ const ProgramCard: React.FC<{ course: Course; image?: string }> = ({ course, ima
   );
 };
 
-const ArrowBtn: React.FC<{ dir: 'prev' | 'next'; disabled: boolean; onClick: () => void }> = ({
-  dir,
-  disabled,
-  onClick,
-}) => (
+const Slider =
+  (SlickSlider as unknown as { default?: typeof SlickSlider }).default ??
+  SlickSlider;
+
+interface ArrowProps {
+  className?: string;
+  style?: React.CSSProperties;
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
+  direction: 'prev' | 'next';
+}
+
+const SlickArrow: React.FC<ArrowProps> = ({ className, style, onClick, direction }) => (
   <button
+    type="button"
+    className={`${className} !block w-9 h-9 rounded-full bg-white border border-gray-200 shadow-sm grid place-items-center text-[#C11E24] transition-all duration-200 hover:bg-[#C11E24] hover:text-white hover:border-[#C11E24]`}
+    style={{ ...style, display: 'grid' }}
     onClick={onClick}
-    disabled={disabled}
-    aria-label={dir === 'prev' ? 'Previous' : 'Next'}
-    className={`hidden sm:flex absolute top-1/2 -translate-y-1/2 z-10 w-9 h-9 items-center justify-center rounded-full border bg-white shadow-sm transition-all duration-200
-      ${dir === 'prev' ? '-left-4' : '-right-4'}
-      ${disabled
-        ? 'border-gray-200 text-gray-300 cursor-not-allowed'
-        : 'border-gray-300 text-[#C11E24] hover:bg-[#C11E24] hover:text-white hover:border-[#C11E24]'
-      }`}
+    aria-label={direction === 'prev' ? 'Previous' : 'Next'}
   >
-    {dir === 'prev' ? (
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-        <path d="M10 12L6 8l4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ) : (
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-        <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    )}
+    {direction === 'prev' ? <FaChevronLeft /> : <FaChevronRight />}
   </button>
 );
 
 const ProgramGrid: React.FC<{ courses: Course[]; images?: string[] }> = ({ courses, images }) => {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
-
-  const updateArrows = () => {
-    const el = scrollRef.current;
-    if (!el) return;
-    setCanPrev(el.scrollLeft > 4);
-    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
-  };
-
-  const scroll = (dir: 'prev' | 'next') => {
-    const el = scrollRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir === 'next' ? 260 : -260, behavior: 'smooth' });
-    setTimeout(updateArrows, 400);
-  };
-
-  if (courses.length <= 5) {
+  if (courses.length <= 4) {
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 max-[700px]:gap-4 w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 w-full">
         {courses.map((course) => (
-          <ProgramCard key={course.id} course={course} image={images?.[course.id]} />
+          <div key={course.id} className="h-full">
+            <ProgramCard course={course} image={images?.[course.id]} />
+          </div>
         ))}
       </div>
     );
   }
 
-  return (
-    <div className="relative w-full px-5">
-      <ArrowBtn dir="prev" disabled={!canPrev} onClick={() => scroll('prev')} />
+  const sliderSettings = {
+    dots: false,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 4,
+    slidesToScroll: 1,
+    arrows: true,
+    nextArrow: <SlickArrow direction="next" />,
+    prevArrow: <SlickArrow direction="prev" />,
+    autoplay: true,
+    autoplaySpeed: 4500,
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 2,
+        },
+      },
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 1,
+        },
+      },
+    ],
+  };
 
-      <div
-        ref={scrollRef}
-        onScroll={updateArrows}
-        className="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory"
-        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-      >
+  return (
+    <div className="relative w-full px-0 sm:px-5">
+      <Slider {...sliderSettings}>
         {courses.map((course) => (
-          <div key={course.id} className="flex-none w-[220px] snap-start self-stretch flex flex-col">
-            <ProgramCard course={course} image={images?.[course.id]} />
+          <div key={course.id} className="h-full px-2 pb-4">
+            <div className="h-full">
+              <ProgramCard course={course} image={images?.[course.id]} />
+            </div>
           </div>
         ))}
-      </div>
-
-      <ArrowBtn dir="next" disabled={!canNext} onClick={() => scroll('next')} />
+      </Slider>
     </div>
   );
 };
