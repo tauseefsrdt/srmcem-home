@@ -136,7 +136,7 @@ const Hero = () => {
         aria-hidden
       />
 
-      <div className="relative z-[2] max-w-container mx-auto px-6 py-[clamp(56px,7vw,96px)]">
+      <div className="relative z-[2] max-w-container mx-auto px-5 sm:px-6 py-[clamp(56px,7vw,96px)]">
         <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_minmax(0,430px)] gap-12 lg:gap-16 items-center">
           {/* LEFT — copy */}
           <div className="flex flex-col items-start text-left max-lg:items-center max-lg:text-center">
@@ -144,11 +144,11 @@ const Hero = () => {
               <span className="w-1.5 h-1.5 mr-2.5 rounded-full bg-white shadow-[0_0_8px_rgba(193,30,36,0.9)] animate-softPulse"></span>
               Admissions 2026–27 Now Open
             </div>
-            <h1 className="animate-fadeUp [animation-delay:0.15s] font-serif font-black text-[clamp(24px,2.5vw,38px)] leading-[1.12] text-white mb-3">
+            <h1 className="animate-fadeUp [animation-delay:0.15s] font-serif font-black text-[clamp(22px,2.5vw,38px)] leading-[1.12] text-white mb-3">
               Shape Your Future at the <span className="text-[#ffc107]"> Best AKTU College for B.Tech </span> in Lucknow
 
             </h1>
-            <h2 className="animate-fadeUp [animation-delay:0.25s] text-[16px] leading-[1.5] text-white/85">
+            <h2 className="animate-fadeUp [animation-delay:0.25s] text-sm sm:text-[16px] leading-[1.5] text-white/85">
               AICTE Approved & AKTU Affiliated Engineering and Management Programs.
             </h2>
             <div className="mt-4">
@@ -235,31 +235,31 @@ const Hero = () => {
                     setSubmitted(true);
                   }}
                 >
-                  <input
-                    className={field}
-                    type="text"
-                    name="name"
-                    placeholder="Name"
-                    required
-                    aria-label="Name"
-                  />
-                  <input
-                    className={field}
-                    type="email"
-                    name="email"
-                    placeholder="Email"
-                    required
-                    aria-label="Email"
-                  />
-                  <input
-                    className={field}
-                    type="tel"
-                    name="phone"
-                    placeholder="Phone"
-                    required
-                    aria-label="Phone"
-                  />
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 gap-3">
+                    <input
+                      className={`${field} md:col-span-2`}
+                      type="text"
+                      name="name"
+                      placeholder="Name"
+                      required
+                      aria-label="Name"
+                    />
+                    <input
+                      className={`${field} md:col-span-2`}
+                      type="email"
+                      name="email"
+                      placeholder="Email"
+                      required
+                      aria-label="Email"
+                    />
+                    <input
+                      className={`${field} md:col-span-2`}
+                      type="tel"
+                      name="phone"
+                      placeholder="Phone"
+                      required
+                      aria-label="Phone"
+                    />
                     <select
                       className={selectField}
                       defaultValue="Qualification"
@@ -309,7 +309,7 @@ const Hero = () => {
                       ))}
                     </select>
                     <select
-                      className={selectField}
+                      className={`${selectField} col-span-2 md:col-span-1`}
                       defaultValue="Select City"
                       aria-label="City"
                       required

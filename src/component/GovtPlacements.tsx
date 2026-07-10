@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Person = { name: string; role: string; avatarId: number; photo?: string };
 type Cell = { title: string; badge: string; people: Person[] };
@@ -118,6 +118,7 @@ const cells: Cell[] = [
 ];
 
 const VISIBLE = 4;
+const ITEMS_PER_PAGE_MOBILE = 2;
 
 const src = (p: Person) =>
   p.photo ?? `https://i.pravatar.cc/220?img=${p.avatarId}`;
@@ -164,10 +165,25 @@ const NavBtn = ({
 
 const GovtPlacements = () => {
   const [start, setStart] = useState(0);
-  const visible = cells.slice(start, start + VISIBLE);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mql = window.matchMedia("(max-width: 559px)");
+    const applyIsMobile = () => {
+      setIsMobile(mql.matches);
+      setStart(0);
+    };
+    applyIsMobile();
+    mql.addEventListener("change", applyIsMobile);
+    return () => mql.removeEventListener("change", applyIsMobile);
+  }, []);
+
+  const visible = isMobile
+    ? cells.slice(start, start + ITEMS_PER_PAGE_MOBILE)
+    : cells.slice(start, start + VISIBLE);
 
   return (
-    <section className="relative py-8 lg:py-12 px-[max(24px,calc((100%-1220px)/2))] overflow-hidden bg-[linear-gradient(160deg,#F0F0F1_0%,#ffffff_50%,#E6E6E7_100%)]">
+    <section className="relative py-8 lg:py-12 px-5 sm:px-6 overflow-hidden bg-[linear-gradient(160deg,#F0F0F1_0%,#ffffff_50%,#E6E6E7_100%)]">
       {/* Subtle background blobs */}
       <div
         aria-hidden
@@ -206,7 +222,7 @@ const GovtPlacements = () => {
           }
         /> */}
 
-        <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">
+        <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-2 max-[560px]:gap-3">
           {visible.map((c, i) => {
             const [featured, ...others] = c.people;
             return (
@@ -267,6 +283,23 @@ const GovtPlacements = () => {
             );
           })}
         </div>
+
+        {/* Dot indicators — mobile pagination only */}
+        {isMobile && (
+          <div className="mt-6 flex justify-center gap-2">
+            {Array.from({ length: Math.ceil(cells.length / ITEMS_PER_PAGE_MOBILE) }).map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setStart(i * ITEMS_PER_PAGE_MOBILE)}
+                aria-label={`Go to slide ${i + 1}`}
+                className={`h-2 w-2 rounded-full transition-all ${i === Math.floor(start / ITEMS_PER_PAGE_MOBILE)
+                    ? "w-6 bg-[#C11E24]"
+                    : "bg-slate-300 hover:bg-slate-400"
+                  }`}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

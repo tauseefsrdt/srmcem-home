@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import reels1 from "../assets/reels/Abhiyukti.mp4";
 import reels2 from "../assets/reels/Spardha.mp4";
 import reels3 from "../assets/reels/industrial visit.mp4";
@@ -73,23 +73,36 @@ const chapters: {
     },
   ];
 
-const ITEMS_PER_PAGE = 4;
+const ITEMS_PER_PAGE_MOBILE = 2;
+const ITEMS_PER_PAGE_DESKTOP = 4;
 
 const Reels = () => {
   const [startIndex, setStartIndex] = useState(0);
+  const [itemsPerPage, setItemsPerPage] = useState(ITEMS_PER_PAGE_DESKTOP);
+
+  useEffect(() => {
+    const mql = window.matchMedia("(max-width: 767px)");
+    const applyItemsPerPage = () => {
+      setItemsPerPage(mql.matches ? ITEMS_PER_PAGE_MOBILE : ITEMS_PER_PAGE_DESKTOP);
+      setStartIndex(0);
+    };
+    applyItemsPerPage();
+    mql.addEventListener("change", applyItemsPerPage);
+    return () => mql.removeEventListener("change", applyItemsPerPage);
+  }, []);
 
   const canPrev = startIndex > 0;
-  const canNext = startIndex + ITEMS_PER_PAGE < chapters.length;
+  const canNext = startIndex + itemsPerPage < chapters.length;
 
   const prev = () => {
-    if (canPrev) setStartIndex((i) => i - ITEMS_PER_PAGE);
+    if (canPrev) setStartIndex((i) => i - itemsPerPage);
   };
 
   const next = () => {
-    if (canNext) setStartIndex((i) => i + ITEMS_PER_PAGE);
+    if (canNext) setStartIndex((i) => i + itemsPerPage);
   };
 
-  const visible = chapters.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  const visible = chapters.slice(startIndex, startIndex + itemsPerPage);
 
   return (
     <section className={`${section} bg-[#DBC5C5]`}>
@@ -154,11 +167,11 @@ const Reels = () => {
 
         {/* Dot indicators */}
         <div className="mt-6 flex justify-center gap-2">
-          {Array.from({ length: Math.ceil(chapters.length / ITEMS_PER_PAGE) }).map((_, i) => (
+          {Array.from({ length: Math.ceil(chapters.length / itemsPerPage) }).map((_, i) => (
             <button
               key={i}
-              onClick={() => setStartIndex(i * ITEMS_PER_PAGE)}
-              className={`h-2 w-2 rounded-full transition-all ${i === Math.floor(startIndex / ITEMS_PER_PAGE)
+              onClick={() => setStartIndex(i * itemsPerPage)}
+              className={`h-2 w-2 rounded-full transition-all ${i === Math.floor(startIndex / itemsPerPage)
                   ? "w-6 bg-[#C11E24]"
                   : "bg-slate-300 hover:bg-slate-400"
                 }`}

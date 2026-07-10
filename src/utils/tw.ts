@@ -11,9 +11,9 @@ export const container = 'w-full max-w-container mx-auto px-6';
 // Section: fixed vertical padding (64px mobile → 96px desktop) + horizontal gutters.
 // Sections are transparent by default and float over the global light backdrop.
 export const section =
-  'relative py-8 lg:py-12 px-[max(24px,calc((100%-1220px)/2))]';
+  'relative py-8 lg:py-12 px-5 sm:px-6';
 export const sectionTight =
-  'relative py-10 lg:py-16 px-[max(24px,calc((100%-1220px)/2))]';
+  'relative py-10 lg:py-16 px-5 sm:px-6';
 
 // Section background modifiers (append after `section`):
 // Default = transparent (shows the body aurora). The others add light bands.
@@ -50,7 +50,7 @@ export const titleAccent =
 
 // Section description — muted ink.
 export const sectionDesc =
-  'mt-[18px] text-base leading-[1.85] text-brand-gray text-justify ';
+  'mt-3 sm:mt-[18px] text-sm sm:text-base sm:leading-[1.85] text-brand-gray text-justify ';
 
 /* ------------------------------------ Glass ---------------------------------- *
  * The core surface of the design language. `glass` is the base frosted-white

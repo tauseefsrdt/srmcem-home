@@ -9,7 +9,7 @@ const careerLinks = ['Faculty Positions', 'Staff Recruitment', 'Current Openings
 
 const Footer = () => {
   return (
-    <footer className="relative overflow-hidden bg-[linear-gradient(180deg,#4A0C0F_0%,#2B0709_100%)] text-white/55 border-t-4 border-[#C11E24] pt-8 lg:pt-12 pb-9 px-[max(24px,calc((100%-1220px)/2))]">
+    <footer className="relative overflow-hidden bg-[linear-gradient(180deg,#4A0C0F_0%,#2B0709_100%)] text-white/55 border-t-4 border-[#C11E24] pt-8 lg:pt-12 pb-9 px-5 sm:px-6">
       {/* red hairline + soft glow at the top edge */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(193,30,36,0.7),transparent)]" />
       <div aria-hidden className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-[#C11E24]/20 blur-[120px]" />

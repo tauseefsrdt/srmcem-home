@@ -70,11 +70,11 @@ const categories = [
 
 /* ─── Single logo card ─────────────────────── */
 const LogoCard = ({ company }: { company: Company }) => (
-  <div className="flex-shrink-0 mx-3 h-16 px-5 flex items-center justify-center bg-white rounded-xl border border-[rgba(15,47,87,0.10)] shadow-sm">
+  <div className="flex-shrink-0 mx-2 sm:mx-3 h-12 sm:h-16 px-3 sm:px-5 flex items-center justify-center bg-white rounded-xl border border-[rgba(15,47,87,0.10)] shadow-sm">
     <img
       src={company.logo}
       alt={company.name}
-      className="h-9 w-auto max-w-[120px] object-contain"
+      className="h-7 sm:h-9 w-auto max-w-[90px] sm:max-w-[120px] object-contain"
     />
   </div>
 );
@@ -128,11 +128,11 @@ const CompanyLogos = () => (
         </p>
       </div>
 
-      <div className="space-y-6">
+      <div className="space-y-4 sm:space-y-6">
         {categories.map((cat, i) => (
           <div key={i} className="reveal flex flex-col md:flex-row gap-2 md:gap-5 items-start md:items-center">
 
-            <span className="inline-block text-nowrap bg-white/70 backdrop-blur-glass border border-[rgba(15,47,87,0.10)] border-l-[3px] border-l-[#C11E24] px-4 py-1.5 text-[11px] font-bold uppercase text-navy-mid">
+            <span className="inline-block text-nowrap bg-white/70 backdrop-blur-glass border border-[rgba(15,47,87,0.10)] border-l-[3px] border-l-[#C11E24] px-3 py-1 text-[10px] sm:px-4 sm:py-1.5 sm:text-[11px] font-bold uppercase text-navy-mid">
               {cat.label}
             </span>
 

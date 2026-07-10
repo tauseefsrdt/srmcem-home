@@ -29,7 +29,7 @@ const Facilities = () => {
         <p className="mt-[18px] text-base leading-[1.85] text-brand-gray">A modern campus designed for learning, research and student life — built to support the holistic growth of every student.</p>
       </div>
 
-      <div className="grid grid-cols-3 gap-[18px] max-[900px]:grid-cols-2 max-[560px]:grid-cols-1 reveal">
+      <div className="grid grid-cols-3 gap-[18px] max-[900px]:grid-cols-2 max-[560px]:grid-cols-2 reveal">
         {facilitiesData.map((item, i) => (
           <div key={i} className={`${glassCard} flex items-start gap-[15px] px-6 py-7`}>
             <div className={`${iconTile} w-[46px] h-[46px] shrink-0`}><Icon name={item.icon} className="w-[22px] h-[22px]" /></div>

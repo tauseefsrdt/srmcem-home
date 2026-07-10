@@ -183,7 +183,7 @@ const medalEmoji: Record<string, string> = { "1st": "🥇", "2nd": "🥈", "3rd"
 
 const AcademicExcellence = () => (
   <section
-    className="relative py-8 lg:py-12 px-[max(24px,calc((100%-1220px)/2))] bg-gradient-to-r from-white via-[#dcc7c7] to-white overflow-hidden"
+    className="relative py-8 lg:py-12 px-5 sm:px-6 bg-gradient-to-r from-white via-[#dcc7c7] to-white overflow-hidden"
     aria-label="Academic excellence"
   >
     <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 w-[360px] h-[360px] rounded-full bg-[radial-gradient(ellipse,rgba(255,255,255,0.10)_0%,transparent_70%)]" />

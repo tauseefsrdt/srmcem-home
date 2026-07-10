@@ -115,7 +115,7 @@ const CampusInfrastructure = () => {
 
       <div className="relative z-10">
         {/* Header */}
-        <div className="mb-14 reveal">
+        <div className="mb-4 sm:mb-14 reveal">
           <div className={`${eyebrow} !text-[#fff] before:!bg-[#fff]`}>
             Campus Infrastructure
           </div>
@@ -130,11 +130,11 @@ const CampusInfrastructure = () => {
         </div>
 
         {/* Facilities Grid */}
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-2  sm:gap-5 grid-cols-2 lg:grid-cols-3">
           {facilities.map((f, i) => (
             <div
               key={f.title}
-              className={`${glassCard} group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:border-navy hover:bg-navy hover:shadow-md`}
+              className={`${glassCard} group flex flex-col sm:flex-row items-start gap-4 rounded-2xl border border-slate-200 bg-white px-3 py-2 sm:p-5 shadow-sm transition-all duration-300 hover:border-navy hover:bg-navy hover:shadow-md`}
               style={{ animationDelay: `${i * 35}ms` }}
             >
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#C11E24]/25 bg-[#C11E24]/10 text-2xl transition-all duration-300 group-hover:border-white/20 group-hover:bg-white/10">

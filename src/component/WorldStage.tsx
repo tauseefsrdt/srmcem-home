@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { section, eyebrow, sectionTitle, sectionDesc, glassCard, pillGhost } from '../utils/tw';
 import LazyVideo from './LazyVideo';
 
@@ -36,8 +36,27 @@ const cards: { video: string; title: string; desc: string; tag: string }[] = [
 
 type Card = typeof cards[number];
 
+const ITEMS_PER_PAGE_MOBILE = 2;
+
 const WorldStage = () => {
   const [active, setActive] = useState<Card | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const [startIndex, setStartIndex] = useState(0);
+
+  useEffect(() => {
+    const mql = window.matchMedia("(max-width: 639px)");
+    const applyIsMobile = () => {
+      setIsMobile(mql.matches);
+      setStartIndex(0);
+    };
+    applyIsMobile();
+    mql.addEventListener("change", applyIsMobile);
+    return () => mql.removeEventListener("change", applyIsMobile);
+  }, []);
+
+  const visibleCards = isMobile
+    ? cards.slice(startIndex, startIndex + ITEMS_PER_PAGE_MOBILE)
+    : cards;
 
   return (
     <section className={`${section} bg-[#E6E6E7]`} id="achievements">
@@ -53,9 +72,9 @@ const WorldStage = () => {
       </div>
 
       {/* Cards grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
-        {cards.map((c, i) => (
-          <article key={i} className={`${glassCard} flex flex-col`}>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-5 reveal">
+        {visibleCards.map((c, i) => (
+          <article key={isMobile ? startIndex + i : i} className={`${glassCard} flex flex-col`}>
             {/* Video with tag overlay */}
             <div className="relative overflow-hidden rounded-t-lg bg-navy-light">
               <LazyVideo
@@ -75,7 +94,7 @@ const WorldStage = () => {
             </div>
 
             {/* Body */}
-            <div className="flex flex-col flex-1 p-6">
+            <div className="flex flex-col flex-1 py-4 px-3 sm:p-6">
               <h3 className="font-serif font-bold text-[17px] leading-[1.35] text-ink mb-2.5">
                 {c.title}
               </h3>
@@ -93,6 +112,22 @@ const WorldStage = () => {
           </article>
         ))}
       </div>
+
+      {/* Dot indicators — mobile pagination only */}
+      {isMobile && (
+        <div className="mt-6 flex justify-center gap-2 sm:hidden">
+          {Array.from({ length: Math.ceil(cards.length / ITEMS_PER_PAGE_MOBILE) }).map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setStartIndex(i * ITEMS_PER_PAGE_MOBILE)}
+              className={`h-2 w-2 rounded-full transition-all ${i === Math.floor(startIndex / ITEMS_PER_PAGE_MOBILE)
+                  ? "w-6 bg-[#C11E24]"
+                  : "bg-slate-300 hover:bg-slate-400"
+                }`}
+            />
+          ))}
+        </div>
+      )}
 
       {/* Modal */}
       {active && (
