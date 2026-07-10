@@ -16,7 +16,7 @@ export type Course = {
 
 const ProgramCard: React.FC<{ course: Course; image?: string }> = ({ course, image }) => {
   const inner = (
-    <div className="group flex flex-col h-full p-5">
+    <div className="group flex flex-col flex-1 p-5">
       <div className="w-[72px] h-[72px] rounded-xl overflow-hidden flex-shrink-0 border border-gray-100 shadow-sm">
         <img
           src={image ?? course.icon}
@@ -26,7 +26,7 @@ const ProgramCard: React.FC<{ course: Course; image?: string }> = ({ course, ima
         />
       </div>
 
-      <h3 className="mt-4 text-[15px] font-extrabold text-[#C11E24] leading-snug">
+      <h3 className="mt-4 text-[14px] font-semibold text-[#C11E24] leading-snug">
         {course.name}
       </h3>
 
@@ -52,7 +52,7 @@ const ProgramCard: React.FC<{ course: Course; image?: string }> = ({ course, ima
   );
 
   const cardClasses =
-    'block w-full h-full rounded-2xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-[box-shadow,transform] duration-300 hover:-translate-y-1 cursor-pointer';
+    'flex flex-col w-full h-full rounded-2xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-[box-shadow,transform] duration-300 hover:-translate-y-1 cursor-pointer';
 
   return course.isLink ? (
     <a href={course.path} target="_blank" rel="noreferrer" className={cardClasses}>
@@ -145,7 +145,7 @@ const ProgramGrid: React.FC<{ courses: Course[]; images?: string[] }> = ({ cours
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 w-full">
         {courses.map((course) => (
-          <div key={course.id} className="h-full">
+          <div key={course.id} className="flex flex-col h-full">
             <ProgramCard course={course} image={images?.[course.id]} />
           </div>
         ))}
@@ -201,11 +201,11 @@ const ProgramGrid: React.FC<{ courses: Course[]; images?: string[] }> = ({ cours
   };
 
   return (
-    <div className="relative w-full h-full px-0 sm:px-5 reveal [&_.slick-track]:flex [&_.slick-slide]:h-full [&_.slick-slide>div]:h-full">
+    <div className="relative w-full h-full px-0 sm:px-5 reveal [&_.slick-track]:flex [&_.slick-slide]:flex [&_.slick-slide]:h-auto [&_.slick-slide>div]:flex [&_.slick-slide>div]:flex-col [&_.slick-slide>div]:h-full [&_.slick-slide>div]:w-full">
       <Slider key={sliderKey} {...sliderSettings}>
         {courses.map((course) => (
-          <div key={course.id} className="h-full px-2 pb-4">
-            <div className="h-full">
+          <div key={course.id} className="flex flex-col h-full px-2 pb-4">
+            <div className="flex flex-col h-full">
               <ProgramCard course={course} image={images?.[course.id]} />
             </div>
           </div>
