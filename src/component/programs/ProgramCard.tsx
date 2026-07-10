@@ -104,24 +104,44 @@ const PrevArrow: React.FC<ArrowProps> = ({ className = '', style, onClick }) => 
 
 const ProgramGrid: React.FC<{ courses: Course[]; images?: string[] }> = ({ courses, images }) => {
   const [sliderKey, setSliderKey] = useState(0);
-  const [slidesToShow, setSlidesToShow] = useState(() =>
-    window.matchMedia('(max-width: 767px)').matches ? 1 : 4
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
   );
 
   useEffect(() => {
-    const updateSlides = () => {
-      const nextSlides = window.matchMedia('(max-width: 767px)').matches ? 1 : 4;
-      setSlidesToShow(nextSlides);
+    const updateMobile = () => {
+      const mobile = window.matchMedia('(max-width: 767px)').matches;
+      setIsMobile(mobile);
       setSliderKey((prev) => prev + 1);
     };
 
-    updateSlides();
+    updateMobile();
     const mediaQuery = window.matchMedia('(max-width: 767px)');
-    mediaQuery.addEventListener('change', updateSlides);
-    return () => mediaQuery.removeEventListener('change', updateSlides);
+    mediaQuery.addEventListener('change', updateMobile);
+    return () => mediaQuery.removeEventListener('change', updateMobile);
   }, []);
 
-  if (courses.length <= 4) {
+  // Determine if we should use slider based on screen size and card count
+  const shouldUseSlider = () => {
+    // On mobile: always use slider
+    if (isMobile) return true;
+
+    // On desktop/tablet: use slider only if more than 4 cards
+    return courses.length > 4;
+  };
+
+  const useSlider = shouldUseSlider();
+
+  // Determine slides to show
+  const getSlidesToShow = () => {
+    if (isMobile) return 1;
+    return 4;
+  };
+
+  const slidesToShow = getSlidesToShow();
+
+  // If not using slider, display static grid
+  if (!useSlider) {
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 w-full">
         {courses.map((course) => (
@@ -133,28 +153,48 @@ const ProgramGrid: React.FC<{ courses: Course[]; images?: string[] }> = ({ cours
     );
   }
 
+  // Always show arrows on mobile if more than 1 card, otherwise hide them
+  const showArrows = isMobile ? courses.length > 1 : courses.length > slidesToShow;
+  const showInfinite = isMobile ? courses.length > 1 : courses.length > slidesToShow;
+  const showAutoplay = isMobile ? courses.length > 1 : courses.length > slidesToShow;
+
   const sliderSettings = {
     dots: false,
-    infinite: true,
+    infinite: showInfinite,
     speed: 500,
-    slidesToShow,
+    slidesToShow: slidesToShow,
     slidesToScroll: 1,
-    arrows: true,
+    arrows: showArrows,
     nextArrow: <NextArrow />,
     prevArrow: <PrevArrow />,
-    autoplay: true,
+    autoplay: showAutoplay,
     autoplaySpeed: 4500,
+    swipe: true,
+    swipeToSlide: true,
+    touchMove: true,
+    // For mobile with single card, we still want to show it
+    centerMode: false,
     responsive: [
       {
         breakpoint: 1024,
         settings: {
-          slidesToShow: 2,
+          slidesToShow: isMobile ? 1 : 2,
+          slidesToScroll: 1,
+          swipe: true,
+          swipeToSlide: true,
+          touchMove: true,
         },
       },
       {
         breakpoint: 768,
         settings: {
           slidesToShow: 1,
+          slidesToScroll: 1,
+          swipe: true,
+          swipeToSlide: true,
+          touchMove: true,
+          arrows: courses.length > 1,
+          infinite: courses.length > 1,
         },
       },
     ],
