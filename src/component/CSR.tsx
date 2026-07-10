@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { section, eyebrow, sectionTitle, sectionDesc } from '../utils/tw';
 import donation1 from "../assets/donation/A.webp";
 import donation2 from "../assets/donation/B.webp";
@@ -24,13 +24,88 @@ const clipFor = (i: number) => {
 };
 
 const CSR = () => {
+  const [isMobile, setIsMobile] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
+  const autoScrollRef = useRef<number | null>(null);
+
+  const getSlideWidth = () => {
+    const track = trackRef.current;
+    if (!track) return 0;
+    const firstSlide = track.querySelector<HTMLDivElement>('.csr-panel');
+    return firstSlide?.offsetWidth || track.clientWidth;
+  };
 
   const scroll = (dir: 1 | -1) => {
     const track = trackRef.current;
     if (!track) return;
-    track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: 'smooth' });
+
+    const slideWidth = getSlideWidth();
+    if (!slideWidth) return;
+
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    let nextScroll = track.scrollLeft + dir * slideWidth;
+
+    if (dir === 1 && nextScroll > maxScroll) {
+      nextScroll = 0;
+    } else if (dir === -1 && nextScroll < 0) {
+      nextScroll = maxScroll;
+    }
+
+    track.scrollTo({ left: nextScroll, behavior: 'smooth' });
   };
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 560px)');
+    const updateMobile = () => setIsMobile(mediaQuery.matches);
+
+    updateMobile();
+    const listener = (event: MediaQueryListEvent) => setIsMobile(event.matches);
+    mediaQuery.addEventListener('change', listener);
+
+    return () => {
+      mediaQuery.removeEventListener('change', listener);
+    };
+  }, []);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || !isMobile) return;
+
+    const autoScroll = () => scroll(1);
+    autoScrollRef.current = window.setInterval(autoScroll, 4500);
+
+    const pauseAutoScroll = () => {
+      if (autoScrollRef.current !== null) {
+        window.clearInterval(autoScrollRef.current);
+        autoScrollRef.current = null;
+      }
+    };
+
+    const resumeAutoScroll = () => {
+      if (autoScrollRef.current === null) {
+        autoScrollRef.current = window.setInterval(autoScroll, 4500);
+      }
+    };
+
+    track.addEventListener('mouseenter', pauseAutoScroll);
+    track.addEventListener('mouseleave', resumeAutoScroll);
+    track.addEventListener('touchstart', pauseAutoScroll);
+    track.addEventListener('touchend', resumeAutoScroll);
+    track.addEventListener('focusin', pauseAutoScroll);
+    track.addEventListener('focusout', resumeAutoScroll);
+
+    return () => {
+      if (autoScrollRef.current !== null) {
+        window.clearInterval(autoScrollRef.current);
+      }
+      track.removeEventListener('mouseenter', pauseAutoScroll);
+      track.removeEventListener('mouseleave', resumeAutoScroll);
+      track.removeEventListener('touchstart', pauseAutoScroll);
+      track.removeEventListener('touchend', resumeAutoScroll);
+      track.removeEventListener('focusin', pauseAutoScroll);
+      track.removeEventListener('focusout', resumeAutoScroll);
+    };
+  }, [isMobile]);
 
   return (
     <section className="bg-gradient-to-r from-white via-[#dcc7c7] to-white overflow-hidden">
@@ -47,7 +122,7 @@ const CSR = () => {
             type="button"
             aria-label="Previous"
             onClick={() => scroll(-1)}
-            className="absolute -left-4 top-[140px] -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white shadow-hover border border-[rgba(15,47,87,0.10)] grid place-items-center text-navy-mid hover:bg-navy-mid hover:text-white transition-colors duration-300 max-[560px]:hidden"
+            className={`absolute -left-4 top-[140px] -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white shadow-hover border border-[rgba(15,47,87,0.10)] grid place-items-center text-navy-mid hover:bg-navy-mid hover:text-white transition-colors duration-300 ${isMobile ? '' : 'hidden'}`}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5"><path d="M15 18l-6-6 6-6" /></svg>
           </button>
@@ -55,7 +130,7 @@ const CSR = () => {
             type="button"
             aria-label="Next"
             onClick={() => scroll(1)}
-            className="absolute -right-4 top-[140px] -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white shadow-hover border border-[rgba(15,47,87,0.10)] grid place-items-center text-navy-mid hover:bg-navy-mid hover:text-white transition-colors duration-300 max-[560px]:hidden"
+            className={`absolute -right-4 top-[140px] -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white shadow-hover border border-[rgba(15,47,87,0.10)] grid place-items-center text-navy-mid hover:bg-navy-mid hover:text-white transition-colors duration-300 ${isMobile ? '' : 'hidden'}`}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5"><path d="M9 6l6 6-6 6" /></svg>
           </button>
@@ -65,7 +140,7 @@ const CSR = () => {
               {csrData.map((item, i) => (
                 <div
                   key={i}
-                  className={`csr-panel group relative flex-none h-[280px] max-[560px]:h-[240px] snap-start overflow-hidden transition-[filter] duration-300 hover:brightness-110 ${i !== 0 ? '-ml-7' : ''}`}
+                  className={`csr-panel group relative flex-none h-[280px] max-[560px]:h-[240px] snap-start overflow-hidden transition-[filter] duration-300 hover:brightness-110 ${i !== 0 ? '-ml-7' : ''} max-[560px]:ml-0 max-[560px]:w-full max-[560px]:snap-start`}
                   style={{ ['--csr-clip' as string]: clipFor(i) }}
                 >
                   <img
