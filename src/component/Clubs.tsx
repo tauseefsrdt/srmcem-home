@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import SlickSlider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
@@ -97,7 +97,24 @@ const PrevArrow: React.FC<ArrowProps> = ({ onClick }) => (
   </div>
 );
 
+const getSlidesToShow = () => {
+  if (typeof window === 'undefined') return 4;
+  if (window.matchMedia('(max-width: 767px)').matches) return 1;
+  if (window.matchMedia('(max-width: 899px)').matches) return 2;
+  if (window.matchMedia('(max-width: 1199px)').matches) return 3;
+  return 4;
+};
+
 const Clubs = () => {
+  const [slidesToShow, setSlidesToShow] = useState(getSlidesToShow);
+
+  useEffect(() => {
+    const updateSlidesToShow = () => setSlidesToShow(getSlidesToShow());
+    updateSlidesToShow();
+    window.addEventListener('resize', updateSlidesToShow);
+    return () => window.removeEventListener('resize', updateSlidesToShow);
+  }, []);
+
   const settings = {
     dots: false,
     arrows: true,
@@ -105,16 +122,11 @@ const Clubs = () => {
     speed: 600,
     autoplay: true,
     autoplaySpeed: 3200,
-    slidesToShow: 4,
+    slidesToShow,
     slidesToScroll: 1,
     pauseOnHover: true,
     nextArrow: <NextArrow />,
     prevArrow: <PrevArrow />,
-    responsive: [
-      { breakpoint: 1200, settings: { slidesToShow: 3 } },
-      { breakpoint: 900, settings: { slidesToShow: 2 } },
-      { breakpoint: 768, settings: { slidesToShow: 1 } },
-    ],
   };
 
   return (
@@ -132,7 +144,7 @@ const Clubs = () => {
         </div>
 
         <div className="relative z-[1] reveal [&_.slick-track]:flex [&_.slick-slide]:h-auto [&_.slick-slide>div]:h-full">
-          <Slider {...settings}>
+          <Slider key={slidesToShow} {...settings}>
             {clubs.map((club) => (
               <div key={club.name} className="h-full px-2.5 pb-2">
                 <ClubCard club={club} />
