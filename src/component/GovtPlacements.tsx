@@ -7,6 +7,7 @@ import upsc1 from "../assets/upsc/01.png";
 import upsc2 from "../assets/upsc/02.png";
 import upsc3 from "../assets/upsc/03.png";
 import upsc4 from "../assets/upsc/Vaishnavi Mishra.png";
+import { section } from "../utils/tw";
 const cells: Cell[] = [
   {
     title: "Proud Civil Services Achievers",
@@ -183,33 +184,34 @@ const GovtPlacements = () => {
     : cells.slice(start, start + VISIBLE);
 
   return (
-    <section className="relative py-8 lg:py-12 px-5 sm:px-6 overflow-hidden bg-[linear-gradient(160deg,#F0F0F1_0%,#ffffff_50%,#E6E6E7_100%)]">
-      {/* Subtle background blobs */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-24 -left-24 w-[500px] h-[500px] rounded-full bg-[radial-gradient(ellipse,rgba(27,58,111,0.05)_0%,transparent_70%)]"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-16 right-0 w-[400px] h-[400px] rounded-full bg-[radial-gradient(ellipse,rgba(193,30,36,0.08)_0%,transparent_70%)]"
-      />
+    <section className=" bg-[linear-gradient(160deg,#F0F0F1_0%,#ffffff_50%,#E6E6E7_100%)]">
+      <div className={`relative ${section}  overflow-hidden`}>
+        {/* Subtle background blobs */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-24 -left-24 w-[500px] h-[500px] rounded-full bg-[radial-gradient(ellipse,rgba(27,58,111,0.05)_0%,transparent_70%)]"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-16 right-0 w-[400px] h-[400px] rounded-full bg-[radial-gradient(ellipse,rgba(193,30,36,0.08)_0%,transparent_70%)]"
+        />
 
-      {/* ── Heading ── */}
-      <div className="mb-14 reveal relative z-10">
-        <div className="inline-flex items-center gap-2.5 text-[11px] font-bold  uppercase mb-5 text-[#1B3A6F] before:content-[''] before:block before:w-7 before:h-0.5 before:bg-[#C11E24]">
-          Government Sector
+        {/* ── Heading ── */}
+        <div className="mb-14 reveal relative z-10">
+          <div className="inline-flex items-center gap-2.5 text-[11px] font-bold  uppercase mb-5 text-[#1B3A6F] before:content-[''] before:block before:w-7 before:h-0.5 before:bg-[#C11E24]">
+            Government Sector
+          </div>
+          <h2 className="font-serif font-black text-[clamp(26px,2.2vw,36px)] leading-[1.1]  text-[#0A1F3D]">
+            Proudly Serving the <span className="text-[#C11E24]">Nation</span>
+          </h2>
+          <p className="mt-4 text-base leading-[1.85] text-[#5a7a99]">
+            From IAS to ISRO, SRMCEM alumni are serving across India's government and public sector.
+          </p>
         </div>
-        <h2 className="font-serif font-black text-[clamp(26px,2.2vw,36px)] leading-[1.1]  text-[#0A1F3D]">
-          Proudly Serving the <span className="text-[#C11E24]">Nation</span>
-        </h2>
-        <p className="mt-4 text-base leading-[1.85] text-[#5a7a99]">
-          From IAS to ISRO, SRMCEM alumni are serving across India's government and public sector.
-        </p>
-      </div>
 
-      {/* ── Cards ── */}
-      <div className="reveal relative z-10">
-        {/* <NavBtn
+        {/* ── Cards ── */}
+        <div className="reveal relative z-10">
+          {/* <NavBtn
           dir="prev"
           disabled={start === 0}
           onClick={() => setStart((s) => Math.max(0, s - 1))}
@@ -222,84 +224,85 @@ const GovtPlacements = () => {
           }
         /> */}
 
-        <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-2 max-[560px]:gap-3">
-          {visible.map((c, i) => {
-            const [featured, ...others] = c.people;
-            return (
-              <article
-                key={start + i}
-                className="group flex flex-col rounded-2xl overflow-hidden bg-white
+          <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-2 max-[560px]:gap-3">
+            {visible.map((c, i) => {
+              const [featured, ...others] = c.people;
+              return (
+                <article
+                  key={start + i}
+                  className="group flex flex-col rounded-2xl overflow-hidden bg-white
                   border border-[rgba(27,58,111,0.09)]
                   shadow-[0_4px_24px_rgba(27,58,111,0.07)]
                   transition-all duration-300
                   hover:-translate-y-2
                   hover:shadow-[0_16px_48px_rgba(27,58,111,0.14)]
                   hover:border-[rgba(27,58,111,0.18)]"
-              >
-                {/* Red top accent */}
-                <div className="h-[3px] bg-gradient-to-r from-[#C11E24] via-[#8F171C] to-[#C11E24]/30" />
+                >
+                  {/* Red top accent */}
+                  <div className="h-[3px] bg-gradient-to-r from-[#C11E24] via-[#8F171C] to-[#C11E24]/30" />
 
-                {/* Category header */}
-                <div className="px-5 pt-4 pb-3.5 border-b border-[rgba(27,58,111,0.07)] bg-[#fafcff]">
-                  <h3 className="text-[13px] font-bold text-[#0A1F3D] leading-snug">
-                    {c.title}
-                  </h3>
-                  {/* <p className="text-[9px] font-bold  uppercase text-[#C11E24] mt-0.5">
+                  {/* Category header */}
+                  <div className="px-5 pt-4 pb-3.5 border-b border-[rgba(27,58,111,0.07)] bg-[#fafcff]">
+                    <h3 className="text-[13px] font-bold text-[#0A1F3D] leading-snug">
+                      {c.title}
+                    </h3>
+                    {/* <p className="text-[9px] font-bold  uppercase text-[#C11E24] mt-0.5">
                     {c.badge}
                   </p> */}
-                </div>
-
-                {/* ── Featured portrait ── */}
-                <div className="flex flex-col items-center pt-7 pb-5 px-5">
-                  <div className="w-full relative">
-                    {/* Soft accent glow behind avatar */}
-
-                    <div className="relative w-full h-[250px] rounded-t-full overflow-hidden">
-                      <div className={`absolute w-full h-full ${i % 2 == 0 ? 'bg-[#C11E24]' : 'bg-[#8F171C]'} rounded-t-full`}></div>
-                      <img
-                        src={src(featured)}
-                        alt={featured.name}
-                        loading="lazy"
-                        className="w-full mx-auto max-w-[90%] h-[370px] relative pt-6 z-50  object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                        onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).src = fallback(
-                            featured.avatarId,
-                          );
-                        }}
-                      />
-                    </div>
                   </div>
 
-                  <p className="text-[#0A1F3D] font-bold text-[14px] mt-4 text-center leading-tight">
-                    {featured.name}
-                  </p>
-                  <p className="text-[#8F171C] text-[11px] font-semibold text-center mt-1 leading-tight">
-                    {featured.role}
-                  </p>
-                </div>
+                  {/* ── Featured portrait ── */}
+                  <div className="flex flex-col items-center pt-7 pb-5 px-5">
+                    <div className="w-full relative">
+                      {/* Soft accent glow behind avatar */}
+
+                      <div className="relative w-full h-[250px] rounded-t-full overflow-hidden">
+                        <div className={`absolute w-full h-full ${i % 2 == 0 ? 'bg-[#C11E24]' : 'bg-[#8F171C]'} rounded-t-full`}></div>
+                        <img
+                          src={src(featured)}
+                          alt={featured.name}
+                          loading="lazy"
+                          className="w-full mx-auto max-w-[90%] h-[370px] relative pt-6 z-50  object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                          onError={(e) => {
+                            (e.currentTarget as HTMLImageElement).src = fallback(
+                              featured.avatarId,
+                            );
+                          }}
+                        />
+                      </div>
+                    </div>
+
+                    <p className="text-[#0A1F3D] font-bold text-[14px] mt-4 text-center leading-tight">
+                      {featured.name}
+                    </p>
+                    <p className="text-[#8F171C] text-[11px] font-semibold text-center mt-1 leading-tight">
+                      {featured.role}
+                    </p>
+                  </div>
 
 
-              </article>
-            );
-          })}
-        </div>
+                </article>
+              );
+            })}
+          </div>
 
-        {/* Dot indicators — mobile pagination only */}
-        {isMobile && (
-          <div className="mt-6 flex justify-center gap-2">
-            {Array.from({ length: Math.ceil(cells.length / ITEMS_PER_PAGE_MOBILE) }).map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setStart(i * ITEMS_PER_PAGE_MOBILE)}
-                aria-label={`Go to slide ${i + 1}`}
-                className={`h-2 w-2 rounded-full transition-all ${i === Math.floor(start / ITEMS_PER_PAGE_MOBILE)
+          {/* Dot indicators — mobile pagination only */}
+          {isMobile && (
+            <div className="mt-6 flex justify-center gap-2">
+              {Array.from({ length: Math.ceil(cells.length / ITEMS_PER_PAGE_MOBILE) }).map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setStart(i * ITEMS_PER_PAGE_MOBILE)}
+                  aria-label={`Go to slide ${i + 1}`}
+                  className={`h-2 w-2 rounded-full transition-all ${i === Math.floor(start / ITEMS_PER_PAGE_MOBILE)
                     ? "w-6 bg-[#C11E24]"
                     : "bg-slate-300 hover:bg-slate-400"
-                  }`}
-              />
-            ))}
-          </div>
-        )}
+                    }`}
+                />
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

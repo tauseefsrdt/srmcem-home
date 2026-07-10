@@ -115,34 +115,35 @@ const CompanyLogos = () => (
       @keyframes marquee        { from { transform: translateX(0); } to { transform: translateX(-33.333%); } }
       @keyframes marqueeReverse { from { transform: translateX(-33.333%); } to { transform: translateX(0); } }
     `}</style>
+    <section className="bg-[linear-gradient(180deg,#FFFFFF_0%,#E6E6E7_100%)]">
+      <div
+        className={`${section} `}
+        id="companies"
+      >
+        <div className="mb-14 reveal">
+          {/* <div className={eyebrow}>250+ Recruiters</div> */}
+          <h2 className={sectionTitle}>Companies that Hire <span className="text-[#C11E24]">Our Graduates</span> </h2>
+          <p className={`${sectionDesc}`}>
+            Leading multinational companies, core engineering firms, consulting organizations and financial institutions recruit from SRMCEM every year. Our dedicated Corporate Resource Centre prepares students through technical training, internships, mock interviews and aptitude development, making SRMCEM a preferred AKTU placement college. Whether you choose Computer Science, Electronics, Mechanical or Civil Engineering, you'll graduate industry-ready from one of the most trusted B.Tech AKTU colleges in Uttar Pradesh.
+          </p>
+        </div>
 
-    <section
-      className={`${section} bg-[linear-gradient(180deg,#FFFFFF_0%,#E6E6E7_100%)]`}
-      id="companies"
-    >
-      <div className="mb-14 reveal">
-        {/* <div className={eyebrow}>250+ Recruiters</div> */}
-        <h2 className={sectionTitle}>Companies that Hire <span className="text-[#C11E24]">Our Graduates</span> </h2>
-        <p className={`${sectionDesc}`}>
-          Leading multinational companies, core engineering firms, consulting organizations and financial institutions recruit from SRMCEM every year. Our dedicated Corporate Resource Centre prepares students through technical training, internships, mock interviews and aptitude development, making SRMCEM a preferred AKTU placement college. Whether you choose Computer Science, Electronics, Mechanical or Civil Engineering, you'll graduate industry-ready from one of the most trusted B.Tech AKTU colleges in Uttar Pradesh.
-        </p>
-      </div>
+        <div className="space-y-4 sm:space-y-6">
+          {categories.map((cat, i) => (
+            <div key={i} className="reveal flex flex-col md:flex-row gap-2 md:gap-5 items-start md:items-center">
 
-      <div className="space-y-4 sm:space-y-6">
-        {categories.map((cat, i) => (
-          <div key={i} className="reveal flex flex-col md:flex-row gap-2 md:gap-5 items-start md:items-center">
+              <span className="inline-block text-nowrap bg-white/70 backdrop-blur-glass border border-[rgba(15,47,87,0.10)] border-l-[3px] border-l-[#C11E24] px-3 py-1 text-[10px] sm:px-4 sm:py-1.5 sm:text-[11px] font-bold uppercase text-navy-mid">
+                {cat.label}
+              </span>
 
-            <span className="inline-block text-nowrap bg-white/70 backdrop-blur-glass border border-[rgba(15,47,87,0.10)] border-l-[3px] border-l-[#C11E24] px-3 py-1 text-[10px] sm:px-4 sm:py-1.5 sm:text-[11px] font-bold uppercase text-navy-mid">
-              {cat.label}
-            </span>
-
-            <MarqueeRow
-              companies={cat.companies}
-              reverse={cat.dir === 'right'}
-              speed={i === 1 ? 35 : 42}
-            />
-          </div>
-        ))}
+              <MarqueeRow
+                companies={cat.companies}
+                reverse={cat.dir === 'right'}
+                speed={i === 1 ? 35 : 42}
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   </>

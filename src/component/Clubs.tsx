@@ -118,26 +118,28 @@ const Clubs = () => {
   };
 
   return (
-    <section className={`${section} bg-[linear-gradient(160deg,#C11E24_0%,#A8181D_100%)]`} id="clubs">
-      <div aria-hidden className="pointer-events-none absolute -top-16 right-[-6%] w-[420px] h-[420px] rounded-full bg-white/[0.10] blur-[120px]" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-20 left-[-8%] w-[440px] h-[440px] rounded-full bg-white/[0.06] blur-[120px]" />
+    <section className="bg-[linear-gradient(160deg,#C11E24_0%,#A8181D_100%)]">
+      <div className={`${section} `} id="clubs">
+        <div aria-hidden className="pointer-events-none absolute -top-16 right-[-6%] w-[420px] h-[420px] rounded-full bg-white/[0.10] blur-[120px]" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-20 left-[-8%] w-[440px] h-[440px] rounded-full bg-white/[0.06] blur-[120px]" />
 
-      <div className="mb-14 reveal relative z-[1]">
-        <div className={`${eyebrow} !text-white before:!bg-white`}>Student Life</div>
-        <h2 className={`${sectionTitle} !text-white`}>17+ Clubs &amp; Societies <span className="text-[#ffc107]">Find Your Tribe</span></h2>
-        <p className={`${sectionDesc} !text-white/85`}>
-          Campus life at SRMCEM is vibrant, inclusive and full of opportunities to explore your interests. With 17+ technical, cultural, sports and professional clubs, students develop leadership, teamwork, creativity and communication skills alongside academics. Whether you're enrolled in B.Tech CSE (AKTU affiliated) or another engineering programme, you'll find countless opportunities to participate in hackathons, coding clubs, robotics teams, entrepreneurship cells, music, photography and cultural events.
-        </p>
-      </div>
+        <div className="mb-14 reveal relative z-[1]">
+          <div className={`${eyebrow} !text-white before:!bg-white`}>Student Life</div>
+          <h2 className={`${sectionTitle} !text-white`}>17+ Clubs &amp; Societies <span className="text-[#ffc107]">Find Your Tribe</span></h2>
+          <p className={`${sectionDesc} !text-white/85`}>
+            Campus life at SRMCEM is vibrant, inclusive and full of opportunities to explore your interests. With 17+ technical, cultural, sports and professional clubs, students develop leadership, teamwork, creativity and communication skills alongside academics. Whether you're enrolled in B.Tech CSE (AKTU affiliated) or another engineering programme, you'll find countless opportunities to participate in hackathons, coding clubs, robotics teams, entrepreneurship cells, music, photography and cultural events.
+          </p>
+        </div>
 
-      <div className="relative z-[1] reveal [&_.slick-track]:flex [&_.slick-slide]:h-auto [&_.slick-slide>div]:h-full [&_.slick-dots]:bottom-[-42px]">
-        <Slider {...settings}>
-          {clubs.map((club) => (
-            <div key={club.name} className="h-full px-2.5 pb-2">
-              <ClubCard club={club} />
-            </div>
-          ))}
-        </Slider>
+        <div className="relative z-[1] reveal [&_.slick-track]:flex [&_.slick-slide]:h-auto [&_.slick-slide>div]:h-full [&_.slick-dots]:bottom-[-42px]">
+          <Slider {...settings}>
+            {clubs.map((club) => (
+              <div key={club.name} className="h-full px-2.5 pb-2">
+                <ClubCard club={club} />
+              </div>
+            ))}
+          </Slider>
+        </div>
       </div>
     </section>
   );

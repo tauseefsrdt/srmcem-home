@@ -50,13 +50,14 @@ const { heading, tabs } = tabData[0];
 const AcademicPrograms: React.FC = () => {
   const [activeTab, setActiveTab] = useState(0);
   return (
-    <section className={`${section} bg-[linear-gradient(180deg,#FFFFFF_0%,#E0F1FF_100%)]`}>
-      <div className="w-full">
-              <div className="mb-14 reveal" >
-                        {/* <div className={`${eyebrow} text-navy-mid`}>Courses</div> */}
-                        <h2 className={`${sectionTitle} text-ink`}>Our <span className="text-[#C11E24]">Courses</span> </h2>
+    <section className="bg-[linear-gradient(180deg,#FFFFFF_0%,#E0F1FF_100%)]">
+      <div className={`${section} `}>
+        <div className="w-full">
+          <div className="mb-14 reveal" >
+            {/* <div className={`${eyebrow} text-navy-mid`}>Courses</div> */}
+            <h2 className={`${sectionTitle} text-ink`}>Our <span className="text-[#C11E24]">Courses</span> </h2>
 
-              </div>
+          </div>
           <ul className="w-full flex sm:justify-center space-x-2 sm:space-x-4 lg:space-x-10 mt-6 lg:mt-10 overflow-x-auto manage_button_scroll">
             {tabs.map((item: any) => (
               <li
@@ -74,7 +75,8 @@ const AcademicPrograms: React.FC = () => {
           </ul>
           <div className="mt-14">{tabs[activeTab].content}</div>
         </div>
-      
+
+      </div>
     </section>
   );
 };
