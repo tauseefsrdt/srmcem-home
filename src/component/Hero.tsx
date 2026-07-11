@@ -329,6 +329,7 @@ const Hero = () => {
                     <input
                       type="checkbox"
                       required
+                      checked
                       className="mt-0.5 accent-navy-mid w-3.5 h-3.5 shrink-0"
                     />
                     <span>

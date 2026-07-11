@@ -79,6 +79,7 @@ const ITEMS_PER_PAGE_DESKTOP = 4;
 const Reels = () => {
   const [startIndex, setStartIndex] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(ITEMS_PER_PAGE_DESKTOP);
+  const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
     const mql = window.matchMedia("(max-width: 767px)");
@@ -91,33 +92,28 @@ const Reels = () => {
     return () => mql.removeEventListener("change", applyItemsPerPage);
   }, []);
 
-  const maxStartIndex = Math.max(0, chapters.length - itemsPerPage);
-
   useEffect(() => {
-    if (itemsPerPage !== ITEMS_PER_PAGE_MOBILE) return;
+    if (isHovered) return;
 
     const timer = window.setInterval(() => {
-      setStartIndex((current) =>
-        current >= maxStartIndex ? 0 : Math.min(maxStartIndex, current + itemsPerPage),
-      );
+      setStartIndex((current) => (current + 1) % chapters.length);
     }, 3500);
 
     return () => window.clearInterval(timer);
-  }, [itemsPerPage, maxStartIndex]);
+  }, [startIndex, isHovered]);
 
   const prev = () => {
-    setStartIndex((current) =>
-      current <= 0 ? maxStartIndex : Math.max(0, current - itemsPerPage),
-    );
+    setStartIndex((current) => (current - 1 + chapters.length) % chapters.length);
   };
 
   const next = () => {
-    setStartIndex((current) =>
-      current >= maxStartIndex ? 0 : Math.min(maxStartIndex, current + itemsPerPage),
-    );
+    setStartIndex((current) => (current + 1) % chapters.length);
   };
 
-  const visible = chapters.slice(startIndex, startIndex + itemsPerPage);
+  const visible = Array.from(
+    { length: itemsPerPage },
+    (_, i) => chapters[(startIndex + i) % chapters.length]
+  );
 
   return (
     <section className="bg-[#DBC5C5]">
@@ -130,7 +126,11 @@ const Reels = () => {
           </h2>
         </div>
 
-        <div className="relative reveal">
+        <div
+          className="relative reveal"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+        >
           {/* Arrow Buttons */}
           <button
             onClick={prev}
@@ -152,9 +152,9 @@ const Reels = () => {
 
           {/* Cards */}
           <div className="grid gap-3 md:gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
-            {visible.map((chapter, index) => (
+            {visible.map((chapter) => (
               <article
-                key={startIndex + index}
+                key={chapter.title}
                 className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 <div className="relative aspect-[9/16] overflow-hidden">
