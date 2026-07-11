@@ -173,28 +173,7 @@ const CampusInfrastructure = () => {
           {/* Facilities Grid/Slider */}
           <div className="relative">
             {/* Mobile Slider Controls */}
-            {isMobile && (
-              <>
-                <button
-                  onClick={prevSlide}
-                  className="absolute left-0 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white p-2 text-[#C11E24] shadow-lg transition-all duration-300 hover:bg-[#C11E24] hover:text-white md:hidden border-2 border-[#C11E24]"
-                  aria-label="Previous slide"
-                >
-                  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
-                  </svg>
-                </button>
-                <button
-                  onClick={nextSlide}
-                  className="absolute right-0 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white p-2 text-[#C11E24] shadow-lg transition-all duration-300 hover:bg-[#C11E24] hover:text-white md:hidden border-2 border-[#C11E24]"
-                  aria-label="Next slide"
-                >
-                  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
-              </>
-            )}
+
 
             {/* Cards Container */}
             <div className="overflow-hidden">
@@ -263,6 +242,35 @@ const CampusInfrastructure = () => {
               </div>
             )}
           </div>
+          {isMobile && (
+            <>
+
+              <div className="mt-5 flex justify-center gap-3 max-[560px]:flex">
+                <button
+                  type="button"
+                  onClick={prevSlide}
+                  aria-label="Previous government achievers"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-[rgba(27,58,111,0.18)] bg-white text-[#C11E24] shadow-card transition-colors hover:bg-[#C11E24] hover:text-white"
+                >
+                  <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M15 18l-6-6 6-6" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onClick={nextSlide}
+                  aria-label="Next government achievers"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-[rgba(27,58,111,0.18)] bg-white text-[#C11E24] shadow-card transition-colors hover:bg-[#C11E24] hover:text-white"
+                >
+                  <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+
+
+            </>
+          )}
 
           {/* CTA */}
           <div className="mt-8 sm:mt-14 flex  items-center justify-center gap-2 sm:gap-4 flex-row">
